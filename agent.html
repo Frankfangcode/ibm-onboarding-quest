@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quest Agent｜主管端</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0d;--side:#111114;--card:#17171b;--card2:#1e1e24;--line:#26262d;--ink:#ececf1;--mute:#8b8b96;--dim:#5c5c66;
+  --accent:#8ab4ff;--grad:linear-gradient(120deg,#7aa2ff,#b78bff 45%,#ff8fb1);--sans:Inter,"Noto Sans TC",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.app{display:grid;grid-template-columns:240px 1fr;height:100%}
+aside{background:var(--side);border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 16px;font-weight:700;font-size:15px}
+.logo{width:28px;height:28px;border-radius:9px;background:var(--grad);display:grid;place-items:center;font-size:15px;color:#0b0b0d;font-weight:800}
+.newchat{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);font-size:14px;color:var(--ink);background:var(--card);cursor:pointer}
+.sec{font-size:11px;color:var(--dim);padding:16px 10px 6px;letter-spacing:.06em}
+.hist{padding:9px 10px;border-radius:10px;font-size:13.5px;color:var(--mute);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist.on{background:var(--card2);color:var(--ink)}
+.hist:hover{background:var(--card)}
+.me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;font-size:13px}
+.av{width:30px;height:30px;border-radius:50%;background:#2c3a5e;display:grid;place-items:center;font-weight:700;font-size:13px}
+.me small{display:block;color:var(--dim);font-size:11px}
+main{display:flex;flex-direction:column;min-width:0;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;font-size:14px;color:var(--mute)}
+.model{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:600}
+.model i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80}
+.linked{font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.linked b{color:#4ade80;font-weight:600}
+.scroll{flex:1;overflow:auto;padding:0 22px}
+.thread{max-width:760px;margin:0 auto;padding:10px 0 30px;display:flex;flex-direction:column;gap:22px}
+.hero{max-width:760px;margin:9vh auto 0;text-align:center}
+.hero h1{font-size:34px;font-weight:600;letter-spacing:-.02em}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);margin-top:10px;font-size:15px}
+.sugs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px;text-align:left}
+.sug{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;transition:.15s}
+.sug:hover{border-color:#3a3a46;background:var(--card2)}
+.sug b{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.sug span{font-size:12.5px;color:var(--mute)}
+.u{align-self:flex-end;max-width:80%;background:var(--card2);border-radius:20px 20px 6px 20px;padding:12px 16px;font-size:15px;line-height:1.6}
+.att{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.att div{display:flex;gap:8px;align-items:flex-start;background:#25252c;border-radius:12px;padding:8px 10px;font-size:13px;color:#cfcfd8}
+.att em{font-style:normal;color:var(--dim);font-size:11px;display:block}
+.a{display:flex;gap:14px}
+.a .logo{flex:none;margin-top:2px}
+.abody{flex:1;min-width:0;font-size:15px;line-height:1.7}
+.think{border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px;color:var(--mute);margin-bottom:12px;background:#0f0f12}
+.think .hd{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:500}
+.spin{width:12px;height:12px;border-radius:50%;border:2px solid #3a3a46;border-top-color:var(--accent);animation:sp 0.8s linear infinite}
+.done-dot{width:12px;height:12px;border-radius:50%;background:#4ade80;display:grid;place-items:center;font-size:8px;color:#000}
+@keyframes sp{to{transform:rotate(360deg)}}
+.think ol{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.think li{display:flex;gap:8px;align-items:center;opacity:0;transform:translateY(4px);transition:.3s}
+.think li.on{opacity:1;transform:none}
+.think li i{font-style:normal;color:#4ade80}
+.tasks{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.task{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;opacity:0;transform:translateY(6px);transition:.35s}
+.task.on{opacity:1;transform:none}
+.lv{font-weight:700;font-size:12px;text-align:center;padding:6px 0;border-radius:8px}
+.lv3{background:#2d2a12;color:#ffd666}.lv4{background:#2d1420;color:#ff8fb1}.lv2{background:#122a2a;color:#5eead4}
+.task b{font-size:14.5px;font-weight:600;display:block}
+.task span{font-size:12.5px;color:var(--mute)}
+.task .due{font-size:12px;color:#ffb86b;white-space:nowrap}
+.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;opacity:0;transition:.3s}
+.acts.on{opacity:1}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:9px 16px;font:500 13.5px var(--sans);cursor:pointer}
+.btn.pri{background:#ececf1;color:#0b0b0d;border-color:#ececf1;font-weight:600}
+.btn.pri.ok{background:#4ade80;border-color:#4ade80}
+.composer-wrap{padding:12px 22px 20px}
+.composer{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:12px 12px 10px 18px;transition:.2s}
+.composer:focus-within{border-color:#3d3d4a}
+.chips{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.chip{font-size:12px;background:#25252c;border-radius:8px;padding:5px 8px;color:#cfcfd8;display:flex;gap:6px;align-items:center}
+.chip x{cursor:pointer;color:var(--dim)}
+textarea{width:100%;background:transparent;border:none;outline:none;color:var(--ink);font:15px/1.6 var(--sans);resize:none;height:48px}
+textarea::placeholder{color:var(--dim)}
+.crow{display:flex;align-items:center;gap:8px}
+.ib{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mute);display:grid;place-items:center;cursor:pointer;font-size:16px}
+.mode{font-size:12.5px;padding:7px 12px;border-radius:99px;border:1px solid var(--line);color:var(--mute);cursor:pointer}
+.mode.on{color:var(--accent);border-color:#2b3c5e;background:#121a2b}
+.send{margin-left:auto;width:36px;height:36px;border-radius:50%;background:#ececf1;color:#0b0b0d;border:none;font-size:18px;font-weight:700;cursor:pointer}
+.send:disabled{background:#2a2a31;color:#5c5c66;cursor:default}
+.fine{max-width:760px;margin:8px auto 0;text-align:center;font-size:11.5px;color:var(--dim)}
+.toast{position:absolute;top:16px;left:50%;transform:translate(-50%,-80px);background:#1b2b1f;border:1px solid #2f5a3a;color:#bff5cf;padding:10px 16px;border-radius:12px;font-size:13.5px;transition:.35s;z-index:9}
+.toast.show{transform:translate(-50%,0)}
+.cursor::after{content:"▍";animation:bl 1s steps(2) infinite;color:var(--accent)}
+@keyframes bl{50%{opacity:0}}
+@media(max-width:860px){.app{grid-template-columns:1fr}aside{display:none}.sugs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="logo">Q</div>Quest Agent</div>
+    <div class="newchat" onclick="location.reload()">＋　新對話</div>
+    <div class="sec">今天</div>
+    <div class="hist on">小安 · 壽險專案交接</div>
+    <div class="hist">新人第一週行程</div>
+    <div class="sec">本週</div>
+    <div class="hist">Q4 新人梯次：3 位 Campus Hire</div>
+    <div class="hist">更新：客戶產業資料室</div>
+    <div class="hist">LV3 卡關報告（匿名）</div>
+    <div class="me"><div class="av">王</div><div>王經理<small>Project Leader · IBM Consulting</small></div></div>
+  </aside>
+  <main>
+    <div class="toast" id="toast"></div>
+    <div class="top">
+      <div class="model"><i></i>Quest Agent <span style="color:var(--mute);font-weight:400">· Onboarding</span> ▾</div>
+      <div class="linked">已連結：<b>小安的 Onboarding Quest</b>　·　Slack　·　Drive</div>
+    </div>
+    <div class="scroll" id="scroll">
+      <div class="hero" id="hero">
+        <h1>嗨，王經理。<span>今天要交代什麼給小安？</span></h1>
+        <p>把訊息、連結、檔案直接丟進來，我會整理成任務，排進小安的遊戲關卡。</p>
+        <div class="sugs">
+          <div class="sug" data-p="0"><b>整理這串訊息給小安</b><span>貼上你剛在 Slack 丟給她的 4 則訊息</span></div>
+          <div class="sug" data-p="1"><b>上傳交接文件</b><span>壽險專案交接文件.pdf → 拆成閱讀關卡</span></div>
+          <div class="sug" data-p="2"><b>幫小安排第一週</b><span>依專案進度排出必做與選讀</span></div>
+          <div class="sug" data-p="3"><b>她現在卡在哪？</b><span>看小安的關卡進度（需她同意）</span></div>
+        </div>
+      </div>
+      <div class="thread" id="thread"></div>
+    </div>
+    <div class="composer-wrap">
+      <div class="composer">
+        <div class="chips" id="chips"></div>
+        <textarea id="inp" placeholder="問任何事，或把訊息、檔案丟給我……"></textarea>
+        <div class="crow">
+          <button class="ib" title="附加檔案" onclick="attach()">＋</button>
+          <span class="mode on" id="m1">✦ 整理成任務</span>
+          <span class="mode" id="m2">摘要</span>
+          <span class="mode" id="m3">回覆草稿</span>
+          <button class="send" id="send" onclick="send()">↑</button>
+        </div>
+      </div>
+      <div class="fine">任務推送前都會先讓你確認。客戶機敏資料不會送進 agent。</div>
+    </div>
+  </main>
+</div>
+<script>
+const $=s=>document.querySelector(s);const PREV=new URLSearchParams(location.search).has("preview");
+const thread=$('#thread'),inp=$('#inp'),chips=$('#chips');
+let attachments=[];
+const msgs=[
+  {t:'你先看一下這份簡報，客戶是一家壽險公司',k:'Slack · 09:12'},
+  {t:'還有這個連結，客戶上次的會議紀錄 🔗',k:'Slack · 09:13'},
+  {t:'週五前把需求整理一下給我',k:'Slack · 09:20'},
+  {t:'對了這幾個也看看 → 連結A 連結B 連結C',k:'Slack · 09:21'},
+];
+const TASKS=[
+  {id:'a1',lv:3,title:'讀客戶上次的會議紀錄',npc:'client',where:'客戶產業資料室 · David',desc:'先讀這份，裡面有客戶最在意的三個問題，再看簡報會比較好懂。'},
+  {id:'a2',lv:3,title:'讀客戶簡報：壽險公司業務概覽',npc:'client',where:'客戶產業資料室 · David',desc:'壽險公司的核心是收保費、管理資產、理賠。你的專案跟理賠流程數位化有關。'},
+  {id:'a3',lv:4,title:'跟王經理確認第一週職責',npc:'leader',where:'專案團隊區 · 王經理',desc:'這週你負責整理客戶需求，其他人的分工我放在團隊頁了。'},
+  {id:'a4',lv:4,title:'整理客戶需求交給王經理',npc:'leader',where:'專案團隊區 · 王經理',due:'週五前',desc:'整理成一頁就好，有不懂的術語先問 AI 助手。'},
+];
+const prompts=[
+  {text:'幫我把這串訊息整理給小安，她下週二進專案',att:'msgs'},
+  {text:'這是壽險專案的交接文件，幫我拆成小安的閱讀關卡',att:'file'},
+  {text:'幫小安排第一週要做的事',att:null},
+  {text:'小安現在卡在哪一關？',att:null},
+];
+document.querySelectorAll('.sug').forEach(s=>s.onclick=()=>usePrompt(+s.dataset.p));
+function usePrompt(i){const p=prompts[i];inp.value=p.text;attachments=[];
+  if(p.att==='msgs')attachments=[{label:'💬 4 則 Slack 訊息（王經理 → 小安）',type:'msgs'}];
+  if(p.att==='file')attachments=[{label:'📄 壽險專案交接文件.pdf · 18 頁',type:'file'}];
+  renderChips();if(!PREV)inp.focus()}
+function attach(){attachments.push({label:'📄 壽險專案交接文件.pdf · 18 頁',type:'file'});renderChips()}
+function renderChips(){chips.innerHTML=attachments.map((a,i)=>`<span class="chip">${a.label}<x onclick="attachments.splice(${i},1);renderChips()">✕</x></span>`).join('')}
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const scrollDown=()=>{const s=$('#scroll');s.scrollTop=s.scrollHeight};
+async function send(){
+  const text=inp.value.trim();if(!text&&!attachments.length)return;
+  $('#hero').style.display='none';
+  const att=attachments;attachments=[];renderChips();inp.value='';
+  let attHtml='';
+  if(att.some(a=>a.type==='msgs'))attHtml=`<div class="att">${msgs.map(m=>`<div>💬<span>${m.t}<em>${m.k}</em></span></div>`).join('')}</div>`;
+  else if(att.length)attHtml=`<div class="att">${att.map(a=>`<div>${a.label}</div>`).join('')}</div>`;
+  thread.insertAdjacentHTML('beforeend',`<div class="u">${attHtml}${text||''}</div>`);scrollDown();
+  const isStuck=/卡/.test(text);
+  const steps=isStuck?['讀取小安的關卡進度（已取得她的同意）','比對同梯新人的平均進度','整理建議']
+    :att.length?['讀取 '+(att[0].type==='msgs'?'4 則訊息、4 個連結':'18 頁交接文件'),'辨識截止日：「週五前」','對照公司共通關卡（LV1–2 已存在）','依先後順序排成 LV3–LV4','配對負責的 NPC 與地點']
+    :['讀取小安的專案與到職日','對照公司共通關卡','排出必做與選讀'];
+  const id='a'+Date.now();
+  thread.insertAdjacentHTML('beforeend',`<div class="a"><div class="logo">Q</div><div class="abody">
+    <div class="think"><div class="hd"><span class="spin" id="${id}s"></span><span id="${id}h">思考中…</span></div><ol id="${id}o">${steps.map(s=>`<li><i>✓</i>${s}</li>`).join('')}</ol></div>
+    <div id="${id}t"></div><div class="tasks" id="${id}k"></div><div class="acts" id="${id}a"></div></div></div>`);
+  scrollDown();
+  const lis=[...document.querySelectorAll('#'+id+'o li')];
+  for(const li of lis){await sleep(380);li.classList.add('on');scrollDown()}
+  await sleep(250);
+  $('#'+id+'s').outerHTML='<span class="done-dot">✓</span>';$('#'+id+'h').textContent='思考了 '+(steps.length*0.4+0.6).toFixed(1)+' 秒';
+  let reply,tasks=[];
+  if(isStuck){reply='小安目前完成 LV1–LV2，在 <b>LV3「讀客戶會議紀錄」</b>停留最久，問了 3 次跟「理賠流程」有關的術語。建議這週 1-on-1 時花 10 分鐘帶她看一次客戶的理賠流程圖。';}
+  else if(att.length){reply='整理好了。這 4 則訊息裡有 <b>1 個有截止日的任務</b>、2 份要先讀的資料，其他連結我標成選讀。我建議小安<b>先讀會議紀錄、再看簡報</b>，這樣週五前比較來得及整理需求。';tasks=TASKS;}
+  else{reply='我依小安的專案排了第一週：LV1–2 是全公司共通的報到與方法論，LV3–4 是你這個專案專屬的。';tasks=TASKS.slice(0,3);}
+  await stream($('#'+id+'t'),reply);
+  const kb=$('#'+id+'k');
+  for(const t of tasks){kb.insertAdjacentHTML('beforeend',`<div class="task"><div class="lv lv${t.lv}">LV ${t.lv}</div><div><b>${t.title}</b><span>📍 ${t.where}</span></div><div class="due">${t.due||''}</div></div>`);
+    await sleep(60);kb.lastElementChild.classList.add('on');await sleep(180);scrollDown()}
+  const ac=$('#'+id+'a');
+  if(tasks.length){ac.innerHTML=`<button class="btn pri" id="${id}p">推送到小安的遊戲 →</button><button class="btn">編輯順序</button><button class="btn">同時回覆小安</button>`;
+    $('#'+id+'p').onclick=e=>push(tasks,e.target)}
+  else ac.innerHTML='<button class="btn">排進 1-on-1 行程</button><button class="btn">傳訊息關心小安</button>';
+  await sleep(50);ac.classList.add('on');scrollDown();
+}
+async function stream(el,html){el.classList.add('cursor');
+  const plain=html.replace(/<[^>]+>/g,'');let out='';
+  for(let i=0;i<plain.length;i+=2){out=plain.slice(0,i+2);el.textContent=out;await sleep(16);scrollDown()}
+  el.innerHTML=html;el.classList.remove('cursor')}
+function push(tasks,btn){
+  let cur=[];try{cur=JSON.parse(localStorage.getItem('oq-tasks')||'[]')}catch(e){}
+  const ids=new Set(cur.map(t=>t.id));tasks.forEach(t=>{if(!ids.has(t.id))cur.push(t)});
+  try{localStorage.setItem('oq-tasks',JSON.stringify(cur));localStorage.setItem('oq-push',Date.now())}catch(e){}
+  try{new BroadcastChannel('oq').postMessage({type:'tasks',tasks:cur})}catch(e){}
+  btn.textContent='✓ 已推送 '+tasks.length+' 個任務';btn.classList.add('ok');
+  toast('🎮 小安的遊戲已更新：新增 '+tasks.length+' 個專案任務');
+}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2600)}
+if(new URLSearchParams(location.search).has('preview')){usePrompt(0);setTimeout(send,300)}
+</script>
+</body>
+</html>

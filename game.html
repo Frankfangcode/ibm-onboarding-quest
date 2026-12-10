@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#232a4d">
+<title>Onboarding Quest｜IBM 新人 3D RPG</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#232a4d;--navy2:#1a1f3a;--gold:#ffd166;--ink:#f4f6ff;--mute:#a9b0d6;--green:#6ee7a0;--pink:#ff8fb1}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0d1024;color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;user-select:none}
+canvas#c{display:block;width:100%;height:100%;cursor:grab}
+.px{font-family:"Press Start 2P",monospace}
+.hud{position:fixed;pointer-events:none;z-index:3}
+.panel{background:rgba(26,31,58,.82);border:1px solid rgba(255,255,255,.14);border-radius:14px;backdrop-filter:blur(8px)}
+#loc{top:14px;left:14px;padding:9px 14px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+#loc i{font-style:normal;color:var(--gold)}
+#story{top:58px;left:14px;padding:8px 14px;font-size:14px;font-weight:700}
+#story b{color:var(--gold)}
+#compass{top:14px;left:50%;transform:translateX(-50%);width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+#needle{font:900 14px/1 "Noto Sans TC";color:#ff6b6b;transition:transform .1s}
+#music{top:14px;left:calc(50% + 34px);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:16px;color:var(--mute)}
+#mini{top:14px;right:14px;width:200px;height:140px;padding:6px}
+#mini canvas{width:100%;height:100%;border-radius:9px;background:#141834}
+#log{top:166px;right:14px;width:290px;padding:12px 14px;max-height:calc(100% - 270px);overflow:auto;pointer-events:auto}
+#log h4{font-family:"Press Start 2P";font-size:9px;color:var(--gold);margin-bottom:10px;display:flex;justify-content:space-between}
+.q{display:flex;gap:9px;padding:8px 0;border-top:1px solid rgba(255,255,255,.08);font-size:13.5px;line-height:1.45}
+.q .lv{font-family:"Press Start 2P";font-size:8px;flex:none;width:34px;padding-top:3px;color:#5eead4}
+.q.dept .lv{color:var(--pink)}
+.q small{display:block;color:var(--mute);font-size:11.5px}
+.q.done{opacity:.45}.q.done span.t{text-decoration:line-through}
+.q.new{animation:flash 1.2s ease 2}
+@keyframes flash{50%{background:rgba(255,209,102,.18)}}
+.q .src{display:inline-block;font-size:10.5px;background:#3a2140;color:#ffb3cb;border-radius:6px;padding:1px 6px;margin-top:3px}
+#xp{bottom:16px;left:50%;transform:translateX(-50%);width:380px;padding:10px 14px}
+#xp .row{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-bottom:6px}
+#xp .row b{font-family:"Press Start 2P";font-size:9px;color:var(--gold)}
+#xp .bar{height:10px;border-radius:99px;background:#2d3566;overflow:hidden}
+#xp .bar div{height:100%;width:0;background:linear-gradient(90deg,#5eead4,#6ee7a0);transition:width .6s}
+#prompt{bottom:84px;left:50%;transform:translateX(-50%);padding:9px 16px;font-size:14px;font-weight:700;display:none}
+#prompt kbd{font-family:"Press Start 2P";font-size:10px;background:var(--gold);color:#222;padding:4px 7px;border-radius:5px;margin-right:8px}
+#keys{bottom:16px;left:14px;padding:10px 12px;font-size:11.5px;color:var(--mute);line-height:1.9}
+#keys kbd{font-family:inherit;font-weight:700;color:var(--ink);background:#2d3566;border-radius:5px;padding:1px 6px}
+#aiBtn{bottom:16px;right:14px;padding:12px 16px;font-weight:700;font-size:14px;pointer-events:auto;cursor:pointer;display:flex;gap:8px;align-items:center}
+#aiBtn kbd{font-family:"Press Start 2P";font-size:9px;background:#2d3566;padding:3px 6px;border-radius:4px}
+/* dialog */
+#dlg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(760px,92vw);padding:18px 22px;z-index:6;display:none;pointer-events:auto}
+#dlg .who{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+#dlg .who b{font-size:16px}
+#dlg .who span{font-size:12px;color:var(--mute)}
+#dlg .face{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:18px}
+#dlg p{font-size:16px;line-height:1.7;min-height:54px}
+#dlg .opts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+#dlg button,.ai button{font:700 14px "Noto Sans TC";border:1px solid rgba(255,255,255,.2);background:#2d3566;color:var(--ink);padding:9px 14px;border-radius:10px;cursor:pointer}
+#dlg button.pri{background:var(--gold);color:#222;border-color:var(--gold)}
+/* ai */
+.ai{position:fixed;right:14px;bottom:72px;width:330px;height:420px;z-index:6;display:none;flex-direction:column;padding:14px;pointer-events:auto}
+.ai h5{font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between}
+.ai .chat{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.55}
+.ai .m{padding:8px 11px;border-radius:12px;max-width:90%}
+.ai .m.u{align-self:flex-end;background:#2f4a7a}
+.ai .m.a{background:#2d3566}
+.ai .m small{display:block;color:#5eead4;font-size:11px;margin-top:4px}
+.ai .m small.h{color:var(--gold)}
+.ai .qs{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.ai .qs button{font-size:12.5px;font-weight:500;text-align:left;padding:7px 10px}
+/* toast */
+#toast{position:fixed;top:72px;left:50%;transform:translate(-50%,-140px);padding:12px 18px;z-index:7;transition:.4s;text-align:center;font-weight:700;font-size:15px}
+#toast.show{transform:translate(-50%,0)}
+#toast .px{display:block;font-size:11px;color:var(--gold);margin-bottom:6px}
+/* big map */
+#bigmap{position:fixed;inset:6%;z-index:8;display:none;padding:16px;pointer-events:auto}
+#bigmap canvas{width:100%;height:calc(100% - 34px);border-radius:12px;background:#141834}
+#bigmap .lg{display:flex;gap:18px;font-size:12.5px;color:var(--mute);margin-bottom:10px}
+/* title */
+#title{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,rgba(35,42,77,.75),rgba(10,12,28,.95));text-align:center;padding:20px}
+#title .tag{font-size:12px;color:var(--mute);letter-spacing:.2em;margin-bottom:18px}
+#title h1{font-family:"Press Start 2P";font-size:clamp(24px,4.4vw,52px);line-height:1.4;color:#fff;text-shadow:4px 4px 0 #3b3fc4}
+#title h2{font-size:clamp(16px,2vw,22px);font-weight:500;color:var(--mute);margin:16px 0 34px}
+#start{font:900 18px "Noto Sans TC";background:var(--gold);color:#222;border:none;padding:16px 34px;border-radius:14px;cursor:pointer;box-shadow:0 6px 0 #b8860b}
+#start span{display:block;font-family:"Press Start 2P";font-size:10px;margin-top:6px;animation:bl 1.2s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+#title .ctrl{margin-top:30px;font-size:13px;color:var(--mute);line-height:2}
+#title .ctrl kbd{font-family:inherit;font-weight:700;color:#fff;background:#2d3566;border-radius:5px;padding:2px 7px}
+#reset{margin-top:16px;background:none;border:none;color:#6b72a6;font-size:12px;cursor:pointer;text-decoration:underline}
+body.preview #title,body.preview #keys,body.preview #aiBtn{display:none}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="loc" class="hud panel"><i>◉</i><span id="locName">大廳</span></div>
+<div id="story" class="hud panel">◆ 上手任務 <b id="doneN">0</b>／<span id="totN">0</span></div>
+<div id="compass" class="hud panel"><div id="needle">N</div></div>
+<div id="music" class="hud panel">♪</div>
+<div id="mini" class="hud panel"><canvas id="mc" width="400" height="280"></canvas></div>
+<div id="log" class="hud panel"><h4><span>QUEST LOG</span><span id="lvTxt">LV 1</span></h4><div id="qlist"></div></div>
+<div id="xp" class="hud panel"><div class="row"><span>小安 · Campus Hire</span><b id="lvl">LV 1</b></div><div class="bar"><div id="xpb"></div></div></div>
+<div id="prompt" class="hud panel"><kbd>E</kbd><span id="promptTxt"></span></div>
+<div id="keys" class="hud panel"><kbd>WASD</kbd> 移動　<kbd>Shift</kbd> 奔跑　<kbd>Space</kbd> 跳躍<br><kbd>E</kbd> 互動　<kbd>Q</kbd> AI 助手　<kbd>M</kbd> 地圖　拖曳轉視角</div>
+<div id="aiBtn" class="hud panel" onclick="toggleAI()">✦ AI 助手 <kbd>Q</kbd></div>
+
+<div id="dlg" class="panel"><div class="who"><div class="face" id="dFace"></div><div><b id="dName"></b><br><span id="dRole"></span></div></div><p id="dText"></p><div class="opts" id="dOpts"></div></div>
+
+<div class="ai panel" id="ai"><h5><span>✦ AI 助手</span><span style="cursor:pointer;color:var(--mute)" onclick="toggleAI()">✕</span></h5>
+  <div class="chat" id="aiChat"><div class="m a">嗨小安！有問題都可以問我，我會附上出處；答不出來的會幫你轉給對的人。</div></div>
+  <div class="qs" id="aiQs"></div></div>
+
+<div id="toast" class="panel"></div>
+<div id="bigmap" class="panel"><div class="lg"><span>◆ 有任務的 NPC</span><span style="color:#6ee7a0">● 已完成</span><span style="color:#8ab4ff">▲ 你的位置</span><span style="margin-left:auto">按 M 關閉</span></div><canvas id="bmc" width="1200" height="760"></canvas></div>
+
+<div id="title">
+  <div class="tag">IBM CONSULTING · 新人上手</div>
+  <h1>ONBOARDING<br>QUEST</h1>
+  <h2>小安的第一週：走一遍辦公室，一關一關上手</h2>
+  <button id="start">開始上班<span>PRESS START</span></button>
+  <div class="ctrl"><kbd>WASD</kbd> 移動 · <kbd>Shift</kbd> 奔跑 · <kbd>Space</kbd> 跳躍 · <kbd>E</kbd> 互動 · <kbd>Q</kbd> AI 助手 · <kbd>M</kbd> 地圖 · 拖曳滑鼠轉視角</div>
+  <button id="reset">重置 demo（清除主管推送的任務）</button>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+const PREVIEW=new URLSearchParams(location.search).has('preview');
+if(PREVIEW)document.body.classList.add('preview');
+
+/* ---------- data ---------- */
+const ZONES=[
+  {id:'lobby',name:'大廳',x0:-8,x1:8,z0:8,z1:20,col:0xd9dde8},
+  {id:'hr',name:'HR 辦公室',x0:-28,x1:-15,z0:-20,z1:-6,col:0xbfe8c9},
+  {id:'it',name:'IT 服務台',x0:-13,x1:-1,z0:-20,z1:-6,col:0xbcd6f5},
+  {id:'learn',name:'學習中心',x0:1,x1:13,z0:-20,z1:-6,col:0xf2f0e6},
+  {id:'client',name:'客戶產業資料室',x0:15,x1:28,z0:-20,z1:-6,col:0xf7e3a1},
+  {id:'team',name:'專案團隊區',x0:-28,x1:-11,z0:2,z1:20,col:0xf7c8d6},
+  {id:'cafe',name:'茶水間',x0:15,x1:28,z0:4,z1:18,col:0xe8d5c0},
+];
+const NPCS=[
+  {id:'hr',name:'小美',role:'HR 夥伴',x:-21,z:-12,shirt:0x3aa565,face:'🧾',idle:'有行政問題，例如請假、薪資，可以問 AskHR 喔！'},
+  {id:'it',name:'阿哲',role:'IT 服務台',x:-7,z:-12,shirt:0x2e6bd8,face:'💻',idle:'電腦有問題再來找我，記得開 2FA。'},
+  {id:'learn',name:'Lin',role:'學習中心',x:7,z:-12,shirt:0x14a3a3,face:'📚',idle:'課程一年內上完就好，先上專案需要的。'},
+  {id:'client',name:'David',role:'資深顧問 · 客戶產業',x:21,z:-12,shirt:0xd9a31a,face:'🏦',idle:'客戶的產業資料都在這間，看不懂的術語可以問 AI 助手。'},
+  {id:'leader',name:'王經理',role:'專案 Leader',x:-19,z:10,shirt:0xd6456e,face:'🤝',idle:'我交代的事情都會透過 Quest Agent 整理到你的任務清單。'},
+  {id:'peer',name:'Amy',role:'同梯新人',x:21,z:11,shirt:0x8a5cf6,face:'☕',idle:'我也是上個月才進來的！卡住就問 AI 助手，真的找不到再問人。'},
+];
+const BASE=[
+  {id:'b1',lv:1,title:'找 HR 完成報到',npc:'hr',desc:'歡迎加入 IBM Consulting！這是你的員工證和第一週行程。行政問題之後可以直接問 AskHR。'},
+  {id:'b2',lv:1,title:'到 IT 服務台領電腦、開帳號',npc:'it',desc:'電腦設定好了。資安訓練在學習中心，記得開啟 2FA。'},
+  {id:'b3',lv:2,title:'在學習中心完成顧問方法論 101',npc:'learn',desc:'清單有 40 門課，但你進專案前先上這 3 門就好，其他照一年進度走。失效的連結我已經標起來了。'},
+];
+let tasks=BASE.map(t=>({...t}));
+let doneSet=new Set();
+function loadPushed(){let p=[];try{p=JSON.parse(localStorage.getItem('oq-tasks')||'[]')}catch(e){}
+  let added=0;p.forEach(t=>{if(!tasks.find(x=>x.id===t.id)){tasks.push({...t,pushed:true});added++}});return added}
+loadPushed();
+if(PREVIEW&&!tasks.some(t=>t.pushed)){tasks.push({id:'a1',lv:3,title:'讀客戶上次的會議紀錄',npc:'client',pushed:true},{id:'a3',lv:4,title:'跟王經理確認第一週職責',npc:'leader',pushed:true});doneSet.add('b1')}
+
+/* ---------- three ---------- */
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0xbfd4ee);scene.fog=new THREE.Fog(0xbfd4ee,55,110);
+const camera=new THREE.PerspectiveCamera(55,1,.1,300);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a93b8,1.1));
+const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(20,40,15);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45,far:120});scene.add(sun);
+
+const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.85});
+function box(w,h,d,c,x,y,z,cast=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;scene.add(m);return m}
+// floor
+const floor=box(64,.4,48,0xeef1f6,0,-.2,0,false);
+const grid=new THREE.GridHelper(64,32,0xd5dbe7,0xd5dbe7);grid.position.y=.01;scene.add(grid);
+// outer walls
+box(64,4,.6,0xc8cfe0,0,2,-24);box(64,4,.6,0xc8cfe0,0,2,24);box(.6,4,48,0xc8cfe0,-32,2,0);box(.6,4,48,0xc8cfe0,32,2,0);
+// window strip on back wall
+for(let x=-28;x<=28;x+=8)box(5,1.8,.2,0x9fc4ee,x,2.6,-23.6,false);
+// zone floors + low partitions + signs
+function label(text,{size=48,bg='rgba(35,42,77,.88)',fg='#fff',pad=18}={}){
+  const c=document.createElement('canvas'),g=c.getContext('2d');g.font=`900 ${size}px "Noto Sans TC",sans-serif`;
+  const w=Math.ceil(g.measureText(text).width)+pad*2,h=size+pad*1.4;c.width=w;c.height=h;
+  g.font=`900 ${size}px "Noto Sans TC",sans-serif`;g.fillStyle=bg;const r=h/2.6;
+  g.beginPath();g.roundRect(0,0,w,h,r);g.fill();g.fillStyle=fg;g.textBaseline='middle';g.fillText(text,pad,h/2+2);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false}));s.scale.set(w/h*1,1,1);s.renderOrder=10;return s}
+ZONES.forEach(z=>{
+  const w=z.x1-z.x0,d=z.z1-z.z0,cx=(z.x0+z.x1)/2,cz=(z.z0+z.z1)/2;
+  const f=box(w,.06,d,z.col,cx,.03,cz,false);
+  if(z.id!=='lobby'){
+    const pc=0xffffff;
+    box(w,1.1,.25,pc,cx,.55,z.z0); // back
+    if(z.z1<0){box(w*.35,1.1,.25,pc,z.x0+w*.175,.55,z.z1);box(w*.35,1.1,.25,pc,z.x1-w*.175,.55,z.z1)} // front with door gap
+    else{box(w*.35,1.1,.25,pc,z.x0+w*.175,.55,z.z0)}
+  }
+  if(z.id!=='lobby'){const s=label(z.name,{size:56});s.position.set(cx,4.6,z.z0+1);s.scale.multiplyScalar(2.2);scene.add(s);}
+});
+// furniture
+function desk(x,z,r=0){const g=new THREE.Group();
+  const top=new THREE.Mesh(new THREE.BoxGeometry(2.4,.12,1.2),mat(0xffffff));top.position.y=.9;
+  const leg=new THREE.Mesh(new THREE.BoxGeometry(2.2,.85,1),mat(0xcfd6e4));leg.position.y=.45;
+  const mon=new THREE.Mesh(new THREE.BoxGeometry(.9,.6,.08),mat(0x222a44));mon.position.set(0,1.32,-.35);
+  const scr=new THREE.Mesh(new THREE.PlaneGeometry(.8,.5),new THREE.MeshBasicMaterial({color:0x6aa8ff}));scr.position.set(0,1.32,-.305);
+  [top,leg,mon].forEach(m=>{m.castShadow=true;m.receiveShadow=true;g.add(m)});g.add(scr);
+  g.position.set(x,0,z);g.rotation.y=r;scene.add(g)}
+function plant(x,z){const p=new THREE.Mesh(new THREE.CylinderGeometry(.35,.28,.6,12),mat(0xc97b4a));p.position.set(x,.3,z);p.castShadow=true;scene.add(p);
+  const l=new THREE.Mesh(new THREE.IcosahedronGeometry(.75,0),mat(0x4caf6a));l.position.set(x,1.15,z);l.castShadow=true;scene.add(l)}
+function shelf(x,z,r=0){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(3,2.6,.6),mat(0x9a6b47));b.position.y=1.3;g.add(b);
+  const cols=[0xe74c3c,0x3498db,0xf1c40f,0x2ecc71,0x9b59b6];
+  for(let r2=0;r2<3;r2++)for(let i=0;i<7;i++){const bk=new THREE.Mesh(new THREE.BoxGeometry(.3,.6,.45),mat(cols[(i+r2)%5]));bk.position.set(-1.1+i*.37,.55+r2*.8,.05);g.add(bk)}
+  g.children.forEach(m=>m.castShadow=true);g.position.set(x,0,z);g.rotation.y=r;scene.add(g)}
+[[-24,-17],[-18,-17]].forEach(p=>desk(p[0],p[1]));
+box(8,1.1,1.2,0x2e6bd8,-7,.55,-16);
+[[3,-18.6],[7,-18.6],[11,-18.6]].forEach(p=>shelf(p[0],p[1]));
+[[18,-18.6],[25,-18.6]].forEach(p=>shelf(p[0],p[1]));box(4,.9,2,0xffffff,21,.45,-16);
+for(let i=0;i<3;i++)for(let j=0;j<2;j++)desk(-26+i*4.5,5+j*6,j?Math.PI:0);
+box(1.2,2.2,.8,0x333a55,26,1.1,6);box(6,1,1.6,0xffffff,20,.5,15);
+[[-30,22],[30,22],[-9,9],[9,9],[0,-22],[14,0],[-14,0]].forEach(p=>plant(p[0],p[1]));
+// lobby: IBM-ish sign wall + reception
+box(10,3,.3,0x1f3b8a,0,1.5,21.6);
+const logo=label('IBM Consulting · Welcome',{size:60,bg:'rgba(31,59,138,.92)'});logo.position.set(0,6.4,-23);logo.scale.multiplyScalar(2.4);scene.add(logo);
+box(5,1.1,1.4,0xffffff,4,.55,15);
+
+/* ---------- characters ---------- */
+function person(shirt,skin=0xf2c9a0,hair=0x2b2b2b){const g=new THREE.Group();
+  const legs=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.8,12),mat(0x2d3350));legs.position.y=.4;
+  const body=new THREE.Mesh(new THREE.CapsuleGeometry(.42,.7,6,12),mat(shirt));body.position.y=1.25;
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.36,16,12),mat(skin));head.position.y=2.05;
+  const hairM=new THREE.Mesh(new THREE.SphereGeometry(.38,16,12,0,Math.PI*2,0,Math.PI/2),mat(hair));hairM.position.y=2.1;
+  const eyeM=new THREE.MeshBasicMaterial({color:0x111111});
+  [-.13,.13].forEach(dx=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),eyeM);e.position.set(dx,2.08,.32);g.add(e)});
+  [legs,body,head,hairM].forEach(m=>{m.castShadow=true;g.add(m)});g.userData.body=body;return g}
+const npcObjs={};
+NPCS.forEach(n=>{const p=person(n.shirt,0xf2c9a0,[0x2b2b2b,0x5a3a22,0x111111][n.name.length%3]);p.position.set(n.x,0,n.z);p.rotation.y=Math.atan2(0-n.x,14-n.z)*0+ (n.z<0?0:Math.PI);scene.add(p);
+  const nm=label(n.name+' · '+n.role,{size:40});nm.position.set(n.x,2.95,n.z);nm.scale.multiplyScalar(.75);scene.add(nm);
+  const mk=label('!',{size:64,bg:'#ffd166',fg:'#222',pad:22});mk.position.set(n.x,3.85,n.z);mk.scale.multiplyScalar(.85);scene.add(mk);
+  npcObjs[n.id]={...n,obj:p,mark:mk}});
+const player=person(0x3fe0d0,0xf2c9a0,0x3a2418);player.position.set(0,0,15);player.rotation.y=Math.PI;scene.add(player);
+const pTag=label('小安（你）',{size:40,bg:'rgba(63,224,208,.9)',fg:'#0d1024'});pTag.scale.multiplyScalar(.7);scene.add(pTag);
+
+/* ---------- quest logic ---------- */
+const $=id=>document.getElementById(id);
+function pendingFor(npc){return tasks.filter(t=>t.npc===npc&&!doneSet.has(t.id)).sort((a,b)=>a.lv-b.lv)[0]}
+function renderQuests(newIds=[]){
+  const l=$('qlist');l.innerHTML='';
+  [...tasks].sort((a,b)=>a.lv-b.lv).forEach(t=>{const n=npcObjs[t.npc];const d=doneSet.has(t.id);
+    l.insertAdjacentHTML('beforeend',`<div class="q ${t.pushed?'dept':''} ${d?'done':''} ${newIds.includes(t.id)?'new':''}"><span class="lv">LV${t.lv}</span><div><span class="t">${t.title}</span>${t.due?` <b style="color:#ffb86b;font-size:11px">${t.due}</b>`:''}<small>📍 ${ZONES.find(z=>inZone(z,n.x,n.z))?.name||''} · ${n.name}</small>${t.pushed?'<span class="src">主管透過 Quest Agent 指派</span>':''}</div></div>`)});
+  if(!tasks.some(t=>t.pushed))l.insertAdjacentHTML('beforeend','<div class="q" style="color:#a9b0d6;font-size:12.5px">主管還沒指派專案任務。到主管端的 Quest Agent 按「推送」，任務就會出現在這裡。</div>');
+  const dn=tasks.filter(t=>doneSet.has(t.id)).length;$('doneN').textContent=dn;$('totN').textContent=tasks.length;
+  $('xpb').style.width=(tasks.length?dn/tasks.length*100:0)+'%';
+  const lv=1+Math.floor(dn/2);$('lvl').textContent='LV '+lv;$('lvTxt').textContent='LV '+lv;
+  Object.values(npcObjs).forEach(n=>{n.mark.visible=!!pendingFor(n.id)});
+  drawMap(mctx,400,280);
+}
+function inZone(z,x,zz){return x>=z.x0&&x<=z.x1&&zz>=z.z0&&zz<=z.z1}
+function toast(title,sub){const t=$('toast');t.innerHTML=`<span class="px">${title}</span>${sub}`;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
+// receive pushed tasks
+function sync(){const before=tasks.map(t=>t.id);const added=loadPushed();
+  if(added){const nw=tasks.filter(t=>!before.includes(t.id)).map(t=>t.id);renderQuests(nw);toast('NEW QUEST!',`王經理透過 Quest Agent 指派了 ${added} 個專案任務`)}}
+addEventListener('storage',e=>{if(e.key==='oq-tasks'||e.key==='oq-push')sync()});
+try{new BroadcastChannel('oq').onmessage=()=>sync()}catch(e){}
+setInterval(sync,1500);
+
+/* ---------- dialog ---------- */
+let talking=null;
+function openDlg(n){talking=n;const t=pendingFor(n.id);$('dlg').style.display='block';$('prompt').style.display='none';
+  $('dFace').textContent=n.face;$('dFace').style.background='#'+n.shirt.toString(16).padStart(6,'0');$('dName').textContent=n.name;$('dRole').textContent=n.role;
+  const o=$('dOpts');o.innerHTML='';
+  if(t){$('dText').textContent=t.desc||('這是你的任務：「'+t.title+'」。');
+    const b=document.createElement('button');b.className='pri';b.textContent='✓ 完成任務：'+t.title;b.onclick=()=>{doneSet.add(t.id);renderQuests();closeDlg();toast('QUEST CLEAR!',t.title)};o.appendChild(b)}
+  else $('dText').textContent=n.idle;
+  const a=document.createElement('button');a.textContent='問 AI 助手';a.onclick=()=>{closeDlg();toggleAI(true)};o.appendChild(a);
+  const c=document.createElement('button');c.textContent='離開';c.onclick=closeDlg;o.appendChild(c)}
+function closeDlg(){talking=null;$('dlg').style.display='none'}
+
+/* ---------- AI ---------- */
+const ASKS=[
+  {q:'出差申請單怎麼填？',a:'我已經幫你帶入姓名、部門和專案代碼，只剩「出差目的」要補一句。要我直接送給王經理簽核嗎？',s:'內部表單系統 · 差旅規定 v3'},
+  {q:'壽險公司的核心業務是什麼？',a:'簡單說是收保費、管理資產、理賠。你的專案跟「理賠流程數位化」有關，建議先完成 LV3 的會議紀錄。',s:'公開產業報告 · IBM 內部教材'},
+  {q:'需求整理要找誰確認？',a:'這題我不確定，已經幫你轉給王經理，並附上你目前的進度。',h:'↪ 已轉給真人：王經理'},
+];
+ASKS.forEach(x=>{const b=document.createElement('button');b.textContent=x.q;b.onclick=()=>ask(x);$('aiQs').appendChild(b)});
+function ask(x){const c=$('aiChat');c.insertAdjacentHTML('beforeend',`<div class="m u">${x.q}</div>`);
+  setTimeout(()=>{c.insertAdjacentHTML('beforeend',`<div class="m a">${x.a}${x.s?`<small>📎 ${x.s}</small>`:''}${x.h?`<small class="h">${x.h}</small>`:''}</div>`);c.scrollTop=1e9},450);c.scrollTop=1e9}
+window.toggleAI=(force)=>{const a=$('ai');const show=force===true?true:a.style.display!=='flex';a.style.display=show?'flex':'none'};
+
+/* ---------- maps ---------- */
+const mctx=$('mc').getContext('2d'),bctx=$('bmc').getContext('2d');
+function drawMap(g,W,H){const sx=W/64,sz=H/48,X=x=>(x+32)*sx,Z=z=>(z+24)*sz;
+  g.clearRect(0,0,W,H);g.fillStyle='#1d2247';g.fillRect(0,0,W,H);
+  ZONES.forEach(z=>{g.fillStyle='#'+z.col.toString(16);g.globalAlpha=.55;g.fillRect(X(z.x0),Z(z.z0),(z.x1-z.x0)*sx,(z.z1-z.z0)*sz);g.globalAlpha=1;
+    if(W>500){g.fillStyle='#fff';g.font='700 22px "Noto Sans TC"';g.fillText(z.name,X(z.x0)+10,Z(z.z0)+30)}});
+  Object.values(npcObjs).forEach(n=>{const p=!!pendingFor(n.id);g.fillStyle=p?'#ffd166':'#6ee7a0';g.beginPath();
+    if(p){const s=W>500?12:8;g.moveTo(X(n.x),Z(n.z)-s);g.lineTo(X(n.x)+s,Z(n.z));g.lineTo(X(n.x),Z(n.z)+s);g.lineTo(X(n.x)-s,Z(n.z))}else g.arc(X(n.x),Z(n.z),W>500?8:5,0,7);g.fill();
+    if(W>500){g.fillStyle='#fff';g.font='500 18px "Noto Sans TC"';g.fillText(n.name,X(n.x)+14,Z(n.z)+6)}});
+  const px=X(player.position.x),pz=Z(player.position.z),r=player.rotation.y,s=W>500?16:10;
+  g.save();g.translate(px,pz);g.rotate(-r+Math.PI);g.fillStyle='#8ab4ff';g.beginPath();g.moveTo(0,-s);g.lineTo(s*.7,s*.7);g.lineTo(-s*.7,s*.7);g.fill();g.restore()}
+
+/* ---------- controls ---------- */
+const keys={};let yaw=0,pitch=.42,dist=11,vy=0,started=PREVIEW;
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;if(!started)return;
+  if(k==='e'){if(talking)closeDlg();else if(near)openDlg(near)}
+  if(k==='q')toggleAI();
+  if(k==='m'){const b=$('bigmap');b.style.display=b.style.display==='block'?'none':'block';drawMap(bctx,1200,760)}
+  if(k===' '&&player.position.y<=0.001){vy=6.5;e.preventDefault()}
+  if(k==='escape'){closeDlg();$('ai').style.display='none';$('bigmap').style.display='none'}});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+let drag=null;
+canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.style.cursor='grabbing';canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-drag.x)*.006;pitch=Math.min(1.2,Math.max(.12,pitch+(e.clientY-drag.y)*.004));drag={x:e.clientX,y:e.clientY}});
+canvas.addEventListener('pointerup',()=>{drag=null;canvas.style.cursor='grab'});
+canvas.addEventListener('wheel',e=>{dist=Math.min(20,Math.max(5,dist+e.deltaY*.01))},{passive:true});
+$('start').onclick=()=>{$('title').style.display='none';started=true;toast('DAY 1','歡迎加入 IBM Consulting！先去找 HR 報到吧')};
+$('reset').onclick=()=>{try{localStorage.removeItem('oq-tasks')}catch(e){};location.reload()};
+
+/* ---------- loop ---------- */
+let near=null,last=performance.now(),t0=0;
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+function collide(p){p.x=Math.max(-31,Math.min(31,p.x));p.z=Math.max(-23,Math.min(23,p.z));
+  Object.values(npcObjs).forEach(n=>{const dx=p.x-n.x,dz=p.z-n.z,d=Math.hypot(dx,dz);if(d<1.1&&d>0){p.x=n.x+dx/d*1.1;p.z=n.z+dz/d*1.1}})}
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;t0+=dt;
+  if(started&&!talking&&!PREVIEW){
+    let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),r=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);
+    if(f||r){const sp=(keys.shift?11:6)*dt,sY=Math.sin(yaw),cY=Math.cos(yaw);
+      const mx=-sY*f+cY*r, mz=-cY*f-sY*r;
+      const len=Math.hypot(mx,mz)||1;player.position.x+=mx/len*sp;player.position.z+=mz/len*sp;
+      player.rotation.y=Math.atan2(mx,mz);player.userData.body.position.y=1.25+Math.abs(Math.sin(t0*14))*.06}
+    collide(player.position)}
+  if(PREVIEW){yaw+=dt*.12;player.position.x=Math.sin(t0*.3)*6;player.position.z=8+Math.cos(t0*.3)*4;player.rotation.y=t0*.3+Math.PI/2}
+  vy-=18*dt;player.position.y=Math.max(0,player.position.y+vy*dt);if(player.position.y===0)vy=Math.max(0,vy);
+  // camera
+  const tgt=player.position.clone().add(new THREE.Vector3(0,1.6,0));const d=PREVIEW?26:dist;
+  camera.position.set(tgt.x+Math.sin(yaw)*Math.cos(pitch)*d,tgt.y+Math.sin(PREVIEW?.75:pitch)*d,tgt.z+Math.cos(yaw)*Math.cos(pitch)*d);camera.lookAt(tgt);
+  pTag.position.set(player.position.x,player.position.y+2.95,player.position.z);
+  // npc bob + markers
+  Object.values(npcObjs).forEach((n,i)=>{n.mark.position.y=3.85+Math.sin(t0*3+i)*.15;n.obj.userData.body.rotation.z=Math.sin(t0*1.5+i)*.03});
+  // proximity
+  near=null;let best=3.2;Object.values(npcObjs).forEach(n=>{const d2=Math.hypot(player.position.x-n.x,player.position.z-n.z);if(d2<best){best=d2;near=n}});
+  const pr=$('prompt');if(near&&!talking&&started&&!PREVIEW){pr.style.display='block';$('promptTxt').textContent=(pendingFor(near.id)?'接任務 · ':'和 ')+near.name+'（'+near.role+'）'+(pendingFor(near.id)?'':' 對話')}else pr.style.display='none';
+  // location + compass
+  const z=ZONES.find(z=>inZone(z,player.position.x,player.position.z));$('locName').textContent=z?z.name:'走廊';
+  $('needle').style.transform=`rotate(${yaw*180/Math.PI}deg)`;
+  if(Math.floor(t0*10)%3===0)drawMap(mctx,400,280);
+  renderer.render(scene,camera);requestAnimationFrame(loop)}
+renderQuests();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
