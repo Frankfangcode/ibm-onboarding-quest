@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onboarding Quest｜Group 4 期末方向示意</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f1226; --panel:#181c3a; --panel2:#20264d; --line:#2e3670;
+    --ink:#eef0ff; --mute:#9aa3d6; --blue:#4f8cff; --cyan:#3fe0d0;
+    --gold:#ffcc4d; --pink:#ff6b9a; --green:#5ee08a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;overflow:hidden}
+  body{background:
+      radial-gradient(circle at 15% 10%,#1d2459 0,transparent 40%),
+      radial-gradient(circle at 90% 90%,#1a3a4f 0,transparent 40%),var(--bg)}
+  .px{font-family:"Press Start 2P",monospace;letter-spacing:.5px}
+  .deck{position:relative;width:100vw;height:100vh}
+  .slide{position:absolute;inset:0;padding:6vh 7vw 10vh;display:flex;flex-direction:column;
+    opacity:0;pointer-events:none;transform:translateX(30px);transition:.35s ease}
+  .slide.active{opacity:1;pointer-events:auto;transform:none}
+  .tag{font-size:12px;color:var(--cyan);margin-bottom:14px}
+  h1{font-size:clamp(34px,5vw,64px);font-weight:900;line-height:1.2}
+  h2{font-size:clamp(26px,3.2vw,42px);font-weight:900;margin-bottom:3.5vh;line-height:1.3}
+  h3{font-size:clamp(17px,1.6vw,22px);font-weight:700;margin-bottom:8px}
+  p,li{font-size:clamp(15px,1.35vw,19px);line-height:1.7;color:#d7dbff}
+  .mute{color:var(--mute)}
+  .hl{color:var(--gold)} .hc{color:var(--cyan)} .hp{color:var(--pink)} .hg{color:var(--green)}
+  .grid{display:grid;gap:22px;flex:1;align-content:start}
+  .g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:22px 24px;position:relative}
+  .card.pix{border-radius:0;box-shadow:6px 6px 0 #070918}
+  .card .num{font-family:"Press Start 2P";font-size:11px;color:var(--gold);margin-bottom:12px;display:block}
+  ul{padding-left:1.1em} li{margin:4px 0}
+  .badge{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;margin-right:6px;font-weight:700}
+  .b-ok{background:#1e4d36;color:var(--green)} .b-wait{background:#4d3d1e;color:var(--gold)} .b-x{background:#4d1e2e;color:var(--pink)}
+
+  /* title */
+  .title-wrap{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .title-wrap .px.big{font-size:clamp(14px,1.4vw,18px);color:var(--gold);margin-bottom:28px}
+  .hp-bar{display:flex;gap:6px;margin:34px 0 20px}
+  .hp-bar span{width:42px;height:16px;background:var(--green);box-shadow:3px 3px 0 #070918}
+  .hp-bar span.off{background:#2b3266}
+  .start{font-size:13px;color:var(--cyan);animation:blink 1.2s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* feedback */
+  .quote{font-size:clamp(16px,1.5vw,21px);font-weight:700;color:var(--ink);margin-bottom:10px}
+
+  /* flow */
+  .flow{display:flex;align-items:stretch;gap:0;max-height:44vh;min-height:30vh}
+  .node{flex:1;background:var(--panel);border:2px solid var(--line);padding:20px;display:flex;flex-direction:column;box-shadow:6px 6px 0 #070918}
+  .node .who{font-family:"Press Start 2P";font-size:11px;margin-bottom:14px}
+  .arrow{width:64px;display:flex;align-items:center;justify-content:center;font-family:"Press Start 2P";color:var(--gold);font-size:18px}
+  .loop{margin-top:22px;border:2px dashed var(--pink);padding:12px 18px;font-size:clamp(14px,1.2vw,17px);color:#ffd0de}
+
+  /* doc pile vs levels */
+  .pile{display:flex;flex-wrap:wrap;gap:6px}
+  .pile i{width:26px;height:32px;background:#2b3266;border:1px solid #3d468a;display:block}
+  .pile i:nth-child(3n){transform:rotate(-8deg)} .pile i:nth-child(4n){transform:rotate(6deg)}
+  .levels{display:flex;flex-direction:column;gap:10px}
+  .lv{display:flex;align-items:center;gap:14px;background:var(--panel2);padding:10px 14px;border-left:6px solid var(--cyan)}
+  .lv.dept{border-left-color:var(--pink)}
+  .lv .px{font-size:10px;color:var(--gold);min-width:52px}
+
+  /* game mock */
+  .game{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;flex:1;max-height:60vh}
+  .map{background:#122034;border:3px solid #2a4a6e;position:relative;box-shadow:6px 6px 0 #070918;
+       background-image:linear-gradient(#1a2c45 1px,transparent 1px),linear-gradient(90deg,#1a2c45 1px,transparent 1px);background-size:28px 28px}
+  .room{position:absolute;border:2px solid;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:clamp(12px,1.1vw,15px)}
+  .r-hr{left:5%;top:8%;width:28%;height:30%;border-color:var(--green);background:#16352a;color:var(--green)}
+  .r-rd{right:5%;top:8%;width:30%;height:38%;border-color:var(--blue);background:#172a52;color:#9cc0ff}
+  .r-sales{left:5%;bottom:8%;width:30%;height:34%;border-color:var(--gold);background:#3a3216;color:var(--gold)}
+  .r-team{right:5%;bottom:8%;width:34%;height:32%;border-color:var(--pink);background:#3a1a2a;color:#ffb3cb}
+  .player{position:absolute;left:46%;top:46%;width:22px;height:22px;background:var(--cyan);box-shadow:0 0 0 3px #070918,0 0 16px var(--cyan);animation:walk 3s ease-in-out infinite}
+  @keyframes walk{0%,100%{transform:translate(0,0)}30%{transform:translate(-120px,-60px)}60%{transform:translate(110px,-40px)}}
+  .bubble{position:absolute;left:38%;top:30%;background:#fff;color:#111;font-size:12px;padding:6px 10px;font-weight:700}
+  .quest{background:var(--panel);border:2px solid var(--line);padding:18px;box-shadow:6px 6px 0 #070918;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+  .quest .px{font-size:11px;color:var(--gold)}
+  .q{display:flex;gap:10px;align-items:flex-start;font-size:clamp(13px,1.1vw,15px);line-height:1.5}
+  .q b{flex:none;width:18px;height:18px;border:2px solid var(--mute);margin-top:2px}
+  .q.done b{background:var(--green);border-color:var(--green)}
+  .q.done span{color:var(--mute);text-decoration:line-through}
+  .xp{height:12px;background:#2b3266;margin-top:auto}
+  .xp div{height:100%;width:40%;background:linear-gradient(90deg,var(--cyan),var(--green))}
+
+  /* chat */
+  .chat{display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:88%;padding:10px 14px;border-radius:12px;font-size:clamp(13px,1.1vw,15px);line-height:1.55}
+  .msg.in{background:#2b3266;align-self:flex-start}
+  .msg.out{background:#1d4a5c;align-self:flex-end;color:#d8fbff}
+  .todo{background:#13173a;border:2px solid var(--gold);padding:14px 16px}
+  .todo li{font-size:clamp(13px,1.1vw,15px)}
+
+  /* heat */
+  .heat{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:8px}
+  .heat div{aspect-ratio:1.4;display:flex;align-items:center;justify-content:center;font-size:11px;font-family:"Press Start 2P";color:#0f1226}
+
+  /* UI mockups */
+  .ui3{align-items:stretch}
+  .screen{background:#0c0f24;border:2px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:6px 6px 0 #070918}
+  .screen.phone{border-radius:26px;max-width:300px;justify-self:center;width:100%;border-width:6px;border-color:#2b3266}
+  .sbar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#1a1f45;font-size:12px;color:var(--mute)}
+  .sbar i{width:9px;height:9px;border-radius:50%;background:#3d468a}
+  .sbar span{margin-left:6px}
+  .sbody{padding:14px;display:flex;flex-direction:column;gap:8px;font-size:13px}
+  .drop{border:2px dashed #3d468a;padding:14px;text-align:center;color:var(--mute)}
+  .file{background:var(--panel2);padding:7px 10px}
+  .agentbox{border:2px dashed var(--gold);padding:9px 10px;color:#ffe9a8;line-height:1.6}
+  .sbtn{background:var(--gold);color:#1a1400;font-weight:700;text-align:center;padding:8px}
+  .lvrow{display:flex;align-items:center;gap:10px}
+  .mini-xp{flex:1;height:8px;background:#2b3266}.mini-xp div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--green))}
+  .qcard{background:var(--panel2);padding:9px 10px;border-left:4px solid #3d468a}
+  .qcard small{display:block;color:var(--mute);font-size:11px}
+  .qcard.done{color:var(--mute);border-left-color:var(--green)}
+  .qcard.now{border-left-color:var(--gold);background:#2a2a50}
+  .askbar{margin-top:4px;background:#1a1f45;border-radius:99px;padding:8px 12px;color:var(--mute)}
+  .hbar{display:flex;align-items:center;gap:8px}
+  .hbar span{width:92px;flex:none;font-size:12px}
+  .hbar b{height:12px;background:#5b67c7;display:block}
+  .hbar.hot b{background:var(--pink)}
+  .demo-frame{flex:1;width:100%;border:2px solid var(--line);background:var(--bg);box-shadow:6px 6px 0 #070918;min-height:0}
+  .openfull{font-size:14px;color:var(--cyan);margin-left:12px;font-weight:500}
+
+  /* nav */
+  .nav{position:fixed;bottom:3vh;left:7vw;right:7vw;display:flex;align-items:center;gap:16px;z-index:5}
+  .prog{flex:1;height:6px;background:#232a5c}
+  .prog div{height:100%;background:var(--gold);transition:.3s}
+  .count{font-family:"Press Start 2P";font-size:10px;color:var(--mute)}
+  .nav button{background:var(--panel);border:2px solid var(--line);color:var(--ink);width:38px;height:32px;cursor:pointer;font-family:"Press Start 2P";font-size:10px}
+  .nav button:hover{border-color:var(--gold)}
+  .foot{position:absolute;bottom:9vh;right:7vw;font-size:12px;color:var(--mute)}
+  @media (max-width:900px){.g2,.g3,.g4,.game{grid-template-columns:1fr}.flow{flex-direction:column;max-height:none}.arrow{width:auto;height:30px;transform:rotate(90deg)}.slide{overflow:auto}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <!-- 1 Title -->
+  <section class="slide active">
+    <div class="title-wrap">
+      <div class="px big">ONBOARDING QUEST</div>
+      <h1>新人上手，<br>一關一關破</h1>
+      <p class="mute" style="margin-top:18px;font-size:clamp(16px,1.5vw,20px)">Group 4｜IBM × NCCU 數位創新沙龍　期末方向示意（12/10 小組討論）</p>
+      <div class="hp-bar"><span></span><span></span><span></span><span class="off"></span><span class="off"></span></div>
+      <div class="px start">PRESS → TO START</div>
+    </div>
+  </section>
+
+  <!-- 2 Why change -->
+  <section class="slide">
+    <div class="px tag">STAGE 0 · 為什麼要改</div>
+    <h2>期中評審的三個回饋</h2>
+    <div class="grid g3">
+      <div class="card pix"><span class="num">FEEDBACK 1</span><p class="quote">解方不夠有創意</p><p>目前的解方比較像「整理清單」，要讓人看到 AI 帶來的<span class="hl">新幫助</span>。</p></div>
+      <div class="card pix"><span class="num">FEEDBACK 2</span><p class="quote">成效要合理、可驗證</p><p>要說清楚 AI 幫新人完成什麼任務，以及<span class="hl">怎麼證明有效</span>。</p></div>
+      <div class="card pix"><span class="num">FEEDBACK 3</span><p class="quote">數據跟 IBM 連結弱</p><p>104、SHRM 都是外部數據，要補上 <span class="hl">IBM 新人自己的情境</span>。</p></div>
+    </div>
+    <p class="mute" style="margin-top:3vh">→ 這次的方向：保留已證實的痛點，把解方做得更大膽、更好展示。</p>
+  </section>
+
+  <!-- 3 Keep -->
+  <section class="slide">
+    <div class="px tag">SAVE POINT · 保留不變</div>
+    <h2>期中已經站得住的部分</h2>
+    <div class="grid g3">
+      <div class="card"><h3>🎯 TA</h3><p>IBM Consulting 新人，先以<span class="hc">校園新人小安</span>示範</p></div>
+      <div class="card"><h3>🔍 已證實痛點</h3><p>學習資源散亂、連結失效<br><span class="badge b-ok">mentor 證實</span></p></div>
+      <div class="card"><h3>🤝 定位</h3><p>AskHR 管<span class="hc">行政入職</span>；<br>我們管<span class="hl">工作上手</span></p></div>
+    </div>
+  </section>
+
+  <!-- 4 Pain reframe -->
+  <section class="slide">
+    <div class="px tag">STAGE 1 · 痛點重新定位</div>
+    <h2>問題不是沒有文件，而是<span class="hl">文件太多、沒有順序</span></h2>
+    <div class="grid g2">
+      <div class="card">
+        <h3 class="hp">現在：一進來就收到一大堆</h3>
+        <div class="pile" id="pile"></div>
+        <p style="margin-top:14px">Excel 連結清單、交接文件、主管丟來的訊息……<br>新人不知道要<span class="hp">從哪一份開始看</span>。</p>
+      </div>
+      <div class="card">
+        <h3 class="hg">之後：排序歸類，變成關卡</h3>
+        <div class="levels">
+          <div class="lv"><span class="px">LV 1</span>全公司共通：系統帳號、資安、基本工具</div>
+          <div class="lv"><span class="px">LV 2</span>全公司共通：顧問方法論入門</div>
+          <div class="lv dept"><span class="px">LV 3</span>部門專屬：專案背景、客戶產業</div>
+          <div class="lv dept"><span class="px">LV 4</span>部門專屬：團隊職責、該找誰</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Architecture -->
+  <section class="slide">
+    <div class="px tag">WORLD MAP · 方案總覽</div>
+    <h2>三層串起來：主管丟資料 → agent 整理 → 新人破關</h2>
+    <div class="flow">
+      <div class="node"><div class="who hp">INPUT</div><h3>主管／HR</h3>
+        <ul><li>交接文件、專案資訊</li><li>零散的訊息和連結</li><li>照平常習慣丟就好，不用另外整理</li></ul></div>
+      <div class="arrow">▶</div>
+      <div class="node" style="border-color:var(--gold)"><div class="who hl">AGENT</div><h3>整理 agent</h3>
+        <ul><li>分類、排序</li><li>轉成任務，放進對應關卡</li><li>有新資訊就自動更新</li></ul></div>
+      <div class="arrow">▶</div>
+      <div class="node" style="border-color:var(--cyan)"><div class="who hc">OUTPUT</div><h3>新人遊戲平台</h3>
+        <ul><li>單人 3D 辦公室，一關一關破</li><li>AI 助手回答問題、帶填表單</li><li>直接在上面回報進度</li></ul></div>
+    </div>
+    <div class="loop">↺ <b>回饋迴圈</b>：新人最常卡在哪一關的<b>匿名統計</b>，回饋給 HR 優化流程和文件</div>
+  </section>
+
+  <!-- 6 Game -->
+  <section class="slide">
+    <div class="px tag">FEATURE 1 · 單人 3D 新人遊戲</div>
+    <h2>第一人稱走一遍辦公室，就知道該去哪、找誰</h2>
+    <div class="game">
+      <div class="map">
+        <div class="room r-hr">HR</div>
+        <div class="room r-rd">RD</div>
+        <div class="room r-sales">Sales</div>
+        <div class="room r-team">我的專案團隊</div>
+        <div class="bubble">報到任務：去找 HR！</div>
+        <div class="player"></div>
+      </div>
+      <div class="quest">
+        <div class="px">QUEST LOG · 小安</div>
+        <div class="q done"><b></b><span>領電腦、開好系統帳號</span></div>
+        <div class="q done"><b></b><span>找 HR 完成報到</span></div>
+        <div class="q"><b></b><span>讀完專案客戶的產業簡介（3 份）</span></div>
+        <div class="q"><b></b><span>跟專案 leader 確認第一週職責</span></div>
+        <div class="q"><b></b><span>完成顧問方法論 101</span></div>
+        <div class="xp"><div></div></div>
+        <p class="mute" style="font-size:13px">進度 2 / 5</p>
+      </div>
+    </div>
+    <p class="mute" style="margin-top:2vh;font-size:14px">只給新人玩、玩一輪就完成，其他員工不用上線。先做一間主要辦公室，之後可延伸到其他據點。</p>
+  </section>
+
+  <!-- 7 Agent -->
+  <section class="slide">
+    <div class="px tag">FEATURE 2 · 整理 agent</div>
+    <h2>主管的「訊息轟炸」，自動變成待辦清單</h2>
+    <div class="grid g2">
+      <div class="card">
+        <h3 class="mute">主管／前輩照常傳訊息</h3>
+        <div class="chat">
+          <div class="msg in">你先看一下這份簡報</div>
+          <div class="msg in">還有這個連結，客戶上次的會議紀錄</div>
+          <div class="msg in">週五前把需求整理一下</div>
+          <div class="msg in">對了這個也看看 →</div>
+        </div>
+        <p class="mute" style="margin-top:12px;font-size:14px">同時傳給新人和 agent，新人照樣收到主管的訊息，不會變成「只跟 AI 對話」</p>
+      </div>
+      <div class="card">
+        <h3 class="hl">agent 整理後，放進遊戲關卡</h3>
+        <div class="todo"><ul>
+          <li>📌 <b>週五前</b>：整理客戶需求（主要任務）</li>
+          <li>📖 先讀：客戶會議紀錄 → 再看簡報</li>
+          <li>🔗 參考資料：其他連結（有空再看）</li>
+          <li>✅ 完成後直接在平台回報</li>
+        </ul></div>
+        <p style="margin-top:14px">不從零開始：先接收部門既有的交接資料，再轉成遊戲內容。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 Assistant -->
+  <section class="slide">
+    <div class="px tag">FEATURE 3 · 內部 AI 助手</div>
+    <h2>新人反正會用 AI，不如在公司內提供</h2>
+    <div class="grid g3">
+      <div class="card"><h3>💬 問答附出處</h3><p>依內部文件回答；答不出來或私密的問題，<span class="hc">轉給對的真人</span>。</p></div>
+      <div class="card"><h3>📝 帶填表單</h3><p>不知道內部表單怎麼填？AI 邊對話邊教，甚至<span class="hl">直接幫你填好</span>。</p></div>
+      <div class="card"><h3>🔒 資料留在公司</h3><p>比新人自己用外部 AI 安全；可考慮本地部署的模型。</p></div>
+    </div>
+    <div class="card" style="margin-top:22px;border-color:var(--green)">
+      <h3 class="hg">我們已經在社團這樣做（佐證）</h3>
+      <p>入帳自動記帳　·　拍發票 → 照以前的流程產出核銷單　·　拍點名表 → 自動記錄並由 LINE Bot 通知成員</p>
+    </div>
+  </section>
+
+  <!-- 9 Feedback loop -->
+  <section class="slide">
+    <div class="px tag">FEATURE 4 · 卡關數據回饋</div>
+    <h2>看出哪一關最難，回頭改善流程</h2>
+    <div class="grid g2">
+      <div class="card">
+        <h3>各關卡卡關熱度（示意）</h3>
+        <div class="heat" id="heat"></div>
+        <p class="mute" style="margin-top:12px;font-size:14px">越紅＝越多新人在這裡提問或停留</p>
+      </div>
+      <div class="card">
+        <h3>設計原則</h3>
+        <ul>
+          <li>只看<span class="hl">匿名、彙總</span>的資料</li>
+          <li>給 HR／流程負責人改善文件和順序</li>
+          <li><span class="hp">不是</span>讓主管盯著個人<br><span class="mute">（避開期中「主管儀表板」被否決的原因）</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- UI -->
+  <section class="slide">
+    <div class="px tag">UI · 三個角色看到的畫面</div>
+    <h2>主管丟資料、新人破關、HR 看統計</h2>
+    <div class="grid g3 ui3">
+      <div class="screen">
+        <div class="sbar"><i></i><i></i><i></i><span>主管端 · 上傳給 Agent</span></div>
+        <div class="sbody">
+          <div class="drop">⬆ 拖曳檔案、貼連結或直接打字</div>
+          <div class="file">📄 交接文件_壽險專案.pdf</div>
+          <div class="file">🔗 客戶會議紀錄（連結）</div>
+          <div class="file">💬「週五前整理客戶需求」</div>
+          <div class="agentbox">🤖 已整理成 4 個任務<br>· 2 個放進 LV3「客戶產業」<br>· 2 個放進 LV4「團隊職責」</div>
+          <div class="sbtn">確認並推送給新人</div>
+        </div>
+      </div>
+      <div class="screen phone">
+        <div class="sbar"><span>新人端 · 小安</span></div>
+        <div class="sbody">
+          <div class="lvrow"><span class="px" style="font-size:9px;color:var(--gold)">LV 3</span><div class="mini-xp"><div style="width:62%"></div></div></div>
+          <div class="qcard done">✔ 找 HR 完成報到</div>
+          <div class="qcard done">✔ 領電腦、開帳號</div>
+          <div class="qcard now">▶ 讀客戶會議紀錄<small>先讀這份，再看簡報</small></div>
+          <div class="qcard">◻ 週五前整理客戶需求</div>
+          <div class="askbar">💬 問 AI 助手……</div>
+        </div>
+      </div>
+      <div class="screen">
+        <div class="sbar"><i></i><i></i><i></i><span>HR 端 · 卡關統計（匿名）</span></div>
+        <div class="sbody">
+          <p class="mute" style="font-size:13px">本月 12 位新人</p>
+          <div class="hbar"><span>LV1 報到</span><b style="width:18%"></b></div>
+          <div class="hbar"><span>LV2 方法論</span><b style="width:35%"></b></div>
+          <div class="hbar hot"><span>LV3 客戶產業</span><b style="width:88%"></b></div>
+          <div class="hbar"><span>LV4 團隊職責</span><b style="width:46%"></b></div>
+          <div class="agentbox" style="border-color:var(--pink);color:#ffd0de">⚠ LV3 提問最多：建議補一份「壽險業 10 分鐘入門」</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo -->
+  <section class="slide">
+    <div class="px tag">DEMO · 實際玩玩看</div>
+    <h2 style="margin-bottom:1.5vh">主管丟訊息 → 任務出現 → 小安去破關 → 問 AI <a href="demo.html" target="_blank" class="openfull">全螢幕開啟 ↗</a></h2>
+    <iframe src="demo.html" class="demo-frame" title="Onboarding Quest 互動 demo"></iframe>
+  </section>
+
+  <!-- 10 Bold -->
+  <section class="slide">
+    <div class="px tag">BONUS STAGE · 大膽延伸</div>
+    <h2>先寫進提案的未來想像</h2>
+    <div class="grid g2">
+      <div class="card pix"><span class="num">IDEA A</span><h3>職場版 MMORPG</h3><p>每間公司是一個國度，新人加入公會、接公司派的任務；技能樹對應公司的課程和技能清單。</p></div>
+      <div class="card pix"><span class="num">IDEA B</span><h3>前輩分身</h3><p>把有固定 SOP 的工作流程 agentic 化，新人可以問「上一任是怎麼做的」。<br><span class="mute">定位是讓大家更輕鬆，不是取代人。</span></p></div>
+    </div>
+  </section>
+
+  <!-- 11 Next -->
+  <section class="slide">
+    <div class="px tag">NEXT LEVEL · 下一步</div>
+    <h2>明天上課先問 IBM</h2>
+    <div class="grid g2">
+      <div class="card">
+        <h3 class="hc">問 IBM 的三個問題</h3>
+        <ol style="padding-left:1.2em">
+          <li>主管現在怎麼把 know-how 交接給新人？有沒有整理好的文件或機制？</li>
+          <li>新人大概會拿到多少份文件？有沒有建議的閱讀順序？</li>
+          <li>新人最常卡在哪些內部表單或系統？</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3 class="hl">還要決定</h3>
+        <ul>
+          <li>期末 demo 範圍：例如一層辦公室＋3～5 個關卡</li>
+          <li>訪談 IBM 新人，補上 IBM 自己的數據</li>
+          <li>成效指標：找到正確資料要多久、是否更清楚下一步</li>
+        </ul>
+        <p style="margin-top:10px"><span class="badge b-wait">待確認</span>文件能不能給 AI 讀、系統能不能串接</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="nav">
+  <button onclick="go(-1)" aria-label="上一頁">◀</button>
+  <div class="prog"><div id="bar"></div></div>
+  <span class="count" id="count"></span>
+  <button onclick="go(1)" aria-label="下一頁">▶</button>
+</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];let i=0;
+  function show(n){i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
+    document.getElementById('count').textContent=(i+1)+'/'+slides.length;
+    try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+  function go(d){show(i+d)}
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(1)}
+    if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}});
+  let tx=null;document.addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+  document.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(d<0?1:-1);tx=null});
+  const pile=document.getElementById('pile');for(let k=0;k<36;k++)pile.appendChild(document.createElement('i'));
+  const heat=document.getElementById('heat');
+  const vals=[.2,.35,.9,.55,.3,.15,.4,.75,.25,.6,.95,.3];
+  vals.forEach((v,k)=>{const d=document.createElement('div');
+    d.style.background=`rgb(${Math.round(70+185*v)},${Math.round(200-150*v)},${Math.round(160-90*v)})`;
+    d.textContent='L'+(k+1);heat.appendChild(d)});
+  show(parseInt(location.hash.slice(1)||'1',10)-1);
+</script>
+</body>
+</html>
