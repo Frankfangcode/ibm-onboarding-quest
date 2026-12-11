@@ -3,87 +3,181 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#232a4d">
+<meta name="theme-color" content="#ffd23f">
 <title>Onboarding Quest｜IBM 新人 3D RPG</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Lilita+One&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#232a4d;--navy2:#1a1f3a;--gold:#ffd166;--ink:#f4f6ff;--mute:#a9b0d6;--green:#6ee7a0;--pink:#ff8fb1}
+:root{--ink:#2a1d3a;--cream:#fff8e7;--yellow:#ffd23f;--orange:#ff7a3d;--teal:#2ec4b6;--pink:#ff5d8f;--purple:#7b4fd6;--mute:#7a6a8a;--green:#5ccb5f}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;background:#0d1024;color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;user-select:none}
+html,body{height:100%;overflow:hidden;background:#8fd8ff;color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;user-select:none}
 canvas#c{display:block;width:100%;height:100%;cursor:grab}
-.px{font-family:"Press Start 2P",monospace}
+.px{font-family:"Lilita One","Noto Sans TC",sans-serif;font-weight:400;letter-spacing:.03em}
 .hud{position:fixed;pointer-events:none;z-index:3}
-.panel{background:rgba(26,31,58,.82);border:1px solid rgba(255,255,255,.14);border-radius:14px;backdrop-filter:blur(8px)}
-#loc{top:14px;left:14px;padding:9px 14px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
-#loc i{font-style:normal;color:var(--gold)}
-#story{top:58px;left:14px;padding:8px 14px;font-size:14px;font-weight:700}
-#story b{color:var(--gold)}
-#compass{top:14px;left:50%;transform:translateX(-50%);width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
-#needle{font:900 14px/1 "Noto Sans TC";color:#ff6b6b;transition:transform .1s}
-#music{top:14px;left:calc(50% + 34px);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:16px;color:var(--mute)}
-#mini{top:14px;right:14px;width:200px;height:140px;padding:6px}
-#mini canvas{width:100%;height:100%;border-radius:9px;background:#141834}
-#log{top:166px;right:14px;width:290px;padding:12px 14px;max-height:calc(100% - 270px);overflow:auto;pointer-events:auto}
-#log h4{font-family:"Press Start 2P";font-size:9px;color:var(--gold);margin-bottom:10px;display:flex;justify-content:space-between}
-.q{display:flex;gap:9px;padding:8px 0;border-top:1px solid rgba(255,255,255,.08);font-size:13.5px;line-height:1.45}
-.q .lv{font-family:"Press Start 2P";font-size:8px;flex:none;width:34px;padding-top:3px;color:#5eead4}
-.q.dept .lv{color:var(--pink)}
-.q small{display:block;color:var(--mute);font-size:11.5px}
-.q.done{opacity:.45}.q.done span.t{text-decoration:line-through}
-.q.new{animation:flash 1.2s ease 2}
-@keyframes flash{50%{background:rgba(255,209,102,.18)}}
-.q .src{display:inline-block;font-size:10.5px;background:#3a2140;color:#ffb3cb;border-radius:6px;padding:1px 6px;margin-top:3px}
-#xp{bottom:16px;left:50%;transform:translateX(-50%);width:380px;padding:10px 14px}
-#xp .row{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-bottom:6px}
-#xp .row b{font-family:"Press Start 2P";font-size:9px;color:var(--gold)}
-#xp .bar{height:10px;border-radius:99px;background:#2d3566;overflow:hidden}
-#xp .bar div{height:100%;width:0;background:linear-gradient(90deg,#5eead4,#6ee7a0);transition:width .6s}
-#prompt{bottom:84px;left:50%;transform:translateX(-50%);padding:9px 16px;font-size:14px;font-weight:700;display:none}
-#prompt kbd{font-family:"Press Start 2P";font-size:10px;background:var(--gold);color:#222;padding:4px 7px;border-radius:5px;margin-right:8px}
-#keys{bottom:16px;left:14px;padding:10px 12px;font-size:11.5px;color:var(--mute);line-height:1.9}
-#keys kbd{font-family:inherit;font-weight:700;color:var(--ink);background:#2d3566;border-radius:5px;padding:1px 6px}
-#aiBtn{bottom:16px;right:14px;padding:12px 16px;font-weight:700;font-size:14px;pointer-events:auto;cursor:pointer;display:flex;gap:8px;align-items:center}
-#aiBtn kbd{font-family:"Press Start 2P";font-size:9px;background:#2d3566;padding:3px 6px;border-radius:4px}
+.panel{background:var(--cream);border:3px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink)}
+#loc{top:14px;left:14px;padding:7px 16px 7px 8px;display:flex;align-items:center;gap:9px;font-weight:900;font-size:16px;background:var(--yellow)}
+#loc i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font-size:12px}
+/* current objective */
+#obj{top:66px;left:14px;padding:8px 14px 9px;max-width:min(360px,60vw);background:#fff}
+#obj .r1{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px}
+#obj .clk{font:400 16px "Lilita One";background:var(--ink);color:var(--yellow);border-radius:8px;padding:1px 8px;flex:none}
+#obj small{display:block;font-size:12px;color:var(--mute);font-weight:700;margin-top:3px}
+#inv{top:146px;left:14px;display:flex;gap:6px;flex-wrap:wrap;max-width:360px}
+#inv span{background:#fff;border:2px solid var(--ink);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:900;box-shadow:0 3px 0 var(--ink)}
+#inv span.new{animation:pop .6s}
+@keyframes pop{40%{transform:scale(1.3)}}
+#compass{top:14px;left:50%;transform:translateX(-50%);width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#fff}
+#needle{font:24px/1 "Lilita One";color:var(--pink);transition:transform .1s}
+/* timetable (hamburger) */
+#ttBtn{top:14px;right:14px;padding:8px 14px;font-weight:900;font-size:15px;display:flex;align-items:center;gap:9px;pointer-events:auto;cursor:pointer;background:var(--yellow)}
+#ttBtn .ham{font-size:20px;line-height:1}
+#ttBtn b{font:400 15px "Lilita One";background:var(--ink);color:#fff;border-radius:99px;padding:1px 9px}
+#ttBtn kbd{font:400 12px "Lilita One";background:#fff;border:2px solid var(--ink);border-radius:6px;padding:0 5px}
+#ttBtn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+#tt{top:72px;right:14px;width:330px;max-height:calc(100% - 180px);overflow:auto;padding:12px 12px 10px;pointer-events:auto;display:none;background:#fff}
+#tt.open{display:block;animation:drop .22s ease}
+@keyframes drop{from{transform:translateY(-10px)}}
+#tt h4{font:400 19px "Lilita One";display:flex;justify-content:space-between;align-items:center;margin:0 4px 6px}
+#tt h4 span{font-size:13px;background:var(--orange);color:#fff;border:2px solid var(--ink);border-radius:99px;padding:0 9px}
+#tt h6{font-size:13.5px;font-weight:900;margin:10px 4px 4px;padding-top:10px;border-top:3px dashed rgba(42,29,58,.25)}
+.tr{display:grid;grid-template-columns:46px 18px 1fr;gap:6px;align-items:start;padding:7px 6px;border-radius:10px;font-size:13.5px;font-weight:900;line-height:1.4}
+.tr>b{font:400 15px "Lilita One";color:var(--teal);padding-top:1px}
+.tr>i{font-style:normal;color:var(--mute)}
+.tr small{display:block;font-size:11.5px;color:var(--mute);font-weight:700}
+.tr.now{background:var(--yellow);box-shadow:inset 0 0 0 2px var(--ink)}
+.tr.now>b,.tr.now>i{color:var(--ink)}
+.tr.done{opacity:.5}.tr.done .t{text-decoration:line-through}
+.tr.done>i{color:#2f9e44}
+.tr.new{animation:flash 1.2s ease 2}
+@keyframes flash{50%{background:rgba(255,210,63,.6)}}
+.tr .src{display:inline-block;font-size:10.5px;background:#ffe0ea;color:#c2185b;border-radius:6px;padding:1px 6px;margin-top:3px}
+.tr .due{color:var(--orange);font-size:11px;margin-left:4px}
+.tr.empty{display:block;color:var(--mute);font-weight:500;font-size:12.5px}
+#xp{bottom:18px;left:50%;transform:translateX(-50%);width:390px;padding:9px 14px 11px;background:#fff}
+#xp .row{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:900;margin-bottom:6px}
+#xp .row b{font:400 18px "Lilita One";color:var(--orange)}
+#xp .bar{height:16px;border-radius:99px;background:#eadfcf;border:2px solid var(--ink);overflow:hidden}
+#xp .bar div{height:100%;width:0;background:repeating-linear-gradient(-45deg,#ffd23f 0 10px,#ffbe1a 10px 20px);border-right:2px solid var(--ink);transition:width .6s}
+#prompt{bottom:96px;left:50%;transform:translateX(-50%);padding:8px 16px 8px 8px;font-size:15px;font-weight:900;display:none;background:var(--yellow);white-space:nowrap}
+#prompt kbd{font:400 15px "Lilita One";background:var(--ink);color:var(--yellow);padding:3px 9px;border-radius:8px;margin-right:8px}
+#keys{bottom:18px;left:14px;padding:9px 12px;font-size:12px;font-weight:700;line-height:2;background:#fff}
+#keys kbd{font-family:inherit;font-weight:900;color:#fff;background:var(--ink);border-radius:6px;padding:1px 7px}
+#aiBtn{bottom:18px;right:14px;padding:11px 16px;font-weight:900;font-size:15px;pointer-events:auto;cursor:pointer;display:flex;gap:8px;align-items:center;background:var(--purple);color:#fff}
+#aiBtn kbd{font:400 13px "Lilita One";background:#fff;color:var(--ink);padding:2px 7px;border-radius:6px}
 /* dialog */
-#dlg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(760px,92vw);padding:18px 22px;z-index:6;display:none;pointer-events:auto}
-#dlg .who{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-#dlg .who b{font-size:16px}
-#dlg .who span{font-size:12px;color:var(--mute)}
-#dlg .face{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:18px}
-#dlg p{font-size:16px;line-height:1.7;min-height:54px}
-#dlg .opts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-#dlg button,.ai button{font:700 14px "Noto Sans TC";border:1px solid rgba(255,255,255,.2);background:#2d3566;color:var(--ink);padding:9px 14px;border-radius:10px;cursor:pointer}
-#dlg button.pri{background:var(--gold);color:#222;border-color:var(--gold)}
+#dlg{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);width:min(760px,92vw);padding:18px 22px;z-index:6;display:none;pointer-events:auto;background:#fff}
+#dlg .who{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+#dlg .who b{font-size:19px;font-weight:900}
+#dlg .who span{font-size:12.5px;color:var(--mute);font-weight:700}
+#dlg .face{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:26px;border:3px solid var(--ink)}
+#dlg p{font-size:16px;font-weight:700;line-height:1.7;min-height:54px}
+#dlg .opts{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+#dlg button,.ai button,#modal button{font:900 14px "Noto Sans TC";border:3px solid var(--ink);background:#fff;color:var(--ink);padding:8px 14px;border-radius:12px;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+#dlg button:hover,.ai button:hover,#modal button:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
+#dlg button:active,.ai button:active,#modal button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+#dlg button.pri,#modal button.pri{background:var(--yellow)}
+#modal button:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:0 4px 0 var(--ink)}
+/* modal for mini-activities */
+#modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,94vw);max-height:90vh;overflow:auto;z-index:9;display:none;padding:18px 22px 20px;background:#fff;pointer-events:auto}
+#modal h3{font-size:20px;font-weight:900;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+#modal h3 span{font:400 15px "Lilita One";background:var(--teal);color:#fff;border:2px solid var(--ink);border-radius:99px;padding:1px 10px;white-space:nowrap}
+#modal .sub{font-size:13px;color:var(--mute);font-weight:700;margin-bottom:10px;line-height:1.6}
+.mfoot{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:14px;flex-wrap:wrap}
+.mfoot .sp{margin-right:auto;font-size:12.5px;font-weight:700;color:var(--mute)}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.doc{display:flex;gap:12px;align-items:center;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;margin-bottom:8px;background:var(--cream);transition:background .3s}
+.doc>div{flex:1}
+.doc b{font-size:14.5px}
+.doc small{display:block;font-size:12.5px;color:#5c4d6c;font-weight:500;line-height:1.55;margin-top:2px}
+.doc small em{font-style:normal;font-weight:900;color:var(--ink)}
+.doc.signed{background:#e3f8e6}
+.doc .sign{flex:none;min-width:84px}
+#modal .doc.signed .sign{background:var(--green);color:#fff;opacity:1}
+.pct{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+#modal .pct button{padding:2px 9px;font-size:12.5px;box-shadow:0 2px 0 var(--ink);border-width:2px}
+#modal .pct button.on{background:var(--teal);color:#fff}
+.calc{font-size:12px;font-weight:700;color:#13897f;margin-top:6px}
+.calc.warn{color:#e03131}
+.cam{position:relative;height:250px;border-radius:14px;background:#1f2a44;border:3px solid var(--ink);display:grid;place-items:center;overflow:hidden;margin-bottom:12px}
+.cam .bg{position:absolute;inset:16px 90px;background:#2f6fe0;border-radius:8px}
+.cam .face{position:relative;font-size:112px;line-height:1}
+.cam .face em{position:absolute;right:-36px;bottom:-4px;font-size:46px;font-style:normal}
+.cam .cor{position:absolute;width:28px;height:28px;border:4px solid #fff}
+.cam .c1{top:14px;left:14px;border-right:0;border-bottom:0}.cam .c2{top:14px;right:14px;border-left:0;border-bottom:0}
+.cam .c3{bottom:14px;left:14px;border-right:0;border-top:0}.cam .c4{bottom:14px;right:14px;border-left:0;border-top:0}
+.cam .rec{position:absolute;top:16px;left:52px;color:#ff6b6b;font:400 14px "Lilita One"}
+.cam .cnt{position:absolute;font:400 96px "Lilita One";color:#fff;-webkit-text-stroke:10px var(--ink);paint-order:stroke fill}
+.cam .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.cam .flash.go{animation:fl .7s}
+@keyframes fl{0%{opacity:1}100%{opacity:0}}
+.poses{display:flex;gap:8px;flex-wrap:wrap}
+#modal .poses button.on{background:var(--yellow)}
+.badge{width:250px;margin:8px auto 4px;border:3px solid var(--ink);border-radius:16px;overflow:hidden;text-align:center;box-shadow:0 6px 0 var(--ink);background:#fff;animation:pop .6s}
+.badge .bh{background:#1f70c1;color:#fff;font:400 18px "Lilita One";padding:8px;letter-spacing:.05em}
+.badge .bp{position:relative;width:112px;height:112px;margin:14px auto 8px;border-radius:14px;background:#2f6fe0;display:grid;place-items:center;font-size:66px;border:3px solid var(--ink)}
+.badge .bp em{position:absolute;right:-14px;bottom:-10px;font-size:30px;font-style:normal}
+.badge b{font-size:22px;display:block}
+.badge small{display:block;font-size:12.5px;color:var(--mute);font-weight:700}
+.badge .bn{font-size:11px;font-weight:700;margin:6px 0 10px}
+.badge .bc{height:22px;margin:0 34px 14px;background:repeating-linear-gradient(90deg,#2a1d3a 0 2px,#fff 2px 4px,#2a1d3a 4px 7px,#fff 7px 9px,#2a1d3a 9px 10px,#fff 10px 13px)}
+.slide{border:3px solid var(--ink);border-radius:14px;background:linear-gradient(135deg,#2f6fe0,#1f4fb0);color:#fff;padding:22px 26px;min-height:210px}
+.slide .n{font:400 13px "Lilita One";opacity:.8;letter-spacing:.06em}
+.slide h2{font-size:25px;font-weight:900;margin:6px 0 10px}
+.slide p{font-size:15.5px;font-weight:500;line-height:1.8}
+.slide p b{color:var(--yellow)}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.dots i{width:10px;height:10px;border-radius:50%;background:#e5dfef;border:2px solid var(--ink)}
+.dots i.on{background:var(--yellow)}
+.quiz button{display:block;width:100%;text-align:left;margin-bottom:9px}
+#modal .quiz button.ok{background:var(--green);color:#fff}
+#modal .quiz button.bad{background:#ff9b9b}
+.laptop{margin:4px auto 0;width:min(430px,100%)}
+.laptop .scr{height:210px;background:#0f1a2e;border:10px solid var(--ink);border-radius:14px 14px 4px 4px;color:#e8f0ff;padding:14px;font-size:14px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.laptop .base{height:14px;background:#b8b2c8;border:3px solid var(--ink);border-radius:0 0 14px 14px;margin:0 -18px}
+.laptop .fld{background:#1d2c4a;border-radius:8px;padding:6px 12px;width:82%;text-align:left;font-weight:500;font-size:13px}
+.laptop .ttl{font:400 20px "Lilita One";color:#7ee8ff}
+.str{width:82%;height:10px;border-radius:99px;background:#1d2c4a;overflow:hidden}.str div{height:100%;width:0;background:var(--green);transition:width 1.1s}
+.its{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;font-weight:900;font-size:14px;margin-top:6px}
+.its.cur{background:var(--yellow);box-shadow:inset 0 0 0 2px var(--ink)}
+.its.ok{opacity:.55}
+.its span{flex:1}
 /* ai */
-.ai{position:fixed;right:14px;bottom:72px;width:330px;height:420px;z-index:6;display:none;flex-direction:column;padding:14px;pointer-events:auto}
-.ai h5{font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between}
-.ai .chat{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.55}
-.ai .m{padding:8px 11px;border-radius:12px;max-width:90%}
-.ai .m.u{align-self:flex-end;background:#2f4a7a}
-.ai .m.a{background:#2d3566}
-.ai .m small{display:block;color:#5eead4;font-size:11px;margin-top:4px}
-.ai .m small.h{color:var(--gold)}
-.ai .qs{display:flex;flex-direction:column;gap:6px;margin-top:8px}
-.ai .qs button{font-size:12.5px;font-weight:500;text-align:left;padding:7px 10px}
+.ai{position:fixed;right:14px;bottom:80px;width:340px;height:430px;z-index:11;display:none;flex-direction:column;padding:14px;pointer-events:auto}
+.ai h5{font-size:16px;font-weight:900;margin-bottom:10px;display:flex;justify-content:space-between}
+.ai .chat{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;font-size:13.5px;font-weight:500;line-height:1.55}
+.ai .m{padding:8px 11px;border-radius:14px;max-width:90%;border:2px solid var(--ink)}
+.ai .m.u{align-self:flex-end;background:var(--teal);color:#fff;font-weight:700}
+.ai .m.a{background:#fff}
+.ai .m small{display:block;color:#13897f;font-size:11px;font-weight:700;margin-top:4px}
+.ai .m small.h{color:var(--orange)}
+.ai .qs{display:flex;flex-direction:column;gap:7px;margin-top:10px;max-height:150px;overflow:auto;padding-bottom:4px}
+.ai .qs button{font-size:12.5px;text-align:left;padding:6px 10px;box-shadow:0 3px 0 var(--ink)}
 /* toast */
-#toast{position:fixed;top:72px;left:50%;transform:translate(-50%,-140px);padding:12px 18px;z-index:7;transition:.4s;text-align:center;font-weight:700;font-size:15px}
-#toast.show{transform:translate(-50%,0)}
-#toast .px{display:block;font-size:11px;color:var(--gold);margin-bottom:6px}
+#toast{position:fixed;top:80px;left:50%;transform:translate(-50%,-260px) rotate(-2deg);padding:12px 22px;z-index:12;transition:transform .45s cubic-bezier(.3,1.6,.5,1);text-align:center;font-weight:900;font-size:15px;background:var(--yellow);max-width:92vw}
+#toast.show{transform:translate(-50%,0) rotate(-2deg)}
+#toast .px{display:block;font-size:26px;color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;margin-bottom:2px}
 /* big map */
 #bigmap{position:fixed;inset:6%;z-index:8;display:none;padding:16px;pointer-events:auto}
-#bigmap canvas{width:100%;height:calc(100% - 34px);border-radius:12px;background:#141834}
-#bigmap .lg{display:flex;gap:18px;font-size:12.5px;color:var(--mute);margin-bottom:10px}
+#bigmap canvas{width:100%;height:calc(100% - 36px);border-radius:12px;border:3px solid var(--ink)}
+#bigmap .lg{display:flex;gap:18px;font-size:13px;font-weight:900;margin-bottom:10px}
 /* title */
-#title{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,rgba(35,42,77,.75),rgba(10,12,28,.95));text-align:center;padding:20px}
-#title .tag{font-size:12px;color:var(--mute);letter-spacing:.2em;margin-bottom:18px}
-#title h1{font-family:"Press Start 2P";font-size:clamp(24px,4.4vw,52px);line-height:1.4;color:#fff;text-shadow:4px 4px 0 #3b3fc4}
-#title h2{font-size:clamp(16px,2vw,22px);font-weight:500;color:var(--mute);margin:16px 0 34px}
-#start{font:900 18px "Noto Sans TC";background:var(--gold);color:#222;border:none;padding:16px 34px;border-radius:14px;cursor:pointer;box-shadow:0 6px 0 #b8860b}
-#start span{display:block;font-family:"Press Start 2P";font-size:10px;margin-top:6px;animation:bl 1.2s steps(2) infinite}
-@keyframes bl{50%{opacity:0}}
-#title .ctrl{margin-top:30px;font-size:13px;color:var(--mute);line-height:2}
-#title .ctrl kbd{font-family:inherit;font-weight:700;color:#fff;background:#2d3566;border-radius:5px;padding:2px 7px}
-#reset{margin-top:16px;background:none;border:none;color:#6b72a6;font-size:12px;cursor:pointer;text-decoration:underline}
+#title{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;overflow:hidden;background:#ffc93a}
+#title::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 50%,#ffd84f 0 9deg,#ffbf2e 9deg 18deg);animation:spin 60s linear infinite;z-index:-1}
+@keyframes spin{to{transform:rotate(360deg)}}
+#title .tag{font-size:13px;font-weight:900;color:var(--yellow);background:var(--ink);border-radius:99px;padding:5px 16px;letter-spacing:.15em;margin-bottom:18px}
+#title h1{font:400 clamp(52px,9vw,120px)/.95 "Lilita One";color:#fff;-webkit-text-stroke:14px var(--ink);paint-order:stroke fill;text-shadow:0 10px 0 var(--ink);transform:rotate(-3deg);letter-spacing:.02em}
+#title h1 em{font-style:normal;color:var(--pink);display:block}
+#title .zoo{font-size:clamp(30px,4vw,46px);margin:18px 0 6px;letter-spacing:.15em;animation:hop 1s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-8px)}}
+#title h2{font-size:clamp(16px,2vw,21px);font-weight:900;color:var(--ink);margin:6px 0 28px}
+#start{font:900 20px "Noto Sans TC";background:var(--pink);color:#fff;border:4px solid var(--ink);padding:14px 38px;border-radius:18px;cursor:pointer;box-shadow:0 8px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+#start:hover{transform:translateY(-2px) scale(1.03)}
+#start:active{transform:translateY(6px);box-shadow:0 2px 0 var(--ink)}
+#start span{display:block;font:400 14px "Lilita One";letter-spacing:.12em;margin-top:2px;animation:bl 1.2s steps(2) infinite}
+@keyframes bl{50%{opacity:.25}}
+#title .ctrl{margin-top:30px;font-size:13px;font-weight:700;color:var(--ink);line-height:2.2}
+#title .ctrl kbd{font-family:inherit;font-weight:900;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:6px;padding:1px 7px}
+#reset{margin-top:14px;background:none;border:none;color:var(--ink);opacity:.6;font-size:12px;font-weight:700;cursor:pointer;text-decoration:underline}
 body.preview #title,body.preview #keys,body.preview #aiBtn{display:none}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
@@ -91,32 +185,34 @@ body.preview #title,body.preview #keys,body.preview #aiBtn{display:none}
 <body>
 <canvas id="c"></canvas>
 
-<div id="loc" class="hud panel"><i>◉</i><span id="locName">大廳</span></div>
-<div id="story" class="hud panel">◆ 上手任務 <b id="doneN">0</b>／<span id="totN">0</span></div>
+<div id="loc" class="hud panel"><i>●</i><span id="locName">大廳</span></div>
+<div id="obj" class="hud panel"></div>
+<div id="inv" class="hud"></div>
 <div id="compass" class="hud panel"><div id="needle">N</div></div>
-<div id="music" class="hud panel">♪</div>
-<div id="mini" class="hud panel"><canvas id="mc" width="400" height="280"></canvas></div>
-<div id="log" class="hud panel"><h4><span>QUEST LOG</span><span id="lvTxt">LV 1</span></h4><div id="qlist"></div></div>
-<div id="xp" class="hud panel"><div class="row"><span>小安 · Campus Hire</span><b id="lvl">LV 1</b></div><div class="bar"><div id="xpb"></div></div></div>
+<div id="ttBtn" class="hud panel" onclick="toggleTT()"><span class="ham">☰</span>今日行程 <b id="ttCount">0/7</b><kbd>T</kbd></div>
+<div id="tt" class="hud panel"><div id="ttBody"></div></div>
+<div id="xp" class="hud panel"><div class="row"><span>🐶 小安 · Campus Hire</span><b id="lvl">LV 1</b></div><div class="bar"><div id="xpb"></div></div></div>
 <div id="prompt" class="hud panel"><kbd>E</kbd><span id="promptTxt"></span></div>
-<div id="keys" class="hud panel"><kbd>WASD</kbd> 移動　<kbd>Shift</kbd> 奔跑　<kbd>Space</kbd> 跳躍<br><kbd>E</kbd> 互動　<kbd>Q</kbd> AI 助手　<kbd>M</kbd> 地圖　拖曳轉視角</div>
+<div id="keys" class="hud panel"><kbd>WASD</kbd> 移動　<kbd>Shift</kbd> 奔跑　<kbd>Space</kbd> 跳躍<br><kbd>E</kbd> 互動　<kbd>T</kbd> 行程　<kbd>Q</kbd> AI 助手　<kbd>M</kbd> 地圖</div>
 <div id="aiBtn" class="hud panel" onclick="toggleAI()">✦ AI 助手 <kbd>Q</kbd></div>
 
 <div id="dlg" class="panel"><div class="who"><div class="face" id="dFace"></div><div><b id="dName"></b><br><span id="dRole"></span></div></div><p id="dText"></p><div class="opts" id="dOpts"></div></div>
+<div id="modal" class="panel"></div>
 
-<div class="ai panel" id="ai"><h5><span>✦ AI 助手</span><span style="cursor:pointer;color:var(--mute)" onclick="toggleAI()">✕</span></h5>
+<div class="ai panel" id="ai"><h5><span>✦ AI 助手</span><span style="cursor:pointer" onclick="toggleAI()">✕</span></h5>
   <div class="chat" id="aiChat"><div class="m a">嗨小安！有問題都可以問我，我會附上出處；答不出來的會幫你轉給對的人。</div></div>
   <div class="qs" id="aiQs"></div></div>
 
 <div id="toast" class="panel"></div>
-<div id="bigmap" class="panel"><div class="lg"><span>◆ 有任務的 NPC</span><span style="color:#6ee7a0">● 已完成</span><span style="color:#8ab4ff">▲ 你的位置</span><span style="margin-left:auto">按 M 關閉</span></div><canvas id="bmc" width="1200" height="760"></canvas></div>
+<div id="bigmap" class="panel"><div class="lg"><span style="color:#d99a00">★ 下一站</span><span style="color:#13897f">◆ 有任務</span><span style="color:var(--pink)">▲ 你的位置</span><span style="margin-left:auto">按 M 關閉</span></div><canvas id="bmc" width="1200" height="760"></canvas></div>
 
 <div id="title">
   <div class="tag">IBM CONSULTING · 新人上手</div>
-  <h1>ONBOARDING<br>QUEST</h1>
-  <h2>小安的第一週：走一遍辦公室，一關一關上手</h2>
+  <h1>ONBOARDING<em>QUEST!</em></h1>
+  <div class="zoo">🐹🐰🦝🐼🐶🐻🐱🐭</div>
+  <h2>小安的報到日：照著今日行程，一站一站完成</h2>
   <button id="start">開始上班<span>PRESS START</span></button>
-  <div class="ctrl"><kbd>WASD</kbd> 移動 · <kbd>Shift</kbd> 奔跑 · <kbd>Space</kbd> 跳躍 · <kbd>E</kbd> 互動 · <kbd>Q</kbd> AI 助手 · <kbd>M</kbd> 地圖 · 拖曳滑鼠轉視角</div>
+  <div class="ctrl"><kbd>WASD</kbd> 移動 · <kbd>Shift</kbd> 奔跑 · <kbd>Space</kbd> 跳躍 · <kbd>E</kbd> 互動 · <kbd>T</kbd> 今日行程 · <kbd>Q</kbd> AI 助手 · <kbd>M</kbd> 地圖 · 拖曳滑鼠轉視角</div>
   <button id="reset">重置 demo（清除主管推送的任務）</button>
 </div>
 
@@ -127,156 +223,550 @@ if(PREVIEW)document.body.classList.add('preview');
 
 /* ---------- data ---------- */
 const ZONES=[
-  {id:'lobby',name:'大廳',x0:-8,x1:8,z0:8,z1:20,col:0xd9dde8},
-  {id:'hr',name:'HR 辦公室',x0:-28,x1:-15,z0:-20,z1:-6,col:0xbfe8c9},
-  {id:'it',name:'IT 服務台',x0:-13,x1:-1,z0:-20,z1:-6,col:0xbcd6f5},
-  {id:'learn',name:'學習中心',x0:1,x1:13,z0:-20,z1:-6,col:0xf2f0e6},
-  {id:'client',name:'客戶產業資料室',x0:15,x1:28,z0:-20,z1:-6,col:0xf7e3a1},
-  {id:'team',name:'專案團隊區',x0:-28,x1:-11,z0:2,z1:20,col:0xf7c8d6},
-  {id:'cafe',name:'茶水間',x0:15,x1:28,z0:4,z1:18,col:0xe8d5c0},
+  {id:'lobby',name:'大廳',x0:-8,x1:8,z0:8,z1:20,col:0xffe9a8,sign:'#ffd23f'},
+  {id:'hr',name:'HR 辦公室',x0:-28,x1:-15,z0:-20,z1:-6,col:0xb8f0d8,sign:'#2ec4b6'},
+  {id:'it',name:'IT 服務台',x0:-13,x1:-1,z0:-20,z1:-6,col:0xbfe0ff,sign:'#4f8cff'},
+  {id:'learn',name:'學習中心',x0:1,x1:13,z0:-20,z1:-6,col:0xfff2c2,sign:'#ff7a3d'},
+  {id:'client',name:'客戶產業資料室',x0:15,x1:28,z0:-20,z1:-6,col:0xffd59e,sign:'#7b4fd6'},
+  {id:'team',name:'專案團隊區',x0:-28,x1:-11,z0:2,z1:20,col:0xffc6dc,sign:'#ff5d8f'},
+  {id:'cafe',name:'茶水間',x0:15,x1:28,z0:4,z1:18,col:0xe9d0ff,sign:'#a0612f'},
 ];
 const NPCS=[
-  {id:'hr',name:'小美',role:'HR 夥伴',x:-21,z:-12,shirt:0x3aa565,face:'🧾',idle:'有行政問題，例如請假、薪資，可以問 AskHR 喔！'},
-  {id:'it',name:'阿哲',role:'IT 服務台',x:-7,z:-12,shirt:0x2e6bd8,face:'💻',idle:'電腦有問題再來找我，記得開 2FA。'},
-  {id:'learn',name:'Lin',role:'學習中心',x:7,z:-12,shirt:0x14a3a3,face:'📚',idle:'課程一年內上完就好，先上專案需要的。'},
-  {id:'client',name:'David',role:'資深顧問 · 客戶產業',x:21,z:-12,shirt:0xd9a31a,face:'🏦',idle:'客戶的產業資料都在這間，看不懂的術語可以問 AI 助手。'},
-  {id:'leader',name:'王經理',role:'專案 Leader',x:-19,z:10,shirt:0xd6456e,face:'🤝',idle:'我交代的事情都會透過 Quest Agent 整理到你的任務清單。'},
-  {id:'peer',name:'Amy',role:'同梯新人',x:21,z:11,shirt:0x8a5cf6,face:'☕',idle:'我也是上個月才進來的！卡住就問 AI 助手，真的找不到再問人。'},
+  {id:'reception',name:'Momo',role:'大廳櫃台',x:5,z:12.9,rot:0,shirt:0xff7a3d,sp:'hamster',face:'🐹',idle:'今天的行程都在右上角的「今日行程」，迷路了就看地上的黃色箭頭！'},
+  {id:'hr',name:'小美',role:'HR 夥伴',x:-21.2,z:-12.6,rot:0,shirt:0x2ec4b6,sp:'bunny',face:'🐰',idle:'之後請假、薪資的問題，可以先問 AI 助手或 AskHR 喔！'},
+  {id:'it',name:'阿哲',role:'IT 服務台',x:-7,z:-12,shirt:0x4f8cff,sp:'raccoon',face:'🦝',idle:'電腦有問題就開 IT ticket，記得 2FA 不要關掉。'},
+  {id:'learn',name:'Lin',role:'學習中心',x:7,z:-12,shirt:0xff7a3d,sp:'panda',face:'🐼',idle:'課程一年內上完就好，先上專案需要的。'},
+  {id:'client',name:'David',role:'資深顧問 · 客戶產業',x:21,z:-12,shirt:0x7b4fd6,sp:'bear',face:'🐻',idle:'客戶的產業資料都在這間，看不懂的術語可以問 AI 助手。'},
+  {id:'leader',name:'王經理',role:'專案 Leader',x:-19,z:10,shirt:0xff5d8f,sp:'cat',face:'🐱',idle:'我交代的事情都會透過 Quest Agent 整理到你的行程表。'},
+  {id:'peer',name:'Amy',role:'同梯 Buddy',x:21,z:11,shirt:0xffd23f,sp:'mouse',face:'🐭',idle:'我上個月才進來的！卡住就問 AI 助手，真的找不到再問人。'},
 ];
+const SPOTS=[
+  {id:'photo',name:'拍照角',role:'HR 辦公室',face:'📸',x:-17.2,z:-17.3,shirt:0x2f6fe0,idle:'員工證已經拍好囉，這片藍色背板很上相吧！'},
+  {id:'brief',name:'說明會區',role:'HR 辦公室',face:'📺',x:-25.3,z:-14.6,shirt:0xff7a3d,idle:'說明會的簡報之後可以在 HR 自助系統重看。'},
+];
+// Day 1 time table — each slot is one interaction in the world
+const STEPS=[
+  {id:'s1',time:'09:00',title:'大廳集合',where:'大廳 · 櫃台 Momo',target:'reception',hint:'到大廳櫃台找 Momo 換訪客證'},
+  {id:'s2',time:'09:15',title:'簽文件',where:'HR 辦公室 · 小美',target:'hr',hint:'到 HR 辦公室找小美簽到職文件'},
+  {id:'s3',time:'10:00',title:'拍照、領證',where:'HR 辦公室 · 拍照角',target:'photo',hint:'到 HR 辦公室後方的拍照角拍員工證照片'},
+  {id:'s4',time:'10:30',title:'新人說明會',where:'HR 辦公室 · 說明會區',target:'brief',hint:'到 HR 辦公室的說明會螢幕前坐好'},
+  {id:'s5',time:'12:00',title:'歡迎午餐',where:'茶水間 · Buddy Amy',target:'peer',hint:'到茶水間跟 buddy Amy 吃午餐'},
+  {id:'s6',time:'13:30',title:'交給主管',where:'專案團隊區 · 王經理',target:'leader',hint:'到專案團隊區見王經理'},
+  {id:'s7',time:'14:00',title:'去 IT 領電腦',where:'IT 服務台 · 阿哲',target:'it',hint:'到 IT 服務台找阿哲領電腦'},
+];
+// first-week follow-ups (manager pushes from Quest Agent are appended here)
 const BASE=[
-  {id:'b1',lv:1,title:'找 HR 完成報到',npc:'hr',desc:'歡迎加入 IBM Consulting！這是你的員工證和第一週行程。行政問題之後可以直接問 AskHR。'},
-  {id:'b2',lv:1,title:'到 IT 服務台領電腦、開帳號',npc:'it',desc:'電腦設定好了。資安訓練在學習中心，記得開啟 2FA。'},
-  {id:'b3',lv:2,title:'在學習中心完成顧問方法論 101',npc:'learn',desc:'清單有 40 門課，但你進專案前先上這 3 門就好，其他照一年進度走。失效的連結我已經標起來了。'},
+  {id:'w1',lv:2,title:'完成必修線上課：資安、行為準則、個資',npc:'learn',due:'兩週內',desc:'清單有 40 門課，但必修的只有這 3 門，其他照一年進度走。失效的連結我已經標起來了。'},
+  {id:'w2',lv:2,title:'交第一張 timesheet（先報訓練代碼）',npc:'leader',due:'週五前',desc:'訓練代碼我傳給你了，週五下班前在系統送出就好。'},
+  {id:'w3',lv:2,title:'確認第一份薪資單',npc:'hr',due:'發薪日',desc:'發薪後到 HR 自助系統看薪資單，確認帳戶和扶養人數都正確。'},
 ];
 let tasks=BASE.map(t=>({...t}));
 let doneSet=new Set();
+let stepIdx=0;
 function loadPushed(){let p=[];try{p=JSON.parse(localStorage.getItem('oq-tasks')||'[]')}catch(e){}
   let added=0;p.forEach(t=>{if(!tasks.find(x=>x.id===t.id)){tasks.push({...t,pushed:true});added++}});return added}
 loadPushed();
-if(PREVIEW&&!tasks.some(t=>t.pushed)){tasks.push({id:'a1',lv:3,title:'讀客戶上次的會議紀錄',npc:'client',pushed:true},{id:'a3',lv:4,title:'跟王經理確認第一週職責',npc:'leader',pushed:true});doneSet.add('b1')}
+if(PREVIEW){stepIdx=2;if(!tasks.some(t=>t.pushed))tasks.push({id:'a1',lv:3,title:'讀客戶上次的會議紀錄',npc:'client',pushed:true},{id:'a3',lv:4,title:'跟王經理確認第一週職責',npc:'leader',pushed:true})}
+
+// wait (briefly) for the fonts used in 3D labels
+const LABEL_TEXT=ZONES.map(z=>z.name).join('')+NPCS.map(n=>n.name+n.role).join('')+SPOTS.map(s=>s.name).join('')+'小安（你）IBM Consulting · Welcome! People & Culture 新人說明會';
+await Promise.race([Promise.all([document.fonts.load('900 48px "Noto Sans TC"',LABEL_TEXT),document.fonts.load('48px "Lilita One"','!ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz&')]).catch(()=>{}),new Promise(r=>setTimeout(r,2500))]);
 
 /* ---------- three ---------- */
+const INK=0x2a1d3a;
 const canvas=document.getElementById('c');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0xbfd4ee);scene.fog=new THREE.Fog(0xbfd4ee,55,110);
-const camera=new THREE.PerspectiveCamera(55,1,.1,300);
-scene.add(new THREE.HemisphereLight(0xffffff,0x8a93b8,1.1));
-const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(20,40,15);sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45,far:120});scene.add(sun);
+scene.background=new THREE.Color(0x8fd8ff);scene.fog=new THREE.Fog(0x8fd8ff,70,150);
+const camera=new THREE.PerspectiveCamera(45,1,.1,400);
+scene.add(new THREE.HemisphereLight(0xe6f6ff,0x6fbf4a,1.4));
+const sun=new THREE.DirectionalLight(0xfff1d6,2.3);sun.position.set(25,45,20);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-50,right:50,top:50,bottom:-50,far:140});sun.shadow.bias=-.0005;scene.add(sun);
 
-const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.85});
-function box(w,h,d,c,x,y,z,cast=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;scene.add(m);return m}
-// floor
-const floor=box(64,.4,48,0xeef1f6,0,-.2,0,false);
-const grid=new THREE.GridHelper(64,32,0xd5dbe7,0xd5dbe7);grid.position.y=.01;scene.add(grid);
-// outer walls
-box(64,4,.6,0xc8cfe0,0,2,-24);box(64,4,.6,0xc8cfe0,0,2,24);box(.6,4,48,0xc8cfe0,-32,2,0);box(.6,4,48,0xc8cfe0,32,2,0);
-// window strip on back wall
-for(let x=-28;x<=28;x+=8)box(5,1.8,.2,0x9fc4ee,x,2.6,-23.6,false);
-// zone floors + low partitions + signs
-function label(text,{size=48,bg='rgba(35,42,77,.88)',fg='#fff',pad=18}={}){
-  const c=document.createElement('canvas'),g=c.getContext('2d');g.font=`900 ${size}px "Noto Sans TC",sans-serif`;
-  const w=Math.ceil(g.measureText(text).width)+pad*2,h=size+pad*1.4;c.width=w;c.height=h;
-  g.font=`900 ${size}px "Noto Sans TC",sans-serif`;g.fillStyle=bg;const r=h/2.6;
-  g.beginPath();g.roundRect(0,0,w,h,r);g.fill();g.fillStyle=fg;g.textBaseline='middle';g.fillText(text,pad,h/2+2);
-  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
-  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false}));s.scale.set(w/h*1,1,1);s.renderOrder=10;return s}
+// toon shading + ink outlines
+const grad=(()=>{const c=document.createElement('canvas');c.width=3;c.height=1;const g=c.getContext('2d');['#8a8a8a','#d0d0d0','#ffffff'].forEach((s,i)=>{g.fillStyle=s;g.fillRect(i,0,1,1)});
+  const t=new THREE.CanvasTexture(c);t.minFilter=t.magFilter=THREE.NearestFilter;t.generateMipmaps=false;return t})();
+const MATS={};const mat=c=>MATS[c]||(MATS[c]=new THREE.MeshToonMaterial({color:c,gradientMap:grad}));
+const OUT=new THREE.MeshBasicMaterial({color:INK,side:THREE.BackSide});
+const noRay=()=>{};
+function addOutline(m,t){const g=m.geometry;g.computeBoundingBox();const s=new THREE.Vector3();g.boundingBox.getSize(s);
+  const o=new THREE.Mesh(g,OUT);o.scale.set(s.x?(s.x+2*t)/s.x:1,s.y?(s.y+2*t)/s.y:1,s.z?(s.z+2*t)/s.z:1);o.raycast=noRay;m.add(o);return m}
+function mesh(geo,c,{ol=.05,cast=true}={}){const m=new THREE.Mesh(geo,mat(c));m.castShadow=cast;m.receiveShadow=true;if(ol)addOutline(m,ol);return m}
+function box(w,h,d,c,x,y,z,cast=true){const m=mesh(new THREE.BoxGeometry(w,h,d),c,{ol:cast?.07:0,cast});m.position.set(x,y,z);scene.add(m);return m}
+function put(parent,geo,c,x,y,z,o={}){const m=mesh(geo,c,{ol:o.ol??.04,cast:o.cast??true});m.position.set(x,y,z);if(o.rx)m.rotation.x=o.rx;if(o.ry)m.rotation.y=o.ry;if(o.rz)m.rotation.z=o.rz;parent.add(m);return m}
+const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d),CY=(a,b,h,s=14)=>new THREE.CylinderGeometry(a,b,h,s);
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;t.userData.canvas=c;return t}
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+// simple walls/furniture collision (axis-aligned rectangles on the floor)
+const SOLIDS=[];const solid=(x0,x1,z0,z1)=>SOLIDS.push({x0,x1,z0,z1});
+
+// ground: grass field, campus lawn, sandy paths
+box(160,.4,140,0x6cc94a,0,-.2,0,false);
+box(64,.04,48,0x8edc68,0,.02,0,false);
+box(58,.04,3,0xf2d49b,0,.03,-3,false);
+box(3.5,.04,14,0xf2d49b,0,.03,1,false);
+box(3,.04,10,0xf2d49b,-13,.03,-1,false);box(3,.04,10,0xf2d49b,14,.03,-1,false);
+// boundary hedges (with gate at the front)
+const HEDGE=0x3fa34d;
+box(64,1.6,1.2,HEDGE,0,.8,-24);box(1.2,1.6,48,HEDGE,-32,.8,0);box(1.2,1.6,48,HEDGE,32,.8,0);
+box(27,1.6,1.2,HEDGE,-18.5,.8,24);box(27,1.6,1.2,HEDGE,18.5,.8,24);
+
+// 3D labels (chunky sticker style)
+function label(text,{size=48,bg='#fff',fg='#2a1d3a',pad=20,font='"Noto Sans TC"',weight=900}={}){
+  const c=document.createElement('canvas'),g=c.getContext('2d');const F=`${weight} ${size}px ${font},sans-serif`;g.font=F;
+  const lw=Math.round(size*.14),sh=Math.round(size*.14);
+  const tw=Math.ceil(g.measureText(text).width),w=tw+pad*2+lw*2,h=Math.round(size+pad*1.2)+lw*2+sh;c.width=w;c.height=h;
+  const r=(h-sh)/2.4;
+  g.fillStyle='#2a1d3a';g.beginPath();g.roundRect(0,sh,w,h-sh,r);g.fill();
+  g.fillStyle=bg;g.strokeStyle='#2a1d3a';g.lineWidth=lw;g.beginPath();g.roundRect(lw/2,lw/2,w-lw,h-sh-lw,r);g.fill();g.stroke();
+  g.font=F;g.fillStyle=fg;g.textBaseline='middle';g.textAlign='center';g.fillText(text,w/2,(h-sh)/2+size*.06);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false}));s.scale.set(w/h,1,1);s.renderOrder=10;return s}
+
+// zones: coloured pads + low wooden fences + signs (HR office is built separately below)
+const WOOD=0xd99a5b;
 ZONES.forEach(z=>{
   const w=z.x1-z.x0,d=z.z1-z.z0,cx=(z.x0+z.x1)/2,cz=(z.z0+z.z1)/2;
-  const f=box(w,.06,d,z.col,cx,.03,cz,false);
-  if(z.id!=='lobby'){
-    const pc=0xffffff;
-    box(w,1.1,.25,pc,cx,.55,z.z0); // back
-    if(z.z1<0){box(w*.35,1.1,.25,pc,z.x0+w*.175,.55,z.z1);box(w*.35,1.1,.25,pc,z.x1-w*.175,.55,z.z1)} // front with door gap
-    else{box(w*.35,1.1,.25,pc,z.x0+w*.175,.55,z.z0)}
+  if(z.id!=='hr')box(w,.06,d,z.col,cx,.04,cz,false);
+  if(z.id!=='lobby'&&z.id!=='hr'){
+    box(w,.9,.3,WOOD,cx,.45,z.z0);
+    if(z.z1<0){box(w*.35,.9,.3,WOOD,z.x0+w*.175,.45,z.z1);box(w*.35,.9,.3,WOOD,z.x1-w*.175,.45,z.z1)}
+    else{box(w*.35,.9,.3,WOOD,z.x0+w*.175,.45,z.z0)}
   }
-  if(z.id!=='lobby'){const s=label(z.name,{size:56});s.position.set(cx,4.6,z.z0+1);s.scale.multiplyScalar(2.2);scene.add(s);}
+  if(z.id!=='lobby'){const s=label(z.name,{size:56,bg:z.sign,fg:'#fff'});s.position.set(cx,4.8,z.z0+1);s.scale.multiplyScalar(2.2);scene.add(s)}
 });
-// furniture
+
+// props
 function desk(x,z,r=0){const g=new THREE.Group();
-  const top=new THREE.Mesh(new THREE.BoxGeometry(2.4,.12,1.2),mat(0xffffff));top.position.y=.9;
-  const leg=new THREE.Mesh(new THREE.BoxGeometry(2.2,.85,1),mat(0xcfd6e4));leg.position.y=.45;
-  const mon=new THREE.Mesh(new THREE.BoxGeometry(.9,.6,.08),mat(0x222a44));mon.position.set(0,1.32,-.35);
-  const scr=new THREE.Mesh(new THREE.PlaneGeometry(.8,.5),new THREE.MeshBasicMaterial({color:0x6aa8ff}));scr.position.set(0,1.32,-.305);
-  [top,leg,mon].forEach(m=>{m.castShadow=true;m.receiveShadow=true;g.add(m)});g.add(scr);
+  const top=mesh(new THREE.BoxGeometry(2.4,.16,1.2),0xfff4dc);top.position.y=.9;
+  const leg=mesh(new THREE.BoxGeometry(2.1,.82,.9),WOOD);leg.position.y=.42;
+  const mon=mesh(new THREE.BoxGeometry(.95,.62,.1),INK,{ol:.04});mon.position.set(0,1.34,-.35);
+  const scr=new THREE.Mesh(new THREE.PlaneGeometry(.8,.48),new THREE.MeshBasicMaterial({color:0x7ee8ff}));scr.position.set(0,1.34,-.295);
+  g.add(top,leg,mon,scr);g.position.set(x,0,z);g.rotation.y=r;scene.add(g)}
+function bush(x,z,s=1,c=0x4cbb4f){const b=mesh(new THREE.IcosahedronGeometry(.8*s,1),c,{ol:.06});b.position.set(x,.6*s,z);b.scale.y=.8;scene.add(b)}
+function plant(x,z){const p=mesh(new THREE.CylinderGeometry(.38,.28,.6,10),0xe2703a,{ol:.05});p.position.set(x,.3,z);scene.add(p);
+  const l=mesh(new THREE.IcosahedronGeometry(.7,1),0x4cbb4f,{ol:.06});l.position.set(x,1.1,z);scene.add(l)}
+function tree(x,z,s=1){const tr=mesh(new THREE.CylinderGeometry(.3*s,.4*s,1.6*s,8),0x9a5b34,{ol:.06});tr.position.set(x,.8*s,z);scene.add(tr);
+  const cols=[0x3fae4a,0x55c45a,0x2f9e44];
+  const c1=mesh(new THREE.IcosahedronGeometry(1.6*s,1),cols[Math.floor(rnd()*3)],{ol:.08});c1.position.set(x,2.6*s,z);scene.add(c1);
+  const c2=mesh(new THREE.IcosahedronGeometry(1.05*s,1),cols[Math.floor(rnd()*3)],{ol:.07});c2.position.set(x+.5*s,3.7*s,z-.2*s);scene.add(c2)}
+function rock(x,z,s=1){const r=mesh(new THREE.DodecahedronGeometry(.6*s,0),0xb7b3c4,{ol:.05});r.position.set(x,.3*s,z);r.rotation.set(rnd()*3,rnd()*3,0);r.scale.y=.7;scene.add(r)}
+function shelf(x,z,r=0,cols=[0xff5d8f,0x4f8cff,0xffd23f,0x2ec4b6,0x7b4fd6]){const g=new THREE.Group();const b=mesh(new THREE.BoxGeometry(3,2.6,.6),0xa0612f,{ol:.07});b.position.y=1.3;g.add(b);
+  for(let r2=0;r2<3;r2++)for(let i=0;i<7;i++){const bk=new THREE.Mesh(new THREE.BoxGeometry(.3,.6,.45),mat(cols[(i+r2)%cols.length]));bk.position.set(-1.1+i*.37,.55+r2*.8,.1);bk.castShadow=true;g.add(bk)}
   g.position.set(x,0,z);g.rotation.y=r;scene.add(g)}
-function plant(x,z){const p=new THREE.Mesh(new THREE.CylinderGeometry(.35,.28,.6,12),mat(0xc97b4a));p.position.set(x,.3,z);p.castShadow=true;scene.add(p);
-  const l=new THREE.Mesh(new THREE.IcosahedronGeometry(.75,0),mat(0x4caf6a));l.position.set(x,1.15,z);l.castShadow=true;scene.add(l)}
-function shelf(x,z,r=0){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(3,2.6,.6),mat(0x9a6b47));b.position.y=1.3;g.add(b);
-  const cols=[0xe74c3c,0x3498db,0xf1c40f,0x2ecc71,0x9b59b6];
-  for(let r2=0;r2<3;r2++)for(let i=0;i<7;i++){const bk=new THREE.Mesh(new THREE.BoxGeometry(.3,.6,.45),mat(cols[(i+r2)%5]));bk.position.set(-1.1+i*.37,.55+r2*.8,.05);g.add(bk)}
-  g.children.forEach(m=>m.castShadow=true);g.position.set(x,0,z);g.rotation.y=r;scene.add(g)}
-[[-24,-17],[-18,-17]].forEach(p=>desk(p[0],p[1]));
-box(8,1.1,1.2,0x2e6bd8,-7,.55,-16);
+box(8,1.1,1.2,0x4f8cff,-7,.55,-16);
 [[3,-18.6],[7,-18.6],[11,-18.6]].forEach(p=>shelf(p[0],p[1]));
 [[18,-18.6],[25,-18.6]].forEach(p=>shelf(p[0],p[1]));box(4,.9,2,0xffffff,21,.45,-16);
 for(let i=0;i<3;i++)for(let j=0;j<2;j++)desk(-26+i*4.5,5+j*6,j?Math.PI:0);
-box(1.2,2.2,.8,0x333a55,26,1.1,6);box(6,1,1.6,0xffffff,20,.5,15);
+box(1.4,2.4,1,0xff5d8f,26,1.2,6);box(6,1,1.6,0xfff4dc,20,.5,15);
 [[-30,22],[30,22],[-9,9],[9,9],[0,-22],[14,0],[-14,0]].forEach(p=>plant(p[0],p[1]));
-// lobby: IBM-ish sign wall + reception
-box(10,3,.3,0x1f3b8a,0,1.5,21.6);
-const logo=label('IBM Consulting · Welcome',{size:60,bg:'rgba(31,59,138,.92)'});logo.position.set(0,6.4,-23);logo.scale.multiplyScalar(2.4);scene.add(logo);
-box(5,1.1,1.4,0xffffff,4,.55,15);
+// lobby: sign wall + reception counter
+box(10,.8,1.2,0x7b4fd6,0,.4,21.6);[-4,-2,0,2,4].forEach(x=>bush(x,21.6,.7,[0x4cbb4f,0x55c45a][Math.abs(x)%2]));
+box(4,1.1,1.2,0xffd23f,5,.55,14.2);box(4.2,.12,1.4,0xfff4dc,5,1.16,14.2);solid(2.9,7.1,13.5,14.9);
+{const bell=mesh(new THREE.SphereGeometry(.16,14,10,0,Math.PI*2,0,Math.PI/2),0xd4a017,{ol:.02});bell.position.set(6.2,1.22,14.3);scene.add(bell);
+ const rc=label('Reception',{size:36,bg:'#ff7a3d',fg:'#fff',font:'"Lilita One"',weight:400});rc.position.set(5,2.0,14.9);rc.scale.multiplyScalar(.7);scene.add(rc)}
+const logo=label('IBM Consulting · Welcome!',{size:60,bg:'#ffd23f'});logo.position.set(0,7,-23);logo.scale.multiplyScalar(2.6);scene.add(logo);
+// scenery: trees ring outside the hedge, bushes/rocks/flowers on the lawn
+for(let x=-44;x<=44;x+=7){tree(x+rnd()*2,-30-rnd()*4,.9+rnd()*.4);if(Math.abs(x)>6)tree(x+rnd()*2,30+rnd()*4,.9+rnd()*.4)}
+for(let z=-24;z<=24;z+=7){tree(-39-rnd()*3,z+rnd()*2,.9+rnd()*.4);tree(39+rnd()*3,z+rnd()*2,.9+rnd()*.4)}
+[[-30,-2],[30,-1],[-10,22],[10,22],[-30,-22.5],[30,-22.5]].forEach(p=>bush(p[0],p[1],1+rnd()*.3));
+[[-4,-4.8],[6,-1.2],[-22,-2],[22,-4.5],[29,1],[-6,5]].forEach(p=>rock(p[0],p[1],.6+rnd()*.6));
+const FLOWERS=[0xff5d8f,0xffd23f,0xffffff,0x9b7bff];
+for(let i=0;i<90;i++){const x=(rnd()-.5)*62,z=(rnd()-.5)*46;if(ZONES.some(zz=>x>zz.x0-.5&&x<zz.x1+.5&&z>zz.z0-.5&&z<zz.z1+.5)||Math.abs(z+3)<2||Math.abs(x)<2.5)continue;
+  const f=new THREE.Mesh(new THREE.SphereGeometry(.13,8,6),mat(FLOWERS[i%4]));f.position.set(x,.15,z);scene.add(f)}
 
-/* ---------- characters ---------- */
-function person(shirt,skin=0xf2c9a0,hair=0x2b2b2b){const g=new THREE.Group();
-  const legs=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.8,12),mat(0x2d3350));legs.position.y=.4;
-  const body=new THREE.Mesh(new THREE.CapsuleGeometry(.42,.7,6,12),mat(shirt));body.position.y=1.25;
-  const head=new THREE.Mesh(new THREE.SphereGeometry(.36,16,12),mat(skin));head.position.y=2.05;
-  const hairM=new THREE.Mesh(new THREE.SphereGeometry(.38,16,12,0,Math.PI*2,0,Math.PI/2),mat(hair));hairM.position.y=2.1;
-  const eyeM=new THREE.MeshBasicMaterial({color:0x111111});
-  [-.13,.13].forEach(dx=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),eyeM);e.position.set(dx,2.08,.32);g.add(e)});
-  [legs,body,head,hairM].forEach(m=>{m.castShadow=true;g.add(m)});g.userData.body=body;return g}
-const npcObjs={};
-NPCS.forEach(n=>{const p=person(n.shirt,0xf2c9a0,[0x2b2b2b,0x5a3a22,0x111111][n.name.length%3]);p.position.set(n.x,0,n.z);p.rotation.y=Math.atan2(0-n.x,14-n.z)*0+ (n.z<0?0:Math.PI);scene.add(p);
-  const nm=label(n.name+' · '+n.role,{size:40});nm.position.set(n.x,2.95,n.z);nm.scale.multiplyScalar(.75);scene.add(nm);
-  const mk=label('!',{size:64,bg:'#ffd166',fg:'#222',pad:22});mk.position.set(n.x,3.85,n.z);mk.scale.multiplyScalar(.85);scene.add(mk);
-  npcObjs[n.id]={...n,obj:p,mark:mk}});
-const player=person(0x3fe0d0,0xf2c9a0,0x3a2418);player.position.set(0,0,15);player.rotation.y=Math.PI;scene.add(player);
-const pTag=label('小安（你）',{size:40,bg:'rgba(63,224,208,.9)',fg:'#0d1024'});pTag.scale.multiplyScalar(.7);scene.add(pTag);
-
-/* ---------- quest logic ---------- */
-const $=id=>document.getElementById(id);
-function pendingFor(npc){return tasks.filter(t=>t.npc===npc&&!doneSet.has(t.id)).sort((a,b)=>a.lv-b.lv)[0]}
-function renderQuests(newIds=[]){
-  const l=$('qlist');l.innerHTML='';
-  [...tasks].sort((a,b)=>a.lv-b.lv).forEach(t=>{const n=npcObjs[t.npc];const d=doneSet.has(t.id);
-    l.insertAdjacentHTML('beforeend',`<div class="q ${t.pushed?'dept':''} ${d?'done':''} ${newIds.includes(t.id)?'new':''}"><span class="lv">LV${t.lv}</span><div><span class="t">${t.title}</span>${t.due?` <b style="color:#ffb86b;font-size:11px">${t.due}</b>`:''}<small>📍 ${ZONES.find(z=>inZone(z,n.x,n.z))?.name||''} · ${n.name}</small>${t.pushed?'<span class="src">主管透過 Quest Agent 指派</span>':''}</div></div>`)});
-  if(!tasks.some(t=>t.pushed))l.insertAdjacentHTML('beforeend','<div class="q" style="color:#a9b0d6;font-size:12.5px">主管還沒指派專案任務。到主管端的 Quest Agent 按「推送」，任務就會出現在這裡。</div>');
-  const dn=tasks.filter(t=>doneSet.has(t.id)).length;$('doneN').textContent=dn;$('totN').textContent=tasks.length;
-  $('xpb').style.width=(tasks.length?dn/tasks.length*100:0)+'%';
-  const lv=1+Math.floor(dn/2);$('lvl').textContent='LV '+lv;$('lvTxt').textContent='LV '+lv;
-  Object.values(npcObjs).forEach(n=>{n.mark.visible=!!pendingFor(n.id)});
-  drawMap(mctx,400,280);
+/* ---------- HR office ----------
+   Layout borrows from VR office sims (Job Simulator-style cluttered desk with lamp, mug,
+   phone, in-trays and visitor chairs; filing cabinets + printer; corkboard with sticky notes)
+   and VR meeting rooms (Horizon Workrooms-style wall screen with coloured bucket seats),
+   plus glass side partitions so the top-down camera can still see inside. */
+const HRX=-21.5,WALL=0xf6efe3,TRIM=0x9ed9c6;
+{// carpet tiles
+  const t=canvasTex(256,256,(g)=>{for(let i=0;i<4;i++)for(let j=0;j<4;j++){g.fillStyle=(i+j)%2?'#b7c9dd':'#a8bcd3';g.fillRect(i*64,j*64,64,64);
+    g.strokeStyle='rgba(255,255,255,.22)';g.lineWidth=2;for(let k=8;k<64;k+=9){g.beginPath();if((i+j)%2){g.moveTo(i*64+k,j*64+5);g.lineTo(i*64+k,j*64+59)}else{g.moveTo(i*64+5,j*64+k);g.lineTo(i*64+59,j*64+k)}g.stroke()}
+    g.strokeStyle='rgba(42,29,58,.15)';g.strokeRect(i*64,j*64,64,64)}});
+  t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(13/3,14/3);
+  const f=new THREE.Mesh(new THREE.BoxGeometry(13,.06,14),new THREE.MeshToonMaterial({map:t,gradientMap:grad}));f.position.set(HRX,.04,-13);f.receiveShadow=true;scene.add(f)}
+// back wall with a mint wainscot band
+box(13.3,3,.3,WALL,HRX,1.5,-20.05);box(13.3,.9,.36,TRIM,HRX,.45,-20.05);solid(-28.2,-14.8,-20.4,-19.7);
+// glass side partitions
+const GLASS=new THREE.MeshBasicMaterial({color:0xbfe8ff,transparent:true,opacity:.32,depthWrite:false});
+[-28,-15].forEach(x=>{for(let z=-20;z<=-6;z+=3.5)box(.18,2.3,.18,WALL,x,1.15,z);
+  box(.2,.14,14,WALL,x,2.3,-13);box(.24,.5,14,TRIM,x,.25,-13);
+  const gl=new THREE.Mesh(new THREE.BoxGeometry(.06,1.8,14),GLASS);gl.position.set(x,1.4,-13);scene.add(gl);solid(x-.22,x+.22,-20,-6)});
+// front: low walls with a doorway in the middle
+box(4.4,1.1,.3,WALL,-25.8,.55,-6);box(4.5,.1,.42,WOOD,-25.8,1.12,-6);solid(-28,-23.55,-6.3,-5.7);
+box(3.8,1.1,.3,WALL,-16.9,.55,-6);box(3.9,.1,.42,WOOD,-16.9,1.12,-6);solid(-18.85,-15,-6.3,-5.7);
+box(.28,2.6,.34,WALL,-23.5,1.3,-6);box(.28,2.6,.34,WALL,-18.9,1.3,-6);
+{const s=label('People & Culture',{size:40,bg:'#2ec4b6',fg:'#fff',font:'"Lilita One"',weight:400});s.position.set(-21.2,3.3,-6);s.scale.multiplyScalar(.6);scene.add(s)}
+box(5.2,.02,4.4,0xf4c7a8,-21.2,.08,-10.8,false); // rug in front of the HR desk
+// HR desk (Mei sits behind it, facing the doorway)
+{const g=new THREE.Group();g.position.set(-21.2,0,-11.4);scene.add(g);
+  put(g,B(3.2,.14,1.3),0xfff4dc,0,.9,0);
+  put(g,B(3.0,.8,.1),WOOD,0,.45,.55);[-1.5,1.5].forEach(x=>put(g,B(.1,.84,1.2),WOOD,x,.42,0));
+  put(g,B(1.1,.14,1.7),0xfff4dc,-2.15,.9,-.2);put(g,B(1,.8,.1),WOOD,-2.15,.42,.6);put(g,B(.6,.75,1.2),0xb9c3d3,-2.3,.4,-.25);
+  put(g,B(1.05,.66,.08),INK,.25,1.38,-.15);put(g,B(.1,.3,.1),INK,.25,1.06,-.15,{ol:0});put(g,B(.4,.04,.25),INK,.25,.98,-.15,{ol:0});
+  const scr=new THREE.Mesh(new THREE.PlaneGeometry(.92,.54),new THREE.MeshBasicMaterial({color:0x7ee8ff}));scr.position.set(.25,1.38,-.195);scr.rotation.y=Math.PI;g.add(scr);
+  put(g,B(.7,.04,.24),0xeeeeee,.25,.99,-.48,{ol:.015});
+  put(g,CY(.08,.07,.16),0xff5d8f,1.15,1.05,-.25,{ol:.02});
+  put(g,B(.3,.07,.22),INK,1.3,1.0,.25,{ol:.015});
+  put(g,CY(.14,.16,.05),INK,-1.25,.99,-.35,{ol:.015});put(g,CY(.025,.025,.55),INK,-1.2,1.25,-.35,{ol:0,rz:-.25});put(g,new THREE.ConeGeometry(.17,.22,14),0xffd23f,-1.05,1.5,-.35,{ol:.02,rz:-.9});
+  for(let i=0;i<3;i++)put(g,B(.5,.05,.36),[0xffffff,0xfff3b0,0xffffff][i],-.85,1.0+i*.055,.08,{ol:.012});
+  put(g,B(.45,.02,.6),0xffffff,.35,.98,.36,{ol:.012});put(g,CY(.02,.02,.36),0x2f6fe0,.68,1.0,.32,{ol:0,rz:Math.PI/2,ry:.6});
+  put(g,B(.7,.18,.08),INK,-.55,1.06,.56,{ol:.015});
+  put(g,CY(.38,.38,.12),0x3a4a7a,0,.55,-1.85);put(g,B(.7,.75,.12),0x3a4a7a,0,1.05,-2.22);put(g,CY(.05,.05,.45),INK,0,.28,-1.85,{ol:0});
+  [-.85,.85].forEach(x=>{put(g,B(.62,.1,.6),TRIM,x,.5,1.5);put(g,B(.62,.6,.1),TRIM,x,.85,1.8);[[-.25,-.25],[.25,-.25],[-.25,.25],[.25,.25]].forEach(([a,b])=>put(g,CY(.03,.03,.5),INK,x+a,.25,1.5+b,{ol:0}))});
 }
+solid(-23.9,-19.55,-12.25,-10.7);
+// filing cabinets + printer, coat rack, water cooler, binder shelf, plants
+[-13,-11.9].forEach(z=>{box(.9,1.3,1.0,0xa9b3c4,-27.35,.65,z);[.3,.68,1.05].forEach(y=>box(.05,.06,.32,INK,-26.88,y,z,false))});
+box(.8,.35,.7,0xf2f2f2,-27.35,1.48,-11.9);box(.5,.03,.4,0xffffff,-27.35,1.67,-11.9,false);solid(-27.9,-26.8,-13.55,-11.35);
+{const g=new THREE.Group();g.position.set(-27.3,0,-9.2);scene.add(g);put(g,CY(.05,.05,2.1),WOOD,0,1.05,0);put(g,CY(.3,.35,.08),WOOD,0,.04,0);
+  put(g,new THREE.CapsuleGeometry(.22,.6,6,10),0xff7a3d,.12,1.45,.12);put(g,new THREE.CapsuleGeometry(.2,.5,6,10),0x7b4fd6,-.12,1.5,-.12)}
+{box(.6,1.0,.6,0xffffff,-15.85,.5,-7.2);const bt=mesh(CY(.24,.24,.62,16),0x8fd0ff,{ol:.03});bt.position.set(-15.85,1.33,-7.2);scene.add(bt);solid(-16.25,-15.45,-7.6,-6.8)}
+shelf(-15.65,-12.5,-Math.PI/2,[0x2f6fe0,0x2ec4b6,0xff7a3d,0xffd23f]);solid(-16.0,-15.2,-14.05,-10.95);
+plant(-27.2,-7.0);plant(-19.7,-19.2);
+// presentation corner: wall screen + bucket seats
+const tvTex=canvasTex(640,360,()=>{});
+function drawSlide(title,sub,n=''){const c=tvTex.userData.canvas,g=c.getContext('2d');const gr=g.createLinearGradient(0,0,640,360);gr.addColorStop(0,'#2f6fe0');gr.addColorStop(1,'#1f4fb0');
+  g.fillStyle=gr;g.fillRect(0,0,640,360);g.fillStyle='rgba(255,255,255,.12)';g.beginPath();g.arc(560,60,140,0,7);g.fill();
+  g.fillStyle='#ffd23f';g.font='400 26px "Lilita One"';g.fillText(n||'IBM CONSULTING · ONBOARDING',36,58);
+  g.fillStyle='#fff';g.font='900 52px "Noto Sans TC"';g.fillText(title,36,170);g.font='700 26px "Noto Sans TC"';g.fillStyle='#dce8ff';g.fillText(sub,36,226);tvTex.needsUpdate=true}
+drawSlide('新人說明會','10:30 開始 · 請在螢幕前坐好');
+box(3.4,2.0,.12,INK,-25.3,1.75,-19.82,false);
+{const s=new THREE.Mesh(new THREE.PlaneGeometry(3.15,1.77),new THREE.MeshBasicMaterial({map:tvTex}));s.position.set(-25.3,1.75,-19.75);scene.add(s)}
+box(2.6,.5,.5,WOOD,-25.3,.25,-19.55);
+function bucket(x,z,c){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+  put(g,CY(.34,.3,.16,16),c,0,.48,0);put(g,B(.64,.5,.12),c,0,.78,.3);put(g,CY(.05,.05,.4),INK,0,.2,0,{ol:0});put(g,CY(.26,.26,.04,14),INK,0,.02,0,{ol:0})}
+const SEATS=[0xff7a3d,0x2ec4b6,0xffd23f,0xff5d8f,0x7b4fd6,0x4f8cff];
+[-17.4,-16.0].forEach((z,r)=>[-26.6,-25.3,-24].forEach((x,i)=>bucket(x,z,SEATS[r*3+i])));
+// corkboard with sticky notes + wall clock
+box(1.7,1.15,.06,0xc9955c,-22.7,1.65,-19.84);
+[[-.55,.3,0xffe066],[-.15,.32,0xff9fb8],[.3,.25,0x9be7ff],[.6,.35,0xffe066],[-.45,-.15,0xb7f0a5],[0,-.2,0xffe066],[.45,-.18,0xff9fb8]].forEach(([dx,dy,c])=>{const n=new THREE.Mesh(B(.26,.26,.02),mat(c));n.position.set(-22.7+dx,1.65+dy,-19.79);n.rotation.z=(rnd()-.5)*.3;scene.add(n)});
+const clock=new THREE.Group();clock.position.set(-20.5,2.2,-19.82);scene.add(clock);
+{const f=mesh(CY(.42,.42,.08,28),0xffffff,{ol:.04});f.rotation.x=Math.PI/2;clock.add(f);
+  for(let i=0;i<12;i++){const t=new THREE.Mesh(B(.03,.08,.02),mat(INK));const a=i/12*Math.PI*2;t.position.set(Math.sin(a)*.33,Math.cos(a)*.33,.05);t.rotation.z=-a;clock.add(t)}}
+const hHand=new THREE.Mesh(B(.06,.22,.02).translate(0,.09,0),mat(INK));hHand.position.z=.06;clock.add(hHand);
+const mHand=new THREE.Mesh(B(.04,.32,.02).translate(0,.14,0),mat(0xff5d8f));mHand.position.z=.07;clock.add(mHand);
+// photo corner: IBM backdrop, stool, camera on tripod, ring light
+{const t=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#2f6fe0';g.fillRect(0,0,w,h);g.fillStyle='rgba(255,255,255,.16)';g.font='400 30px "Lilita One"';
+    for(let y=30,r=0;y<h+20;y+=46,r++)for(let x=(r%2)*42-20;x<w;x+=84)g.fillText('IBM',x,y)});
+  box(2.8,2.8,.1,INK,-17.2,1.45,-19.84,false);
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(2.6,2.6),new THREE.MeshBasicMaterial({map:t}));p.position.set(-17.2,1.45,-19.78);scene.add(p);
+  const st=new THREE.Group();st.position.set(-17.2,0,-18.6);scene.add(st);put(st,CY(.3,.28,.08),WOOD,0,.62,0);[0,2.1,4.2].forEach(a=>put(st,CY(.03,.03,.62),INK,Math.sin(a)*.18,.31,Math.cos(a)*.18,{ol:0}));
+  const tp=new THREE.Group();tp.position.set(-17.2,0,-16.0);scene.add(tp);
+  [0,2.1,4.2].forEach(a=>{const l=put(tp,CY(.025,.025,1.3),INK,Math.sin(a)*.22,.62,Math.cos(a)*.22,{ol:0});l.rotation.set(Math.cos(a)*-.3,0,Math.sin(a)*.3)});
+  put(tp,B(.5,.34,.32),INK,0,1.38,0,{ol:.02});put(tp,CY(.11,.13,.22,14),0x4a4a5a,0,1.38,-.26,{ol:.02,rx:Math.PI/2});
+  put(tp,B(.12,.08,.1),0xff5d5d,.18,1.58,0,{ol:0});
+  const rl=new THREE.Group();rl.position.set(-15.95,0,-17.1);rl.rotation.y=.7;scene.add(rl);put(rl,CY(.03,.03,1.7),INK,0,.85,0,{ol:0});put(rl,CY(.22,.22,.04),INK,0,.02,0,{ol:0});
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.32,.06,10,28),new THREE.MeshBasicMaterial({color:0xfffbe8}));ring.position.y=1.8;ring.rotation.y=Math.PI;rl.add(ring);
+  solid(-17.55,-16.85,-16.35,-15.65)}
+
+/* ---------- animal characters ----------
+   Chibi "bean" design: head + body merge into one soft pear shape (no neck),
+   big white muzzle & belly, tiny wide-set dot eyes, large soft ears,
+   stubby nub limbs, fluffy tail with a light tip, plush (sheen) material. */
+const SPECIES={
+  shiba:{fur:0xf39a4a,white:0xfff6ea,ear:'tri',earIn:0xfff0dc,tail:'curl',tip:0xfff6ea,paw:0xfff6ea,dots:0xfff0dc},
+  bunny:{fur:0xfdfbff,white:0xffffff,ear:'long',earIn:0xffb8cc,tail:'puff',nose:0xff8fab,teeth:true},
+  raccoon:{fur:0x9c9cad,white:0xf2f2f6,ear:'tri',earIn:0x5b5b6b,mask:0x4a4a5a,tail:'ring',tip:0x4a4a5a,limb:0x5b5b6b},
+  panda:{fur:0xfcfcfc,white:0xffffff,ear:'round',earCol:0x2e2e38,earIn:0x2e2e38,mask:0x2e2e38,limb:0x2e2e38,tail:'puff'},
+  bear:{fur:0xb87346,white:0xf1cfa5,ear:'round',earIn:0xf1cfa5,tail:'puff',paw:0xf1cfa5},
+  cat:{fur:0xf7b267,white:0xfff6ea,ear:'tri',earIn:0xffc4cf,tail:'long',tip:0xfff6ea,paw:0xfff6ea,stripes:0xe08a3a,whisk:true},
+  hamster:{fur:0xf5c27a,white:0xffffff,ear:'round',earIn:0xffc2d6,tail:'puff',paw:0xffe9d6,nose:0xff8fab},
+  mouse:{fur:0xc4bfd3,white:0xf6f3fb,ear:'big',earIn:0xffc2d6,nose:0xff8fab,tail:'thin',paw:0xffc2d6},
+};
+const PLUSH={};
+const pmat=c=>PLUSH[c]||(PLUSH[c]=new THREE.MeshPhysicalMaterial({color:c,roughness:.8,sheen:.7,sheenRoughness:.5,sheenColor:new THREE.Color(c).lerp(new THREE.Color(0xffffff),.5),emissive:c,emissiveIntensity:.28}));
+function part(geo,c,{ol=.025,cast=true}={}){const m=new THREE.Mesh(geo,pmat(c));m.castShadow=cast;m.receiveShadow=true;if(ol)addOutline(m,ol);return m}
+const DOT=new THREE.MeshBasicMaterial({color:0x1a1226}),SHINE=new THREE.MeshBasicMaterial({color:0xffffff}),BLUSH=new THREE.MeshBasicMaterial({color:0xff9fb8,transparent:true,opacity:.8});
+const SPH=(r,w=24,h=18)=>new THREE.SphereGeometry(r,w,h);
+// soft "rounded triangle" (teardrop) shape for ears and tails
+const DROPS={};
+function drop(base,h){const k=base+'/'+h;if(DROPS[k])return DROPS[k];const pts=[];
+  for(let i=0;i<=14;i++){const t=i/14;pts.push(new THREE.Vector2(base*Math.pow(Math.sin(Math.PI*(.5+.5*t)),.55)+.0001,t*h))}
+  return DROPS[k]=new THREE.LatheGeometry(pts,20)}
+function animal(sp,scarf){const S=SPECIES[sp],limb=S.limb||S.fur;const g=new THREE.Group();
+  // body: round, bottom-heavy bean
+  const body=new THREE.Group();body.position.y=.6;g.add(body);
+  const torso=part(SPH(.52),S.fur);torso.scale.set(1,1.02,.92);body.add(torso);
+  const belly=part(SPH(.4),S.white,{ol:0});belly.scale.set(.92,1,.62);belly.position.set(0,-.06,.24);body.add(belly);
+  // little work scarf + ID badge (keeps the office theme)
+  const sc=part(new THREE.TorusGeometry(.46,.08,10,28),scarf,{ol:0});sc.rotation.x=Math.PI/2;sc.position.y=.22;body.add(sc);
+  const knot=part(SPH(.11,12,10),scarf,{ol:0});knot.scale.set(1.2,.9,.8);knot.position.set(.2,.18,.45);body.add(knot);
+  const badge=part(new THREE.BoxGeometry(.17,.21,.03),0xffffff,{ol:.015});badge.position.set(-.15,-.02,.47);badge.rotation.x=-.25;body.add(badge);
+  const strip=new THREE.Mesh(new THREE.PlaneGeometry(.13,.05),new THREE.MeshBasicMaterial({color:scarf}));strip.position.set(0,.05,.017);badge.add(strip);
+  // arms: stubby nubs with paw tips, on pivots so they can swing
+  const arms=[-1,1].map(s=>{const p=new THREE.Group();p.position.set(s*.5,.2,0);
+    const a=part(new THREE.CapsuleGeometry(.12,.16,6,12),limb);a.position.y=-.13;p.add(a);
+    if(S.paw){const pw=part(SPH(.1,12,10),S.paw,{ol:0});pw.position.y=-.27;p.add(pw)}
+    p.rotation.z=s*.45;body.add(p);return p});
+  // legs: short with round feet that peek out in front
+  const legs=[-1,1].map(s=>{const p=new THREE.Group();p.position.set(s*.22,.3,0);
+    const l=part(new THREE.CapsuleGeometry(.14,.08,6,12),limb);l.position.y=-.12;p.add(l);
+    const f=part(SPH(.15,16,12),S.paw||limb);f.scale.set(1,.55,1.35);f.position.set(0,-.24,.08);p.add(f);g.add(p);return p});
+  // tail
+  const tail=new THREE.Group();tail.position.set(0,.42,-.42);g.add(tail);
+  if(S.tail==='puff'){tail.add(part(SPH(.17,14,12),S.fur))}
+  else if(S.tail==='thin'){const t=part(new THREE.CapsuleGeometry(.045,.6,4,8),0xffb8cc,{ol:.015});t.rotation.x=-1.15;t.position.set(0,.14,-.26);tail.add(t)}
+  else{const curl=S.tail==='curl';const L=curl?.5:.62;
+    const t=part(drop(curl?.2:.15,L),S.fur);t.rotation.x=curl?-.35:-1.0;tail.add(t);
+    const tip=part(SPH(curl?.1:.085,14,10),S.tip||S.white,{ol:0});tip.position.y=L*.86;t.add(tip);
+    if(S.tail==='ring')[.25,.48].forEach(y=>{const r=part(new THREE.TorusGeometry(.13*(1-y*.6),.045,8,18),S.tip,{ol:0});r.rotation.x=Math.PI/2;r.position.y=y*L*1.2;t.add(r)})}
+  // head: big, wide, sits right on the body (no neck)
+  const head=new THREE.Group();head.position.y=1.3;g.add(head);
+  const hd=part(SPH(.64,32,24),S.fur);hd.scale.set(1.15,.95,1.02);head.add(hd);
+  if(S.stripes)[-.17,0,.17].forEach(x=>{const st=part(new THREE.CapsuleGeometry(.032,.11,4,8),S.stripes,{ol:0,cast:false});st.position.set(x,.5,.28);st.rotation.x=-.75;head.add(st)});
+  // rounded muzzle in the lower-centre of the face
+  const mz=part(SPH(.27,24,18),S.white,{ol:0,cast:false});mz.scale.set(1.35,.85,.85);mz.position.set(0,-.21,.46);head.add(mz);
+  const eyes=[];
+  [-1,1].forEach(s=>{
+    if(S.mask){const m=part(SPH(.16,16,12),S.mask,{ol:0,cast:false});m.scale.set(1.15,1,.45);m.position.set(s*.27,-.01,.53);m.rotation.z=s*-.5;head.add(m)}
+    const eg=new THREE.Group();eg.position.set(s*.26,-.01,.6);head.add(eg);eyes.push(eg);
+    const e=new THREE.Mesh(SPH(.078,16,12),DOT);e.scale.set(1,1.18,.6);eg.add(e);
+    const sh=new THREE.Mesh(SPH(.026,8,6),SHINE);sh.position.set(.026,.035,.045);eg.add(sh);
+    const sh2=new THREE.Mesh(SPH(.012,6,4),SHINE);sh2.position.set(-.025,-.03,.045);eg.add(sh2);
+    if(S.dots){const d=part(SPH(.045,10,8),S.dots,{ol:0,cast:false});d.scale.set(1.3,.8,.4);d.position.set(s*.24,.15,.585);head.add(d)}
+    const bl=new THREE.Mesh(SPH(.08,12,8),BLUSH);bl.scale.set(1.35,.7,.3);bl.position.set(s*.43,-.15,.5);head.add(bl);
+    if(S.whisk)[-.03,.03].forEach(dy=>{const w=new THREE.Mesh(new THREE.CapsuleGeometry(.008,.18,2,4),DOT);w.rotation.z=Math.PI/2+s*dy*4;w.position.set(s*.42,-.2+dy,.52);head.add(w)});
+    // ears
+    let ear,inner;
+    if(S.ear==='tri'){ear=part(drop(.22,.42),S.fur);ear.scale.z=.68;ear.position.set(s*.38,.42,-.04);ear.rotation.z=s*-.38;
+      inner=part(drop(.13,.27),S.earIn,{ol:0,cast:false});inner.scale.z=.4;inner.position.set(s*.4,.47,.06);inner.rotation.z=s*-.38}
+    else if(S.ear==='long'){ear=part(new THREE.CapsuleGeometry(.15,.6,6,14),S.fur);ear.scale.z=.55;ear.position.set(s*.22,.95,-.08);ear.rotation.z=s*-.16;
+      inner=part(new THREE.CapsuleGeometry(.085,.48,4,10),S.earIn,{ol:0,cast:false});inner.scale.z=.4;inner.position.set(s*.215,.93,-.0);inner.rotation.z=s*-.16}
+    else if(S.ear==='round'){ear=part(SPH(.21,16,12),S.earCol||S.fur);ear.scale.z=.65;ear.position.set(s*.44,.48,-.06);
+      inner=part(SPH(.12,12,10),S.earIn,{ol:0,cast:false});inner.scale.z=.35;inner.position.set(s*.45,.47,.05)}
+    else{ear=part(SPH(.36,20,14),S.fur);ear.scale.z=.32;ear.position.set(s*.52,.46,-.1);
+      inner=part(SPH(.25,16,12),S.earIn,{ol:0,cast:false});inner.scale.z=.25;inner.position.set(s*.52,.46,-.02)}
+    head.add(ear);head.add(inner)});
+  const nose=part(SPH(.07,14,10),S.nose||0x2a1d3a,{ol:0,cast:false});nose.scale.set(1.4,.95,.85);nose.position.set(0,-.12,.69);head.add(nose);
+  const nsh=new THREE.Mesh(SPH(.018,6,4),SHINE);nsh.position.set(-.025,-.1,.75);head.add(nsh);
+  const mouth=new THREE.Mesh(new THREE.TorusGeometry(.042,.012,6,14,Math.PI),DOT);mouth.rotation.z=Math.PI;mouth.position.set(0,-.19,.7);head.add(mouth);
+  if(S.teeth){const t=part(new THREE.BoxGeometry(.075,.06,.02),0xffffff,{ol:.01,cast:false});t.position.set(0,-.255,.69);head.add(t)}
+  g.userData={body,head,legs,arms,tail,eyes,badge,strip,by:.6,hy:1.3,blinkAt:1+Math.random()*3};return g}
+
+/* ---------- NPCs + interactive spots ---------- */
+const hex=c=>'#'+c.toString(16).padStart(6,'0');
+const INTER={};
+const markSprite=()=>label('!',{size:72,bg:'#ffd23f',pad:24,font:'"Lilita One"',weight:400});
+NPCS.forEach(n=>{const p=animal(n.sp,n.shirt);p.position.set(n.x,0,n.z);p.rotation.y=n.rot??(n.z<0?0:Math.PI);scene.add(p);
+  const nm=label(n.name+' · '+n.role,{size:40});nm.position.set(n.x,3.05,n.z);nm.scale.multiplyScalar(.8);scene.add(nm);
+  const mk=markSprite();mk.position.set(n.x,3.95,n.z);mk.scale.multiplyScalar(.9);scene.add(mk);
+  INTER[n.id]={...n,kind:'npc',obj:p,mark:mk,my:3.95,r:3.4,baseRot:p.rotation.y,hop:-9}});
+SPOTS.forEach(s=>{const rg=new THREE.Mesh(new THREE.RingGeometry(.7,.92,32),new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:.95}));rg.rotation.x=-Math.PI/2;rg.position.set(s.x,.12,s.z);scene.add(rg);
+  const nm=label(s.name,{size:40,bg:'#ffd23f'});nm.position.set(s.x,2.15,s.z);nm.scale.multiplyScalar(.8);scene.add(nm);
+  const mk=markSprite();mk.position.set(s.x,3.0,s.z);mk.scale.multiplyScalar(.8);scene.add(mk);
+  INTER[s.id]={...s,kind:'spot',ring:rg,mark:mk,my:3.0,r:1.9,hop:-9}});
+const player=animal('shiba',0x2ec4b6);player.position.set(0,0,19);player.rotation.y=Math.PI;scene.add(player);
+const pTag=label('小安（你）',{size:40,bg:'#ff5d8f',fg:'#fff'});pTag.scale.multiplyScalar(.75);scene.add(pTag);
+const ring=new THREE.Mesh(new THREE.RingGeometry(.75,.95,32),new THREE.MeshBasicMaterial({color:0xff5d8f,transparent:true,opacity:.85}));ring.rotation.x=-Math.PI/2;ring.position.y=.09;scene.add(ring);
+// guide arrow that points to the next stop on the time table
+const arrow=new THREE.Group();scene.add(arrow);
+{const a=mesh(new THREE.ConeGeometry(.34,.75,3),0xffd23f,{ol:.05,cast:false});a.rotation.x=Math.PI/2;a.scale.z=.35;a.position.z=.2;arrow.add(a)}
+
+/* ---------- state helpers ---------- */
+const $=id=>document.getElementById(id);
+const curStep=()=>STEPS[stepIdx];
+const isTarget=id=>curStep()?.target===id;
+function pendingFor(npc){return tasks.filter(t=>t.npc===npc&&!doneSet.has(t.id)).sort((a,b)=>a.lv-b.lv)[0]}
 function inZone(z,x,zz){return x>=z.x0&&x<=z.x1&&zz>=z.z0&&zz<=z.z1}
-function toast(title,sub){const t=$('toast');t.innerHTML=`<span class="px">${title}</span>${sub}`;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
-// receive pushed tasks
+function toast(title,sub,ms=2800){const t=$('toast');t.innerHTML=`<span class="px">${title}</span>${sub}`;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),ms)}
+function guideTarget(){const s=curStep();if(s)return INTER[s.target];const t=[...tasks].filter(t=>!doneSet.has(t.id)).sort((a,b)=>a.lv-b.lv)[0];return t?INTER[t.npc]:null}
+// clock (HUD + wall clock in the HR office)
+let clockTxt='09:00';
+function setClock(hm){clockTxt=hm;const [h,m]=hm.split(':').map(Number);mHand.rotation.z=-m/60*Math.PI*2;hHand.rotation.z=-((h%12)+m/60)/12*Math.PI*2}
+// inventory
+const ITEMS={visitor:'🎫 臨時訪客證',badge:'🪪 員工證',laptop:'💻 筆電'};let inv=[];
+function giveItem(k){if(k==='badge')inv=inv.filter(x=>x!=='visitor');inv.push(k);renderInv(k);
+  const u=player.userData;u.badge.visible=inv.includes('visitor')||inv.includes('badge');u.strip.material.color.set(inv.includes('badge')?0x1f70c1:0xffa41b)}
+function renderInv(nw){$('inv').innerHTML=inv.map(k=>`<span class="${k===nw?'new':''}">${ITEMS[k]}</span>`).join('')}
+
+/* ---------- time table (hamburger panel) ---------- */
+let ttOpen=PREVIEW;
+window.toggleTT=(force)=>{ttOpen=force===undefined?!ttOpen:force;$('tt').classList.toggle('open',ttOpen)};
+function renderTT(newIds=[]){
+  const rows=STEPS.map((s,i)=>{const st=i<stepIdx?'done':i===stepIdx?'now':'';
+    return `<div class="tr ${st}"><b>${s.time}</b><i>${i<stepIdx?'✓':i===stepIdx?'▶':'○'}</i><div><span class="t">${s.title}</span><small>📍 ${s.where}</small></div></div>`}).join('');
+  const wk=[...tasks].sort((a,b)=>a.lv-b.lv).map(t=>{const n=INTER[t.npc];const d=doneSet.has(t.id);
+    return `<div class="tr ${d?'done':''} ${newIds.includes(t.id)?'new':''}"><b>${t.pushed?'NEW':'W1'}</b><i>${d?'✓':'○'}</i><div><span class="t">${t.title}</span>${t.due?`<span class="due">${t.due}</span>`:''}<small>📍 ${n?n.face+' '+n.name:''}</small>${t.pushed?'<span class="src">主管透過 Quest Agent 指派</span>':''}</div></div>`}).join('');
+  $('ttBody').innerHTML=`<h4>📅 DAY 1 · 報到日<span>${Math.min(stepIdx,STEPS.length)}/${STEPS.length}</span></h4>${rows}
+    <h6>📌 第一週任務</h6>${wk}${tasks.some(t=>t.pushed)?'':'<div class="tr empty">主管還沒指派專案任務。到主管端的 Quest Agent 按「推送」，任務就會出現在這裡。</div>'}`;
+  $('ttCount').textContent=`${Math.min(stepIdx,STEPS.length)}/${STEPS.length}`;
+  const s=curStep();
+  if(s)$('obj').innerHTML=`<div class="r1"><span class="clk">${s.time}</span>▶ ${s.title}</div><small>${s.hint}</small>`;
+  else{const t=[...tasks].filter(t=>!doneSet.has(t.id)).sort((a,b)=>a.lv-b.lv)[0];
+    $('obj').innerHTML=t?`<div class="r1"><span class="clk">W1</span>📌 ${t.title}</div><small>到 ${INTER[t.npc].name} 那裡完成${t.due?' · '+t.due:''}</small>`:`<div class="r1"><span class="clk">✓</span>第一週任務全部完成！</div>`}
+  const total=STEPS.length+tasks.length,dn=stepIdx+tasks.filter(t=>doneSet.has(t.id)).length;
+  $('xpb').style.width=(dn/total*100)+'%';$('lvl').textContent='LV '+(1+Math.floor(dn/3));
+  Object.values(INTER).forEach(it=>{it.mark.visible=isTarget(it.id)||(it.kind==='npc'&&!!pendingFor(it.id));if(it.ring)it.ring.visible=isTarget(it.id)});
+}
+function complete(){const s=curStep();if(!s)return;const it=INTER[s.target];if(it)it.hop=t0;stepIdx++;const nx=curStep();
+  setClock(nx?nx.time:'15:00');renderTT();
+  if(nx)toast('✓ '+s.time+' '+s.title,'下一站 ▶ '+nx.time+' '+nx.title+'（'+nx.where+'）',3400);
+  else toast('DAY 1 CLEAR! 🎉','報到日完成！接下來看行程表裡的「第一週任務」',4200)}
+// receive pushed tasks from the manager-side Quest Agent
 function sync(){const before=tasks.map(t=>t.id);const added=loadPushed();
-  if(added){const nw=tasks.filter(t=>!before.includes(t.id)).map(t=>t.id);renderQuests(nw);toast('NEW QUEST!',`王經理透過 Quest Agent 指派了 ${added} 個專案任務`)}}
+  if(added){const nw=tasks.filter(t=>!before.includes(t.id)).map(t=>t.id);renderTT(nw);toast('NEW QUEST!',`王經理透過 Quest Agent 指派了 ${added} 個任務 · 已加到 ☰ 第一週任務`)}}
 addEventListener('storage',e=>{if(e.key==='oq-tasks'||e.key==='oq-push')sync()});
 try{new BroadcastChannel('oq').onmessage=()=>sync()}catch(e){}
 setInterval(sync,1500);
 
-/* ---------- dialog ---------- */
+/* ---------- dialog + modal ---------- */
 let talking=null;
-function openDlg(n){talking=n;const t=pendingFor(n.id);$('dlg').style.display='block';$('prompt').style.display='none';
-  $('dFace').textContent=n.face;$('dFace').style.background='#'+n.shirt.toString(16).padStart(6,'0');$('dName').textContent=n.name;$('dRole').textContent=n.role;
-  const o=$('dOpts');o.innerHTML='';
-  if(t){$('dText').textContent=t.desc||('這是你的任務：「'+t.title+'」。');
-    const b=document.createElement('button');b.className='pri';b.textContent='✓ 完成任務：'+t.title;b.onclick=()=>{doneSet.add(t.id);renderQuests();closeDlg();toast('QUEST CLEAR!',t.title)};o.appendChild(b)}
-  else $('dText').textContent=n.idle;
-  const a=document.createElement('button');a.textContent='問 AI 助手';a.onclick=()=>{closeDlg();toggleAI(true)};o.appendChild(a);
-  const c=document.createElement('button');c.textContent='離開';c.onclick=closeDlg;o.appendChild(c)}
+function btn(parent,text,fn,pri){const b=document.createElement('button');b.textContent=text;if(pri)b.className='pri';b.onclick=fn;parent.appendChild(b);return b}
+// multi-page speech; the last page shows `final` buttons
+function say(n,pages,final=[{t:'好的'}]){talking=n;let i=0;$('dlg').style.display='block';$('prompt').style.display='none';
+  $('dFace').textContent=n.face;$('dFace').style.background=hex(n.shirt||0xffd23f);$('dName').textContent=n.name;$('dRole').textContent=n.role;
+  const show=()=>{$('dText').textContent=pages[i];const o=$('dOpts');o.innerHTML='';
+    if(i<pages.length-1)btn(o,'下一句 ▶',()=>{i++;show()},true).dataset.next=1;
+    else final.forEach(f=>btn(o,f.t,()=>{closeDlg();f.fn&&f.fn()},f.pri))};
+  show()}
 function closeDlg(){talking=null;$('dlg').style.display='none'}
+function openModal(html){talking={modal:true};$('dlg').style.display='none';$('prompt').style.display='none';const m=$('modal');m.innerHTML=html;m.style.display='block';m.scrollTop=0;return m}
+function closeModal(){$('modal').style.display='none';talking=null}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---------- 09:00 大廳集合 ---------- */
+function flowReception(n){say(n,[
+  '早安！你是今天報到的新人小安對吧？歡迎來到 IBM Consulting 🎉',
+  '這是你的臨時訪客證。正式員工證等一下 HR 會幫你拍照製作，拿到後要把訪客證還回來喔。',
+  '今天的行程我已經幫你放進右上角的「☰ 今日行程」。HR 小美在左後方的 HR 辦公室等你，同梯新人也都上樓囉！'],
+  [{t:'🎫 領取臨時訪客證',pri:true,fn:()=>{giveItem('visitor');complete()}}])}
+
+/* ---------- 09:15 簽文件 ---------- */
+const DOCS=[
+  {id:'d1',t:'聘僱合約',p:'你的<em>職稱、薪資、試用期、工作地點</em>都寫在這，簽之前看一下數字對不對。'},
+  {id:'d2',t:'保密及智慧財產權協議',p:'工作上看到的<em>客戶資料不能外流</em>；上班做出來的成果屬於公司。'},
+  {id:'d3',t:'個資同意書',p:'同意公司為了<em>人事、薪資、保險</em>使用你的個人資料。'},
+  {id:'d4',t:'員工行為準則（Business Conduct Guidelines）',p:'IBM 的誠信守則：送禮、利益衝突、資訊安全都有規範，<em>每年都要再確認一次</em>。'},
+  {id:'d5',t:'薪資所得扶養申報表',p:'決定每月薪水<em>先預扣多少所得稅</em>；有扶養家人的話要填進來。'},
+  {id:'d6',t:'勞退自提比例',p:'公司每月固定幫你提撥 <em>6%</em> 到勞退個人專戶。你可以再<em>自己多提 0～6%</em>：自提的部分可以從當年度所得扣除，但每月實拿會少一點。',pick:true},
+];
+function flowHR(n){say(n,[
+  '小安早安！我是 HR 小美 🐰 先坐下來，我們把到職文件簽一簽。',
+  '每一份我都附了一句「白話說明」。看不懂的名詞，例如勞退自提，可以直接問 AI 助手。'],
+  [{t:'📝 開始簽文件',pri:true,fn:()=>openDocs(n)}])}
+function openDocs(n){let pct=null;const signed=new Set();
+  const m=openModal(`<h3>📝 到職文件 <span id="docN">0/${DOCS.length}</span></h3><p class="sub">小美把文件排好了。每份都看一下白話說明，再按「簽名」。</p>
+    ${DOCS.map(d=>`<div class="doc" id="${d.id}"><div><b>${d.t}</b><small>白話：${d.p}</small>${d.pick?`<div class="pct">${[0,1,2,3,4,5,6].map(v=>`<button data-v="${v}">${v}%</button>`).join('')}</div><div class="calc" id="calc">先選一個自提比例（以月薪 NT$45,000 試算，示意）</div>`:''}</div><button class="sign">簽名</button></div>`).join('')}
+    <div class="mfoot"><span class="sp">勞健保今天由 HR 幫你加保，不用另外填。</span><button id="askP">✦ 問 AI：自提選幾 %？</button><button class="pri" id="docDone" disabled>交給小美 ✓</button></div>`);
+  m.querySelectorAll('.pct button').forEach(b=>b.onclick=()=>{pct=+b.dataset.v;m.querySelectorAll('.pct button').forEach(x=>x.classList.toggle('on',x===b));
+    const c=$('calc');c.classList.remove('warn');const amt=Math.round(45000*pct/100).toLocaleString();
+    c.textContent=pct?`自提 ${pct}% → 每月多存 NT$${amt} 到你的退休帳戶，實拿少 NT$${amt}（可從當年度所得扣除）`:'自提 0% → 只有公司提撥的 6%，每月實拿不變。之後也可以再調整。'});
+  m.querySelectorAll('.doc').forEach(row=>{const b=row.querySelector('.sign');b.onclick=()=>{
+    if(row.id==='d6'&&pct===null){$('calc').classList.add('warn');$('calc').textContent='⚠ 要先選一個比例才能簽名喔';row.classList.remove('shake');void row.offsetWidth;row.classList.add('shake');return}
+    signed.add(row.id);row.classList.add('signed');b.textContent='✍ 已簽';b.disabled=true;
+    $('docN').textContent=`${signed.size}/${DOCS.length}`;$('docDone').disabled=signed.size<DOCS.length}});
+  $('askP').onclick=()=>{toggleAI(true);ask(ASKS.find(a=>a.id==='pension'))};
+  $('docDone').onclick=()=>{closeModal();say(n,[
+    `收到，${DOCS.length} 份文件都齊了！勞退自提我登記 ${pct}%，之後想改再跟我說。`,
+    '勞保、健保我今天就會幫你加保，這個你不用做什麼 👍',
+    '下一步：到後面的拍照角拍員工證照片。背板是藍色的，衣服不要穿藍色會比較好看喔 😆'],
+    [{t:'好！去拍照 📸',pri:true,fn:complete}])}}
+
+/* ---------- 10:00 拍照、領證 ---------- */
+function flowPhoto(){let pose='😊';
+  const m=openModal(`<h3>📸 員工證拍照 <span>HR 辦公室</span></h3>
+    <div class="cam"><div class="bg"></div><div class="face">🐶<em id="poseE">😊</em></div><i class="cor c1"></i><i class="cor c2"></i><i class="cor c3"></i><i class="cor c4"></i><span class="rec">● REC</span><div class="cnt" id="cnt"></div><div class="flash" id="flash"></div></div>
+    <p class="sub">站到藍色背板前，選一個姿勢（員工證要用很久，選個喜歡的！）</p>
+    <div class="poses">${[['😊','微笑'],['✌️','比 YA'],['😎','酷臉'],['🤓','認真臉']].map(([e,t],i)=>`<button data-p="${e}" class="${i?'':'on'}">${e} ${t}</button>`).join('')}</div>
+    <div class="mfoot"><button class="pri" id="shoot">📸 拍照！</button></div>`);
+  m.querySelectorAll('.poses button').forEach(b=>b.onclick=()=>{pose=b.dataset.p;$('poseE').textContent=pose;m.querySelectorAll('.poses button').forEach(x=>x.classList.toggle('on',x===b))});
+  $('shoot').onclick=async()=>{m.querySelectorAll('button').forEach(b=>b.disabled=true);
+    for(const n of ['3','2','1']){$('cnt').textContent=n;await wait(650)}
+    $('cnt').textContent='';$('flash').classList.add('go');await wait(700);
+    openModal(`<h3>🪪 你的員工證 <span>印好了！</span></h3>
+      <div class="badge"><div class="bh">IBM Consulting</div><div class="bp">🐶<em>${pose}</em></div><b>小安</b><small>Campus Hire · Associate Consultant</small><div class="bn">員工編號 TW-0901-2026（示意）</div><div class="bc"></div></div>
+      <p class="sub" style="text-align:center;margin-top:10px">門禁、印表機、茶水間咖啡機都要刷這張。</p>
+      <div class="mfoot"><button class="pri" id="take">領取員工證、歸還訪客證 ✓</button></div>`);
+    $('take').onclick=()=>{closeModal();giveItem('badge');INTER.hr.hop=t0;complete()}}}
+
+/* ---------- 10:30 新人說明會 ---------- */
+const SLIDES=[
+  {h:'🏢 歡迎加入 IBM Consulting',p:'你會被分到<b>專案團隊</b>，跟著專案服務不同的客戶。今天先認識公司的基本規則，之後在專案上邊做邊學。',tv:['歡迎加入','IBM Consulting 新人說明會']},
+  {h:'💰 薪資',p:'每月<b>固定日期</b>發薪（以 HR 公告為準），薪資單在 <b>HR 自助系統</b>查詢。領到第一份薪水時，記得核對帳戶和扶養人數。',tv:['薪資','發薪日 · 薪資單 · HR 自助系統']},
+  {h:'🌴 請假',p:'特休、病假、事假都在 <b>HR 自助系統線上申請</b>，送出後由主管核准。特休天數依年資計算。',tv:['請假','線上申請 → 主管核准']},
+  {h:'🛡️ 保險與福利',p:'到職當天就<b>加保勞保、健保</b>，另外還有公司團保。福委會有社團和活動，想參加可以留意公告。',tv:['保險與福利','勞保 · 健保 · 團保 · 福委會']},
+  {h:'🙋 有問題找誰？',p:'行政、薪資、請假 → <b>HR（AskHR）</b><br>電腦、帳號 → <b>IT 服務台</b><br>工作內容、工時 → <b>主管</b><br>不確定 → 先問 <b>AI 助手</b>，它會附出處，答不出來會幫你轉人。',tv:['有問題找誰？','HR · IT · 主管 · AI 助手']},
+];
+function flowBrief(){let i=0;
+  const show=()=>{const s=SLIDES[i];drawSlide(s.tv[0],s.tv[1],`SLIDE ${i+1} / ${SLIDES.length}`);
+    openModal(`<h3>📺 新人說明會 <span>主講：HR 小美</span></h3>
+      <div class="slide"><div class="n">SLIDE ${i+1} / ${SLIDES.length}</div><h2>${s.h}</h2><p>${s.p}</p></div>
+      <div class="dots">${SLIDES.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>
+      <div class="mfoot">${i?'<button id="prev">◀ 上一頁</button>':''}<button class="pri" id="next">${i<SLIDES.length-1?'下一頁 ▶':'📝 隨堂小測驗'}</button></div>`);
+    if(i)$('prev').onclick=()=>{i--;show()};
+    $('next').onclick=()=>{if(i<SLIDES.length-1){i++;show()}else quiz()}};
+  const quiz=()=>{drawSlide('隨堂小測驗','想請特休，要去哪裡申請？','QUIZ');
+    const m=openModal(`<h3>📝 隨堂小測驗 <span>答對才算完成</span></h3><p class="sub" style="font-size:16px;color:var(--ink)">Q：小安下個月想請一天特休，應該怎麼做？</p>
+      <div class="quiz"><button data-ok="0">A. 傳 LINE 跟 HR 小美說一聲就好</button><button data-ok="1">B. 在 HR 自助系統線上申請，等主管核准</button><button data-ok="0">C. 寫紙本假單交給 IT 服務台</button></div><p class="sub" id="qfb"></p>`);
+    m.querySelectorAll('.quiz button').forEach(b=>b.onclick=async()=>{
+      if(b.dataset.ok==='1'){b.classList.add('ok');$('qfb').textContent='✓ 答對了！請假都走線上流程，主管核准後就完成。';m.querySelectorAll('.quiz button').forEach(x=>x.disabled=true);
+        await wait(1300);closeModal();drawSlide('說明會結束 👏','有問題找 HR · IT · 主管 · AI 助手');complete()}
+      else{b.classList.add('bad');b.disabled=true;$('qfb').textContent='再想想～提示：剛剛「請假」那一頁有寫！'}})};
+  show()}
+
+/* ---------- 12:00 歡迎午餐 ---------- */
+function flowLunch(n){say(n,['嗨小安！我是你的 buddy Amy 🐭 上個月才報到的，今天午餐我請客～','茶水間今天有三種，你想吃哪個？'],
+  [['🍱 雞腿便當','便當'],['🥗 鮭魚沙拉','沙拉'],['🍜 豚骨拉麵','拉麵']].map(([t,f])=>({t,fn:()=>say(n,[
+    `${f}！好選擇，我也點一樣的 😋`,
+    '偷偷跟你說三個新人生存祕訣——',
+    '① 每週五下班前記得交 timesheet，忘了會被追 😅',
+    '② 不知道問誰，就先問 AI 助手：它會附出處，答不出來會幫你轉給對的人。',
+    '③ 下午王經理會找你，他人很好，但很在意「工時有沒有報對」，等一下仔細聽！'],
+    [{t:'謝謝 Amy！🙏',pri:true,fn:complete}])})))}
+
+/* ---------- 13:30 交給主管 ---------- */
+function flowLeader(n){say(n,[
+  '小安你好，我是你的專案 Leader 王經理 🐱 歡迎加入團隊！',
+  '你下週會正式進專案，這週先把必修課上完、熟悉工具。Amy 是你的 buddy，卡住先問她。',
+  '有一件事一定要學會：報工時。每週五在系統填 timesheet，每個小時都要報到對應的 charge code。',
+  '還沒進專案前，工時先報到內部的訓練代碼，我等等傳給你。'],
+  [{t:'charge code 是什麼？',fn:()=>say(n,[
+      '可以把它想成專案的「帳號」。公司用它計算每個專案用了多少人力、要跟客戶收多少錢。',
+      '報錯了會影響專案帳務，所以不確定的時候，寧可先問我或問 AI 助手 👍'],[{t:'了解，週五前交！',pri:true,fn:complete}])},
+   {t:'了解，週五前交！',pri:true,fn:complete}])}
+
+/* ---------- 14:00 去 IT 領電腦 ---------- */
+function flowIT(n){say(n,['你就是小安吧？電腦幫你準備好了 💻','開機前有三件事要一起做完：登入、改密碼、開 2FA。我在旁邊陪你。'],
+  [{t:'🔧 開始設定電腦',pri:true,fn:()=>openIT(n)}])}
+function openIT(n){let k=0;const STEPS_IT=['登入公司帳號（暫時密碼）','設定新密碼','開啟雙重驗證（2FA）'];
+  const screens=[
+    `<div class="ttl">IBM Sign in</div><div class="fld">👤 xiaoan@tw.ibm.com（示意）</div><div class="fld">🔑 ●●●●●●●●　暫時密碼在阿哲給你的信封裡</div>`,
+    `<div class="ttl">建立新密碼</div><div class="fld">🔑 ●●●●●●●●●●●●●●</div><div class="str"><div id="strB"></div></div><small>至少 12 碼、混合大小寫和數字（示意）</small>`,
+    `<div class="ttl">設定 2FA</div><canvas id="qr" width="110" height="110" style="background:#fff;border-radius:8px"></canvas><small>用手機的驗證 App 掃描 QR code</small>`,
+    `<div class="ttl">✓ 設定完成</div><div style="font-size:44px">🎉</div><small>歡迎使用！資安訓練記得兩週內上完。</small>`];
+  const acts=['登入','設定密碼','掃描完成'];
+  const render=()=>{openModal(`<h3>💻 筆電設定 <span>阿哲陪你一起做</span></h3>
+      <div class="laptop"><div class="scr">${screens[k]}</div><div class="base"></div></div>
+      ${STEPS_IT.map((s,i)=>`<div class="its ${i<k?'ok':i===k?'cur':''}">${i<k?'✓':['①','②','③'][i]}<span>${s}</span>${i===k?`<button class="pri" id="itAct">${acts[i]}</button>`:''}</div>`).join('')}
+      ${k>=3?'<div class="mfoot"><button class="pri" id="itDone">領取筆電 ✓</button></div>':''}`);
+    if(k===1)setTimeout(()=>{const b=$('strB');if(b)b.style.width='100%'},60);
+    if(k===2){const g=$('qr').getContext('2d');g.fillStyle='#2a1d3a';for(let y=0;y<11;y++)for(let x=0;x<11;x++)if((x*7+y*13+x*y)%3===0)g.fillRect(x*10,y*10,10,10);
+      [[0,0],[80,0],[0,80]].forEach(([x,y])=>{g.fillRect(x,y,30,30);g.fillStyle='#fff';g.fillRect(x+5,y+5,20,20);g.fillStyle='#2a1d3a';g.fillRect(x+10,y+10,10,10)})}
+    if(k<3)$('itAct').onclick=async()=>{$('itAct').disabled=true;await wait(k===1?1100:500);k++;render()};
+    else $('itDone').onclick=()=>{closeModal();giveItem('laptop');say(n,['搞定！以後電腦有問題就開 IT ticket，或在 AI 助手打「IT」。','2FA 千萬不要關掉，資安稽核會抓 🔒'],[{t:'謝謝阿哲！',pri:true,fn:complete}])}};
+  render()}
+
+const FLOWS={reception:flowReception,hr:flowHR,photo:flowPhoto,brief:flowBrief,peer:flowLunch,leader:flowLeader,it:flowIT};
+function taskDlg(n,t){say(n,[t.desc||('這是你的任務：「'+t.title+'」。')],[
+  {t:'✓ 完成任務：'+t.title,pri:true,fn:()=>{doneSet.add(t.id);n.hop=t0;renderTT();toast('QUEST CLEAR!',t.title)}},{t:'問 AI 助手',fn:()=>toggleAI(true)},{t:'離開'}])}
+function interact(it){
+  if(isTarget(it.id))return FLOWS[it.id](it);
+  const t=it.kind==='npc'&&pendingFor(it.id);if(t)return taskDlg(it,t);
+  const s=curStep(),fi=STEPS.findIndex((x,i)=>i>stepIdx&&x.target===it.id);
+  if(fi>=0)return say(it,[`${STEPS[fi].time} 的「${STEPS[fi].title}」才輪到這裡喔！${s?'現在先去：'+s.hint+'。':''}`],[{t:'好，我先過去'}]);
+  say(it,[it.idle],[{t:'問 AI 助手',fn:()=>toggleAI(true)},{t:'離開'}])}
 
 /* ---------- AI ---------- */
 const ASKS=[
+  {id:'pension',q:'勞退自提要選幾 %？',a:'沒有標準答案：想多存退休金、又想節稅，可以自提；剛入職現金比較緊，也可以先選 0%，之後再調整。自提的錢一樣存在你的勞退個人專戶。',s:'勞動部勞工退休金說明 · HR 新人手冊'},
+  {id:'charge',q:'charge code 是什麼？',a:'就是專案的「工時帳號」。每週五填 timesheet 時，要把每個小時報到對應的代碼；還沒進專案前先報訓練代碼，王經理會傳給你。',s:'工時填報規範 · 專案管理手冊'},
   {q:'出差申請單怎麼填？',a:'我已經幫你帶入姓名、部門和專案代碼，只剩「出差目的」要補一句。要我直接送給王經理簽核嗎？',s:'內部表單系統 · 差旅規定 v3'},
-  {q:'壽險公司的核心業務是什麼？',a:'簡單說是收保費、管理資產、理賠。你的專案跟「理賠流程數位化」有關，建議先完成 LV3 的會議紀錄。',s:'公開產業報告 · IBM 內部教材'},
+  {q:'壽險公司的核心業務是什麼？',a:'簡單說是收保費、管理資產、理賠。你的專案跟「理賠流程數位化」有關，建議先讀 David 給的會議紀錄。',s:'公開產業報告 · IBM 內部教材'},
   {q:'需求整理要找誰確認？',a:'這題我不確定，已經幫你轉給王經理，並附上你目前的進度。',h:'↪ 已轉給真人：王經理'},
 ];
 ASKS.forEach(x=>{const b=document.createElement('button');b.textContent=x.q;b.onclick=()=>ask(x);$('aiQs').appendChild(b)});
@@ -284,66 +774,108 @@ function ask(x){const c=$('aiChat');c.insertAdjacentHTML('beforeend',`<div class
   setTimeout(()=>{c.insertAdjacentHTML('beforeend',`<div class="m a">${x.a}${x.s?`<small>📎 ${x.s}</small>`:''}${x.h?`<small class="h">${x.h}</small>`:''}</div>`);c.scrollTop=1e9},450);c.scrollTop=1e9}
 window.toggleAI=(force)=>{const a=$('ai');const show=force===true?true:a.style.display!=='flex';a.style.display=show?'flex':'none'};
 
-/* ---------- maps ---------- */
-const mctx=$('mc').getContext('2d'),bctx=$('bmc').getContext('2d');
+/* ---------- big map (M) ---------- */
+const bctx=$('bmc').getContext('2d');
 function drawMap(g,W,H){const sx=W/64,sz=H/48,X=x=>(x+32)*sx,Z=z=>(z+24)*sz;
-  g.clearRect(0,0,W,H);g.fillStyle='#1d2247';g.fillRect(0,0,W,H);
-  ZONES.forEach(z=>{g.fillStyle='#'+z.col.toString(16);g.globalAlpha=.55;g.fillRect(X(z.x0),Z(z.z0),(z.x1-z.x0)*sx,(z.z1-z.z0)*sz);g.globalAlpha=1;
-    if(W>500){g.fillStyle='#fff';g.font='700 22px "Noto Sans TC"';g.fillText(z.name,X(z.x0)+10,Z(z.z0)+30)}});
-  Object.values(npcObjs).forEach(n=>{const p=!!pendingFor(n.id);g.fillStyle=p?'#ffd166':'#6ee7a0';g.beginPath();
-    if(p){const s=W>500?12:8;g.moveTo(X(n.x),Z(n.z)-s);g.lineTo(X(n.x)+s,Z(n.z));g.lineTo(X(n.x),Z(n.z)+s);g.lineTo(X(n.x)-s,Z(n.z))}else g.arc(X(n.x),Z(n.z),W>500?8:5,0,7);g.fill();
-    if(W>500){g.fillStyle='#fff';g.font='500 18px "Noto Sans TC"';g.fillText(n.name,X(n.x)+14,Z(n.z)+6)}});
-  const px=X(player.position.x),pz=Z(player.position.z),r=player.rotation.y,s=W>500?16:10;
-  g.save();g.translate(px,pz);g.rotate(-r+Math.PI);g.fillStyle='#8ab4ff';g.beginPath();g.moveTo(0,-s);g.lineTo(s*.7,s*.7);g.lineTo(-s*.7,s*.7);g.fill();g.restore()}
+  g.clearRect(0,0,W,H);g.fillStyle='#8edc68';g.fillRect(0,0,W,H);
+  g.fillStyle='#f2d49b';g.fillRect(X(-29),Z(-4.5),58*sx,3*sz);g.fillRect(X(-1.75),Z(-6),3.5*sx,14*sz);
+  g.lineWidth=4;g.strokeStyle='#2a1d3a';
+  ZONES.forEach(z=>{g.fillStyle=z.id==='hr'?'#b7c9dd':hex(z.col);g.beginPath();g.roundRect(X(z.x0),Z(z.z0),(z.x1-z.x0)*sx,(z.z1-z.z0)*sz,12);g.fill();g.stroke();
+    g.fillStyle='#2a1d3a';g.font='900 22px "Noto Sans TC"';g.fillText(z.name,X(z.x0)+12,Z(z.z0)+32)});
+  Object.values(INTER).forEach(n=>{const tgt=isTarget(n.id),p=n.kind==='npc'&&!!pendingFor(n.id);g.fillStyle=tgt?'#ffd23f':p?'#2ec4b6':'#ffffff';g.beginPath();
+    if(tgt){for(let k=0;k<10;k++){const a=k/10*Math.PI*2-Math.PI/2,r=k%2?8:18;g.lineTo(X(n.x)+Math.cos(a)*r,Z(n.z)+Math.sin(a)*r)}g.closePath()}
+    else if(p){const s=12;g.moveTo(X(n.x),Z(n.z)-s);g.lineTo(X(n.x)+s,Z(n.z));g.lineTo(X(n.x),Z(n.z)+s);g.lineTo(X(n.x)-s,Z(n.z));g.closePath()}else g.arc(X(n.x),Z(n.z),8,0,7);g.fill();g.stroke();
+    g.fillStyle='#2a1d3a';g.font='700 18px "Noto Sans TC"';g.fillText(n.face+' '+n.name,X(n.x)+20,Z(n.z)+6)});
+  const px=X(player.position.x),pz=Z(player.position.z),r=player.rotation.y,s=18;
+  g.save();g.translate(px,pz);g.rotate(-r+Math.PI);g.fillStyle='#ff5d8f';g.beginPath();g.moveTo(0,-s);g.lineTo(s*.75,s*.75);g.lineTo(-s*.75,s*.75);g.closePath();g.fill();g.stroke();g.restore()}
 
 /* ---------- controls ---------- */
-const keys={};let yaw=0,pitch=.42,dist=11,vy=0,started=PREVIEW;
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;if(!started)return;
-  if(k==='e'){if(talking)closeDlg();else if(near)openDlg(near)}
+// Use e.code (physical key) so movement works even with a Chinese IME (注音) active,
+// where e.key reports "Process" or a bopomofo symbol instead of "w".
+const KEYMAP={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',ArrowUp:'arrowup',ArrowDown:'arrowdown',ArrowLeft:'arrowleft',ArrowRight:'arrowright',
+  ShiftLeft:'shift',ShiftRight:'shift',KeyE:'e',KeyQ:'q',KeyM:'m',KeyT:'t',Space:' ',Escape:'escape'};
+const keyOf=e=>KEYMAP[e.code]||(e.key||'').toLowerCase();
+const keys={};let yaw=0,pitch=.82,dist=17,vy=0,started=PREVIEW;
+addEventListener('keydown',e=>{const k=keyOf(e);keys[k]=true;if(!started)return;
+  if(k===' '||k.startsWith('arrow'))e.preventDefault();
+  if(e.repeat)return;
+  if(k==='e'){if(talking){const nx=$('dOpts').querySelector('[data-next]');if(nx&&$('dlg').style.display==='block')nx.click()}else if(near)interact(near)}
   if(k==='q')toggleAI();
+  if(k==='t')toggleTT();
   if(k==='m'){const b=$('bigmap');b.style.display=b.style.display==='block'?'none':'block';drawMap(bctx,1200,760)}
-  if(k===' '&&player.position.y<=0.001){vy=6.5;e.preventDefault()}
-  if(k==='escape'){closeDlg();$('ai').style.display='none';$('bigmap').style.display='none'}});
-addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+  if(k===' '&&player.position.y<=0.001&&!talking)vy=7.5;
+  if(k==='escape'){closeDlg();closeModal();$('ai').style.display='none';$('bigmap').style.display='none'}});
+addEventListener('keyup',e=>{keys[keyOf(e)]=false});
+addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 let drag=null;
 canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.style.cursor='grabbing';canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-drag.x)*.006;pitch=Math.min(1.2,Math.max(.12,pitch+(e.clientY-drag.y)*.004));drag={x:e.clientX,y:e.clientY}});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-drag.x)*.006;pitch=Math.min(1.3,Math.max(.25,pitch+(e.clientY-drag.y)*.004));drag={x:e.clientX,y:e.clientY}});
 canvas.addEventListener('pointerup',()=>{drag=null;canvas.style.cursor='grab'});
-canvas.addEventListener('wheel',e=>{dist=Math.min(20,Math.max(5,dist+e.deltaY*.01))},{passive:true});
-$('start').onclick=()=>{$('title').style.display='none';started=true;toast('DAY 1','歡迎加入 IBM Consulting！先去找 HR 報到吧')};
+canvas.addEventListener('wheel',e=>{dist=Math.min(30,Math.max(8,dist+e.deltaY*.01))},{passive:true});
+$('start').onclick=()=>{$('title').style.display='none';started=true;$('start').blur();toast('DAY 1 · 09:00','歡迎來上班！先到大廳櫃台找 Momo 報到 ▶ 跟著地上的黃色箭頭走',3600)};
 $('reset').onclick=()=>{try{localStorage.removeItem('oq-tasks')}catch(e){};location.reload()};
 
 /* ---------- loop ---------- */
-let near=null,last=performance.now(),t0=0;
+let near=null,last=performance.now(),t0=0,walk=0;
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
-function collide(p){p.x=Math.max(-31,Math.min(31,p.x));p.z=Math.max(-23,Math.min(23,p.z));
-  Object.values(npcObjs).forEach(n=>{const dx=p.x-n.x,dz=p.z-n.z,d=Math.hypot(dx,dz);if(d<1.1&&d>0){p.x=n.x+dx/d*1.1;p.z=n.z+dz/d*1.1}})}
+function collide(p){const R=.45;p.x=Math.max(-30.8,Math.min(30.8,p.x));p.z=Math.max(-22.8,Math.min(23,p.z));
+  SOLIDS.forEach(b=>{const cx=Math.max(b.x0,Math.min(p.x,b.x1)),cz=Math.max(b.z0,Math.min(p.z,b.z1)),dx=p.x-cx,dz=p.z-cz,d=Math.hypot(dx,dz);
+    if(d>=R)return;
+    if(d>1e-6){p.x=cx+dx/d*R;p.z=cz+dz/d*R}
+    else{const l=p.x-b.x0,r=b.x1-p.x,t=p.z-b.z0,bt=b.z1-p.z,m=Math.min(l,r,t,bt);if(m===l)p.x=b.x0-R;else if(m===r)p.x=b.x1+R;else if(m===t)p.z=b.z0-R;else p.z=b.z1+R}});
+  Object.values(INTER).forEach(n=>{if(n.kind!=='npc')return;const dx=p.x-n.x,dz=p.z-n.z,d=Math.hypot(dx,dz);if(d<1.3&&d>0){p.x=n.x+dx/d*1.3;p.z=n.z+dz/d*1.3}})}
+function blink(c,t){const u=c.userData,d=t-u.blinkAt;let sy=1;if(d>0&&d<.13)sy=.1;else if(d>=.13)u.blinkAt=t+1.8+Math.random()*3.2;u.eyes.forEach(e=>e.scale.y=sy)}
+function pose(c,moving,speed,t){const u=c.userData;
+  if(moving){walk+=speed;const s=Math.sin(walk),b=Math.abs(Math.cos(walk));
+    u.legs[0].rotation.x=s*.9;u.legs[1].rotation.x=-s*.9;u.arms[0].rotation.x=-s*1;u.arms[1].rotation.x=s*1;
+    u.body.position.y=u.by+b*.07;u.head.position.y=u.hy+b*.1;u.head.rotation.z=s*.08;u.body.rotation.z=-s*.05;u.tail.rotation.y=s*.6}
+  else{u.legs.forEach(l=>l.rotation.x*=.8);u.arms.forEach(a=>a.rotation.x*=.8);u.body.rotation.z*=.8;u.tail.rotation.y=Math.sin(t*5)*.35;
+    u.body.position.y=u.by+Math.sin(t*3)*.015;u.head.position.y=u.hy+Math.sin(t*3)*.025;u.head.rotation.z*=.9}}
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;t0+=dt;
+  let moving=false,running=false;
   if(started&&!talking&&!PREVIEW){
-    let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),r=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);
-    if(f||r){const sp=(keys.shift?11:6)*dt,sY=Math.sin(yaw),cY=Math.cos(yaw);
+    const f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),r=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);
+    if(f||r){running=!!keys.shift;const sp=(running?12:6.5)*dt,sY=Math.sin(yaw),cY=Math.cos(yaw);
       const mx=-sY*f+cY*r, mz=-cY*f-sY*r;
       const len=Math.hypot(mx,mz)||1;player.position.x+=mx/len*sp;player.position.z+=mz/len*sp;
-      player.rotation.y=Math.atan2(mx,mz);player.userData.body.position.y=1.25+Math.abs(Math.sin(t0*14))*.06}
+      const target=Math.atan2(mx,mz);let dr=target-player.rotation.y;dr=Math.atan2(Math.sin(dr),Math.cos(dr));player.rotation.y+=dr*Math.min(1,dt*14);moving=true}
     collide(player.position)}
-  if(PREVIEW){yaw+=dt*.12;player.position.x=Math.sin(t0*.3)*6;player.position.z=8+Math.cos(t0*.3)*4;player.rotation.y=t0*.3+Math.PI/2}
-  vy-=18*dt;player.position.y=Math.max(0,player.position.y+vy*dt);if(player.position.y===0)vy=Math.max(0,vy);
+  if(PREVIEW){yaw+=dt*.12;player.position.x=Math.sin(t0*.3)*6;player.position.z=8+Math.cos(t0*.3)*4;player.rotation.y=t0*.3+Math.PI/2;moving=true}
+  pose(player,moving,dt*(running?20:13),t0);
+  vy-=22*dt;player.position.y=Math.max(0,player.position.y+vy*dt);if(player.position.y===0)vy=Math.max(0,vy);
+  const air=player.position.y>0;player.userData.body.scale.set(air?.92:1,air?1.1:1,air?.92:1);
+  ring.position.x=player.position.x;ring.position.z=player.position.z;ring.scale.setScalar(1+Math.sin(t0*4)*.06);
   // camera
-  const tgt=player.position.clone().add(new THREE.Vector3(0,1.6,0));const d=PREVIEW?26:dist;
-  camera.position.set(tgt.x+Math.sin(yaw)*Math.cos(pitch)*d,tgt.y+Math.sin(PREVIEW?.75:pitch)*d,tgt.z+Math.cos(yaw)*Math.cos(pitch)*d);camera.lookAt(tgt);
-  pTag.position.set(player.position.x,player.position.y+2.95,player.position.z);
-  // npc bob + markers
-  Object.values(npcObjs).forEach((n,i)=>{n.mark.position.y=3.85+Math.sin(t0*3+i)*.15;n.obj.userData.body.rotation.z=Math.sin(t0*1.5+i)*.03});
+  const tgt=player.position.clone().add(new THREE.Vector3(0,1.4,0));const d=PREVIEW?30:dist,pt=PREVIEW?.9:pitch;
+  camera.position.set(tgt.x+Math.sin(yaw)*Math.cos(pt)*d,tgt.y+Math.sin(pt)*d,tgt.z+Math.cos(yaw)*Math.cos(pt)*d);camera.lookAt(tgt);
+  pTag.position.set(player.position.x,player.position.y+2.85,player.position.z);
+  // NPCs + spots
+  Object.values(INTER).forEach((n,i)=>{n.mark.position.y=n.my+Math.abs(Math.sin(t0*3+i))*.35;
+    if(n.ring)n.ring.scale.setScalar(1+Math.sin(t0*4+i)*.08);
+    if(n.kind!=='npc')return;
+    const u=n.obj.userData;u.head.rotation.z=Math.sin(t0*1.5+i)*.1;u.body.position.y=u.by+Math.sin(t0*3+i)*.015;u.head.position.y=u.hy+Math.sin(t0*3+i)*.025;u.tail.rotation.y=Math.sin(t0*4+i)*.4;
+    u.arms[1].rotation.z=n.mark.visible?2.3+Math.sin(t0*9+i)*.35:.45;
+    blink(n.obj,t0);
+    const dpx=player.position.x-n.x,dpz=player.position.z-n.z,dd=Math.hypot(dpx,dpz);
+    const want=(started&&dd<6)?Math.atan2(dpx,dpz):n.baseRot;let dr=want-n.obj.rotation.y;dr=Math.atan2(Math.sin(dr),Math.cos(dr));n.obj.rotation.y+=dr*Math.min(1,dt*6);
+    const h=t0-n.hop;if(h<1){n.obj.position.y=Math.abs(Math.sin(h*Math.PI*3))*.55*(1-h);u.arms[0].rotation.z=-2.3;u.arms[1].rotation.z=2.3}else{n.obj.position.y=0;u.arms[0].rotation.z=-.45}});
+  blink(player,t0);
+  // guide arrow toward the next stop
+  const gt=started&&!PREVIEW?guideTarget():null;
+  if(gt){const dx=gt.x-player.position.x,dz=gt.z-player.position.z,dd=Math.hypot(dx,dz);arrow.visible=dd>3.5;
+    arrow.position.set(player.position.x+dx/dd*1.8,.3+Math.abs(Math.sin(t0*4))*.12,player.position.z+dz/dd*1.8);arrow.rotation.y=Math.atan2(dx,dz)}else arrow.visible=false;
   // proximity
-  near=null;let best=3.2;Object.values(npcObjs).forEach(n=>{const d2=Math.hypot(player.position.x-n.x,player.position.z-n.z);if(d2<best){best=d2;near=n}});
-  const pr=$('prompt');if(near&&!talking&&started&&!PREVIEW){pr.style.display='block';$('promptTxt').textContent=(pendingFor(near.id)?'接任務 · ':'和 ')+near.name+'（'+near.role+'）'+(pendingFor(near.id)?'':' 對話')}else pr.style.display='none';
+  near=null;let best=99;Object.values(INTER).forEach(n=>{const d2=Math.hypot(player.position.x-n.x,player.position.z-n.z);if(d2<n.r&&d2<best){best=d2;near=n}});
+  const pr=$('prompt');if(near&&!talking&&started&&!PREVIEW){pr.style.display='block';const s=curStep();
+    $('promptTxt').textContent=isTarget(near.id)?`▶ ${s.time} ${s.title} · ${near.face} ${near.name}`:(near.kind==='npc'&&pendingFor(near.id))?`接任務 · ${near.face} ${near.name}`:near.kind==='spot'?`查看 ${near.face} ${near.name}`:`和 ${near.face} ${near.name} 對話`}
+  else pr.style.display='none';
   // location + compass
-  const z=ZONES.find(z=>inZone(z,player.position.x,player.position.z));$('locName').textContent=z?z.name:'走廊';
+  const z=ZONES.find(z=>inZone(z,player.position.x,player.position.z));$('locName').textContent=z?z.name:'園區草地';
   $('needle').style.transform=`rotate(${yaw*180/Math.PI}deg)`;
-  if(Math.floor(t0*10)%3===0)drawMap(mctx,400,280);
   renderer.render(scene,camera);requestAnimationFrame(loop)}
-renderQuests();requestAnimationFrame(loop);
+if(PREVIEW){giveItem('visitor');toggleTT(true)}
+setClock(curStep().time);renderTT();renderInv();requestAnimationFrame(loop);
 </script>
 </body>
 </html>
