@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IBM 新手村｜Group 4 期末黑客松</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Lato:wght@400;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#172733;--ink-2:#3a4a5e;--ink-3:#6b7a8c;
@@ -145,15 +145,106 @@ body.slide-dark .sky::after{opacity:1}body.slide-dark .chrome{color:rgba(255,255
 .take{display:flex;flex-direction:column;justify-content:center}
 .take h2{font-size:100px;line-height:1.2}
 </style>
+
+<style>
+/* ===== Cute theme — matches the game UI ===== */
+:root{--ink:#2a1d3a;--ink-2:#4a3a5c;--ink-3:#7a6a8a;--cream:#fff8e7;--yellow:#ffd23f;--orange:#ff7a3d;--teal:#2ec4b6;--pink:#ff5d8f;--purple:#7b4fd6;--green:#5ccb5f;--sky:#8fd8ff;
+  --blue:#ff5d8f;--amber-ink:#ffd23f;--st-y:#ffd23f;--st-g:#7fe0a0;--st-b:#7cd3ff;--st-w:#fff8e7;--bounce:cubic-bezier(.34,1.56,.64,1);
+  --sans:"Noto Sans TC",Lato,"PingFang TC",system-ui,sans-serif;--fun:"Lilita One","Noto Sans TC",sans-serif}
+html,body{background:var(--sky);color:var(--ink)}
+.sky{background:linear-gradient(180deg,#7fd0ff 0%,#a8e2ff 55%,#d4f3ff 100%)}
+.cloud{position:absolute;background:#fff;border-radius:99px;box-shadow:0 6px 0 rgba(42,29,58,.08);animation:float 40s linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:55%;height:180%;left:12%;bottom:20%}.cloud::after{width:40%;height:140%;right:12%;bottom:25%}
+.cl1{width:220px;height:56px;top:9%;left:-260px;animation-duration:55s}
+.cl2{width:160px;height:42px;top:22%;left:-200px;animation-duration:70s;animation-delay:-30s}
+.cl3{width:260px;height:64px;top:58%;left:-300px;animation-duration:80s;animation-delay:-55s;opacity:.85}
+.cl4{width:140px;height:38px;top:78%;left:-180px;animation-duration:62s;animation-delay:-12s;opacity:.9}
+@keyframes float{to{transform:translateX(calc(100vw + 420px))}}
+.grass{position:absolute;left:0;right:0;bottom:0;height:5.5vh;background:#5ccb5f;border-top:4px solid var(--ink)}
+.grass::before{content:"";position:absolute;inset:-14px 0 auto;height:14px;background:radial-gradient(circle at 10px 14px,#5ccb5f 10px,transparent 11px) 0 0/28px 14px repeat-x}
+.sky::after{inset:-60%;background:repeating-conic-gradient(from 0deg at 50% 50%,#ffd84f 0 9deg,#ffbf2e 9deg 18deg);animation:spin 70s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+body.slide-dark .chrome{color:rgba(42,29,58,.6)}
+.slide.dark{--ink:#2a1d3a;--ink-2:#4a3a5c;--ink-3:#7a6a8a;color:var(--ink)}
+.chrome{color:rgba(42,29,58,.55);font-family:var(--fun);font-size:13px;letter-spacing:.06em}
+/* type */
+h1,h2,h3{color:var(--ink)}
+h2{font-weight:900}
+em{color:var(--pink)}
+em.marker::after{background:var(--yellow);height:.36em;bottom:.04em}
+mark{background:var(--yellow);border:3px solid var(--ink);border-radius:12px;padding:0 14px;box-shadow:0 5px 0 var(--ink)}
+.kicker,.slide.dark .kicker{display:inline-block;font:400 20px/1 var(--fun);letter-spacing:.1em;color:var(--yellow);background:var(--ink);border-radius:99px;padding:10px 20px;width:fit-content}
+.lead{color:var(--ink-2);font-weight:700}
+/* motion: bouncy */
+.slide.active .r{animation:boing .8s var(--bounce) both;animation-delay:calc(var(--i,0)*90ms + 60ms)}
+@keyframes boing{0%{opacity:0;transform:translateY(40px) scale(.9)}100%{opacity:1;transform:none}}
+.slide.active .sticky.r{animation:boing-tilt .8s var(--bounce) both;animation-delay:calc(var(--i,0)*90ms + 60ms)}
+@keyframes boing-tilt{0%{opacity:0;transform:translateY(40px) scale(.85) rotate(0)}100%{opacity:1;transform:rotate(var(--rot))}}
+.slide .step{transition:opacity .4s,transform .6s var(--bounce)}
+/* panels */
+.glass{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;border:4px solid var(--ink);border-radius:24px;box-shadow:0 8px 0 var(--ink)}
+.sticky{border:4px solid var(--ink);border-radius:22px;box-shadow:0 8px 0 var(--ink);transition:transform .3s var(--bounce)}
+.sticky:hover{transform:rotate(0) translateY(-6px) scale(1.02)}
+.sticky small{font:400 20px/1 var(--fun);letter-spacing:.06em;color:var(--ink);opacity:.7}
+.sticky h3{font-weight:900}
+.sticky p{color:var(--ink-2);font-weight:700}
+.sticky.y{background:var(--yellow)}.sticky.g{background:#7fe0a0}.sticky.b{background:#7cd3ff}.sticky.w{background:#fff}
+.slide[data-section=observe]{--st:var(--yellow)}.slide[data-section=reflect]{--st:#7fe0a0}.slide[data-section=make]{--st:#7cd3ff}
+.pill{border:3px solid var(--ink);background:#fff;color:var(--ink);font-weight:900;box-shadow:0 5px 0 var(--ink);transition:transform .2s var(--bounce)}
+a.pill:hover{transform:translateY(-3px)}
+/* cover */
+.cover h1{font:400 150px/.95 var(--fun);color:#fff;-webkit-text-stroke:16px var(--ink);paint-order:stroke fill;text-shadow:0 12px 0 var(--ink);transform:rotate(-3deg);transform-origin:left center}
+.slide.active.cover h1.r{animation:boing-h1 .9s var(--bounce) both;animation-delay:.15s}
+@keyframes boing-h1{0%{opacity:0;transform:translateY(40px) scale(.8) rotate(-3deg)}100%{opacity:1;transform:rotate(-3deg)}}
+.cover h1 em{display:block;color:var(--pink);font-weight:900;font-family:var(--sans);font-size:160px;margin-top:8px}
+.zoo{display:flex;gap:10px;font-size:46px;margin-top:22px}
+.zoo span{display:inline-block;animation:hop 1s ease-in-out infinite}
+.zoo span:nth-child(2n){animation-delay:.15s}.zoo span:nth-child(3n){animation-delay:.3s}
+@keyframes hop{50%{transform:translateY(-12px)}}
+.cover .power{color:var(--ink);font-weight:900;font-size:32px;margin-top:22px}
+.cover .by{margin-top:30px}
+.cover .pill{background:#fff;color:var(--ink);border-color:var(--ink)}
+.cover-art .sticky p{color:var(--ink);font-weight:900}
+.lvtag{font-family:var(--fun);font-weight:400;font-size:20px;border-radius:10px;background:var(--ink);color:var(--yellow)}
+/* reframe */
+.reframe .old{color:var(--ink-3)}
+.reframe .old::after{background:var(--pink);height:10px;border:3px solid var(--ink)}
+/* chapter */
+.chap .sticky{background:var(--pink)}
+.chap .sticky b{font-family:var(--fun);font-weight:400;font-size:190px;color:#fff;-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;text-shadow:0 10px 0 var(--ink)}
+.chap .sticky span{color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;font-family:var(--fun);font-weight:400;font-size:44px}
+.chap .lead{color:var(--ink)}
+/* flow / compare */
+.flow .arrow,.vs .arrow{font-family:var(--fun);font-weight:400;color:var(--pink);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;font-size:96px;animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(8px)}}
+.loopbar b{color:var(--pink)}
+.bubble{border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);font-weight:700}
+.vs .hl{background:var(--purple);border:4px solid var(--ink)}
+.card h3{color:var(--ink-3)}
+/* stats */
+.hrow .bar{height:30px;border:3px solid var(--ink);border-radius:99px;background:repeating-linear-gradient(-45deg,#ffd23f 0 12px,#ffbe1a 12px 24px)}
+.hrow.hot .bar{background:repeating-linear-gradient(-45deg,#ff5d8f 0 12px,#ff3f79 12px 24px)}
+.alert{background:#ffe0ea;color:#c2185b;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+.ok{color:#fff;background:var(--green);border:3px solid var(--ink)}
+.ctl span{border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);color:var(--ink);font-weight:700}
+.ctl b{color:var(--pink);font-family:var(--fun);font-weight:400}
+/* frames */
+.shot,.frame{background:#fff}
+.shot iframe,.frame iframe{border-radius:14px;border:3px solid var(--ink)}
+.take h2{font-weight:900}
+.take mark{transform:rotate(-2deg);display:inline-block;background:#fff;color:var(--pink)}
+</style>
 </head>
 <body>
-<div class="sky" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+<div class="sky" aria-hidden="true"><i class="cloud cl1"></i><i class="cloud cl2"></i><i class="cloud cl3"></i><i class="cloud cl4"></i><i class="grass"></i></div>
 <main class="stage">
 
   <section class="slide cover dark" data-title="封面">
     <div>
       <p class="kicker r">2026.12.10 · Group 4 期末黑客松</p>
-      <h1 class="r">IBM 新手村</h1>
+      <h1 class="r">IBM<em>新手村</em></h1>
+      <div class="zoo r" aria-hidden="true"><span>🐹</span><span>🐰</span><span>🦝</span><span>🐼</span><span>🐶</span><span>🐻</span><span>🐱</span><span>🐭</span></div>
       <p class="power r">把散亂的文件，變成新人可以一關一關破解的 RPG</p>
       <div class="by r"><span class="pill">IBM × NCCU 數位創新沙龍</span><span class="pill">AI Onboarding Quest</span></div>
     </div>
@@ -182,7 +273,7 @@ body.slide-dark .sky::after{opacity:1}body.slide-dark .chrome{color:rgba(255,255
   </section>
 
   <section class="slide chap dark" data-title="解方">
-    <div class="sticky b r"><b>01</b><span>Onboarding Quest</span></div>
+    <div class="sticky b r"><b>01</b><span>IBM 新手村</span></div>
     <div>
       <p class="kicker r">Solution · 我們的解方</p>
       <h2 class="r">把上手流程<br>做成一場 RPG</h2>
@@ -300,7 +391,7 @@ body.slide-dark .sky::after{opacity:1}body.slide-dark .chrome{color:rgba(255,255
   </section>
 
 
-  <section class="slide take" data-title="Takeaway">
+  <section class="slide take dark" data-title="Takeaway">
     <p class="kicker r">Takeaway</p>
     <h2 class="r">AskHR 管行政，<br>我們讓新人<mark>一關一關</mark>上手</h2>
   </section>
