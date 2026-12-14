@@ -271,6 +271,14 @@ a.pill:hover{transform:translateY(-3px)}
 .steps li{counter-increment:s;position:relative;padding-left:70px;font-size:26px;font-weight:900;line-height:1.45;margin-bottom:24px}
 .steps li::before{content:counter(s);position:absolute;left:0;top:-6px;width:50px;height:50px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);display:grid;place-items:center;font:400 26px/1 var(--fun)}
 </style>
+<style>
+.pager{position:fixed;left:50%;bottom:max(1.2vh,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:10px;z-index:20}
+.pager button{width:44px;height:44px;border-radius:50%;border:3px solid #2a1d3a;background:#fff;color:#2a1d3a;font:900 24px/1 "Noto Sans TC",sans-serif;box-shadow:0 4px 0 #2a1d3a;cursor:pointer;display:grid;place-items:center;padding:0 0 3px;opacity:.85;transition:transform .15s}
+.pager button#nx{background:#ffd23f}
+.pager button:active{transform:translateY(3px);box-shadow:0 1px 0 #2a1d3a}
+.pager button:disabled{opacity:.35}
+@media (hover:hover){.pager button:hover{opacity:1}}
+</style>
 </head>
 <body>
 <div class="sky" aria-hidden="true"><i class="cloud cl1"></i><i class="cloud cl2"></i><i class="cloud cl3"></i><i class="cloud cl4"></i><i class="grass"></i></div>
@@ -495,6 +503,16 @@ function prev(){const s=slides[cur];const on=[...s.querySelectorAll('.step.on')]
 addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)){e.preventDefault();next()}if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();prev()}});
 addEventListener('click',e=>{if(!e.target.closest('a,button,iframe,.frame'))next()});
 show(parseInt(location.hash.slice(1)||'1',10)-1);
+</script>
+<nav class="pager" aria-label="換頁"><button id="pv" type="button" aria-label="上一頁">‹</button><button id="nx" type="button" aria-label="下一頁">›</button></nav>
+<script>
+(function(){const pv=document.getElementById('pv'),nx=document.getElementById('nx');
+pv.addEventListener('click',e=>{e.stopPropagation();prev();sync()});nx.addEventListener('click',e=>{e.stopPropagation();next();sync()});
+function sync(){pv.disabled=cur===0&&!slides[0].querySelector('.step.on');nx.disabled=cur===slides.length-1&&!slides[cur].querySelector('.step:not(.on)')}
+addEventListener('keydown',()=>setTimeout(sync));addEventListener('click',()=>setTimeout(sync));
+let sx=null,sy=null;addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){dx<0?next():prev();sync()}sx=null},{passive:true});
+sync()})();
 </script>
 </body>
 </html>
