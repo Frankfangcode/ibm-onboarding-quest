@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IBM 新手村 v2｜Group 4 期末黑客松</title>
+<title>IBM 新手村｜Group 4 期末成果發表</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Lato:wght@400;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -279,15 +279,47 @@ a.pill:hover{transform:translateY(-3px)}
 .pager button:disabled{opacity:.35}
 @media (hover:hover){.pager button:hover{opacity:1}}
 </style>
+<style>
+.secbar{position:fixed;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:20;transition:opacity .3s}
+.secbar span{font:700 13px/1 "Noto Sans TC",sans-serif;padding:7px 12px;border-radius:99px;border:2.5px solid #2a1d3a;background:rgba(255,255,255,.8);color:#7a6a8a}
+.secbar span.on{background:#2a1d3a;color:#ffd23f;transform:translateY(-1px)}
+.secbar.hide{opacity:0;pointer-events:none}
+.cmp table{font-size:23px}.cmp th{text-align:center}.cmp th:first-child{text-align:left}
+.cmp th small{display:block;font:700 15px var(--sans);color:var(--ink-3);margin-top:6px}
+.cmp td{text-align:center;font-size:30px;font-weight:900}.cmp td:first-child{text-align:left;font-size:23px}
+.cmp .yes{color:#1e8a4c;background:#fff6d6}.cmp .no{color:#d6457a}.cmp .mid{color:#c9a227}
+.cmp th.us{background:var(--pink);color:#fff;border-radius:14px 14px 0 0}
+.scope{margin-top:40px;gap:44px}.scope .glass{padding:30px 40px}
+.scope h3{font:400 30px/1 var(--fun);margin-bottom:16px}.ok-h{color:#1e8a4c}.lim-h{color:#d6457a}
+.scope ul{margin:0;padding-left:26px}.scope li{font-size:24px;line-height:1.5;font-weight:700;margin:8px 0;color:var(--ink-2)}
+.cols.c4{grid-template-columns:repeat(4,1fr);gap:28px}
+.kpi{margin-top:44px}.kpi .sticky{min-height:230px;padding:26px 28px}.kpi .sticky h3{font-size:30px}.kpi .sticky p{font-size:21px}
+.formula{margin-top:40px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border:4px solid var(--ink);border-radius:20px;box-shadow:0 7px 0 var(--ink);padding:18px 26px;font-size:23px;font-weight:900}
+.formula b{font:400 24px/1 var(--fun);background:var(--ink);color:var(--yellow);border-radius:10px;padding:9px 12px}
+.formula i{font:400 30px var(--fun);font-style:normal;color:var(--pink)}
+.formula em{margin-left:auto;font-size:18px;color:var(--pink);border:3px dashed var(--pink);border-radius:10px;padding:4px 10px}
+.road{display:grid;grid-template-columns:540px 1fr;gap:44px;margin-top:40px}
+.road .glass{padding:30px 36px}.road h3{font:400 28px/1 var(--fun);color:var(--pink);margin-bottom:20px}
+.chg{display:flex;align-items:center;gap:12px;font-size:22px;margin:0 0 16px}
+.chg s{color:var(--ink-3);font-weight:700}.chg i{font:400 26px var(--fun);font-style:normal;color:var(--pink)}.chg b{font-weight:900}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-content:start}
+.ph{background:var(--yellow);border:4px solid var(--ink);border-radius:20px;box-shadow:0 7px 0 var(--ink);padding:20px 22px}
+.ph:nth-child(2){background:#7cd3ff}.ph:nth-child(3){background:#7fe0a0}
+.ph span{font:400 18px/1 var(--fun);background:var(--ink);color:#fff;border-radius:8px;padding:5px 9px}
+.ph b{display:block;font-size:25px;margin:14px 0 8px}.ph p{margin:0;font-size:19px;font-weight:700;line-height:1.45;color:var(--ink-2)}
+.chal{grid-column:1/-1;margin:10px 0 0;font-size:21px;font-weight:700;color:var(--ink-2);line-height:1.5}
+.steps li b{color:var(--pink)}
+.duo.shots{height:auto;align-items:start}.duo.shots .frame{height:auto}.duo .frame img{height:auto!important;width:100%;height:100%;object-fit:cover;border-radius:14px;border:3px solid var(--ink);display:block}
+</style>
 </head>
 <body>
 <div class="sky" aria-hidden="true"><i class="cloud cl1"></i><i class="cloud cl2"></i><i class="cloud cl3"></i><i class="cloud cl4"></i><i class="grass"></i></div>
 <main class="stage">
 
   <!-- 1 cover -->
-  <section class="slide cover dark" data-title="封面">
+  <section class="slide cover dark" data-title="封面" data-sec="">
     <div>
-      <p class="kicker r">Group 4 · 期末黑客松</p>
+      <p class="kicker r">Group 4 · 期末成果發表 2026.12.18</p>
       <h1 class="r">IBM<em>新手村</em></h1>
       <div class="zoo r" aria-hidden="true"><span>🐹</span><span>🐰</span><span>🦝</span><span>🐼</span><span>🐶</span><span>🐻</span><span>🐱</span><span>🐭</span></div>
       <p class="power r">把散亂的文件，變成新人可以一關一關破解的 RPG</p>
@@ -301,8 +333,8 @@ a.pill:hover{transform:translateY(-3px)}
   </section>
 
   <!-- 2 recap -->
-  <section class="slide statement" data-section="observe" data-title="期中回顧">
-    <p class="kicker r">Recap · 期中我們發現</p>
+  <section class="slide statement" data-section="observe" data-title="期中回顧" data-sec="問題">
+    <p class="kicker r">Problem Statement · 問題定義</p>
     <h2 class="r">新人不缺資料，<br>缺的是<em class="marker">順序</em>和<em>對的人</em></h2>
     <div class="cols c3 recap">
       <div class="glass r"><h3>痛點</h3><p>學習資源是一份散亂的 Excel 清單，有些連結已失效；主管也不會逐一追蹤新人</p><span class="ok">Mentor 證實</span></div>
@@ -313,8 +345,8 @@ a.pill:hover{transform:translateY(-3px)}
   </section>
 
   <!-- 3 one-liner + architecture -->
-  <section class="slide statement" data-section="reflect" data-title="一句話解方">
-    <p class="kicker r">Solution · 一句話解方</p>
+  <section class="slide statement" data-section="reflect" data-title="一句話解方" data-sec="解方">
+    <p class="kicker r">Solution Design · 一句話解方</p>
     <h2 class="r">主管丟資料，<br>新人收到<em class="marker">關卡</em></h2>
     <div class="flow">
       <div class="sticky y r"><small>INPUT</small><h3>主管／HR</h3><p>訊息、連結、交接文件照平常習慣丟，不用另外整理</p></div>
@@ -327,7 +359,7 @@ a.pill:hover{transform:translateY(-3px)}
   </section>
 
   <!-- 4 design principles -->
-  <section class="slide statement" data-section="reflect" data-title="設計原則">
+  <section class="slide statement" data-section="reflect" data-title="設計原則" data-sec="解方">
     <p class="kicker r">Why this way · 設計原則</p>
     <h2 class="r">四條原則，各解一個痛點</h2>
     <div class="cols c2 princ">
@@ -339,7 +371,7 @@ a.pill:hover{transform:translateY(-3px)}
   </section>
 
   <!-- 5 feature-pain table -->
-  <section class="slide statement" data-title="功能對應痛點">
+  <section class="slide statement" data-title="功能對應痛點" data-sec="解方">
     <p class="kicker r">Feature × Pain · 每個功能都有理由</p>
     <h2 class="r">功能和痛點，一對一</h2>
     <div class="glass tbl r">
@@ -357,7 +389,7 @@ a.pill:hover{transform:translateY(-3px)}
   </section>
 
   <!-- 6 Quest Agent -->
-  <section class="slide split" data-section="make" data-title="Quest Agent">
+  <section class="slide split" data-section="make" data-title="Quest Agent" data-sec="解方">
     <div class="glass shot r"><iframe data-src="agent.html?preview=1" tabindex="-1" title="Quest Agent 介面預覽"></iframe></div>
     <div>
       <p class="kicker r">System 1 · Quest Agent</p>
@@ -372,7 +404,7 @@ a.pill:hover{transform:translateY(-3px)}
   </section>
 
   <!-- 7 RPG -->
-  <section class="slide split" data-section="make" data-title="3D RPG">
+  <section class="slide split" data-section="make" data-title="3D RPG" data-sec="解方">
     <div class="glass shot r"><iframe data-src="game.html?preview=1" tabindex="-1" title="新手村 3D RPG 預覽"></iframe></div>
     <div>
       <p class="kicker r">System 2 · 新手村 RPG</p>
@@ -387,7 +419,7 @@ a.pill:hover{transform:translateY(-3px)}
   </section>
 
   <!-- 8 AI assistant -->
-  <section class="slide statement" data-section="make" data-title="AI 助手">
+  <section class="slide statement" data-section="make" data-title="AI 助手" data-sec="解方">
     <p class="kicker r">System 3 · 遊戲內 AI 助手</p>
     <h2 class="r">答得出來附出處，<br>答不出來轉真人</h2>
     <div class="cols c3">
@@ -399,7 +431,7 @@ a.pill:hover{transform:translateY(-3px)}
   </section>
 
   <!-- 9 stuck data -->
-  <section class="slide split" data-section="reflect" data-title="卡關數據">
+  <section class="slide split" data-section="reflect" data-title="卡關數據" data-sec="解方">
     <div class="glass r" style="padding:44px 48px">
       <h3 style="font-size:26px;color:var(--ink-3);margin-bottom:20px">各關卡提問次數（匿名・示意）</h3>
       <div class="hrow"><span>LV1 報到</span><span class="bar" style="width:22%"></span><span>4</span></div>
@@ -420,7 +452,7 @@ a.pill:hover{transform:translateY(-3px)}
   </section>
 
   <!-- 10 tech & data -->
-  <section class="slide statement" data-title="技術與資料">
+  <section class="slide statement" data-title="技術與資料" data-sec="解方">
     <p class="kicker r">Under the hood · 技術與資料</p>
     <h2 class="r">只用低風險資料，<br>接上 IBM 現有的 AI</h2>
     <div class="cols c3 recap">
@@ -430,8 +462,27 @@ a.pill:hover{transform:translateY(-3px)}
     </div>
   </section>
 
+
+  <!-- differentiation -->
+  <section class="slide statement" data-title="差異化" data-sec="解方">
+    <p class="kicker r">Differentiation · 差異化</p>
+    <h2 class="r">不是另一個課程平台，<br>是<em class="marker">告訴你下一步</em>的導航</h2>
+    <div class="glass tbl cmp r">
+      <table>
+        <thead><tr><th></th><th>Excel 清單</th><th>課程平台<small>Your Learning</small></th><th>一般聊天機器人</th><th class="us">IBM 新手村</th></tr></thead>
+        <tbody>
+          <tr><td><b>告訴新人先學什麼</b></td><td class="no">✕</td><td class="mid">△</td><td class="no">✕</td><td class="yes">✓</td></tr>
+          <tr><td><b>依部門、專案客製</b></td><td class="mid">△</td><td class="no">✕</td><td class="no">✕</td><td class="yes">✓</td></tr>
+          <tr><td><b>主管不用另外整理</b></td><td class="no">✕</td><td class="no">✕</td><td class="mid">△</td><td class="yes">✓</td></tr>
+          <tr><td><b>答案附出處、答不了轉真人</b></td><td class="no">✕</td><td class="no">✕</td><td class="mid">△</td><td class="yes">✓</td></tr>
+          <tr><td><b>HR 看得到哪一關卡住</b></td><td class="no">✕</td><td class="mid">△</td><td class="no">✕</td><td class="yes">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <!-- 11 demo -->
-  <section class="slide demo" data-section="make" data-title="Live demo">
+  <section class="slide demo" data-section="make" data-title="Live demo" data-sec="Demo">
     <div class="demo-head">
       <div><p class="kicker r">Live demo · 實際玩玩看</p><h2 class="r">主管推送任務，遊戲即時跳出新關卡</h2></div>
       <div class="r" style="display:flex;gap:12px"><a class="pill" href="agent.html" target="_blank">主管端 ↗</a><a class="pill" href="game.html" target="_blank">新人端 ↗</a></div>
@@ -442,9 +493,42 @@ a.pill:hover{transform:translateY(-3px)}
     </div>
   </section>
 
+
+  <!-- implemented vs limits -->
+  <section class="slide statement" data-section="make" data-title="已實現與限制" data-sec="Demo">
+    <p class="kicker r">PoC Scope · 已實現功能與限制</p>
+    <h2 class="r">做到哪裡，<br>還差什麼，誠實講</h2>
+    <div class="cols c2 scope">
+      <div class="glass r"><h3 class="ok-h">✓ 已實現</h3><ul>
+        <li>主管端聊天介面：丟訊息 → 整理成任務 → 推送</li>
+        <li>3D 辦公室：NPC 接任務、今日行程、關卡進度</li>
+        <li>遊戲內 AI 助手：附出處、帶填表、轉真人示範</li>
+        <li>匿名卡關統計的呈現方式</li></ul></div>
+      <div class="glass r"><h3 class="lim-h">! 目前限制</h3><ul>
+        <li>agent 與 AI 助手是預設腳本，尚未串接 LLM</li>
+        <li>使用模擬資料，未接 IBM 內部文件</li>
+        <li>任務同步只在同一個瀏覽器內</li>
+        <li>失效連結自動檢查還在規劃中</li></ul></div>
+    </div>
+  </section>
+
+
+  <!-- business value -->
+  <section class="slide statement" data-section="reflect" data-title="商業價值" data-sec="價值">
+    <p class="kicker r">Business Value · 商業價值</p>
+    <h2 class="r">上手更快、前輩更省力、<br>HR 看得見</h2>
+    <div class="cols c4 kpi">
+      <div class="sticky y r"><small>效率</small><h3>更早進專案</h3><p>指標：到職到第一次計費工時的天數</p></div>
+      <div class="sticky b r2 r"><small>成本</small><h3>少回重複問題</h3><p>指標：前輩回答例行問題的時數</p></div>
+      <div class="sticky g r3 r"><small>風險</small><h3>資訊不出錯</h3><p>指標：失效連結數、答案附出處的比例</p></div>
+      <div class="sticky w r r2"><small>體驗</small><h3>新人有信心</h3><p>指標：「知道下一步」自評、90 天留任率</p></div>
+    </div>
+    <div class="formula r"><b>效益估算</b><span>每位新人提早進專案的天數</span><i>×</i><span>每日可計費產能</span><i>×</i><span>每年新人數</span><em>數字待與 mentor 確認</em></div>
+  </section>
+
   <!-- 12 validation -->
-  <section class="slide statement" data-section="observe" data-title="驗證">
-    <p class="kicker r">Test · 驗證</p>
+  <section class="slide statement" data-section="observe" data-title="驗證" data-sec="價值">
+    <p class="kicker r">PoC Test · 驗證計畫</p>
     <h2 class="r">同一組任務，<br>用 Excel 還是用新手村？</h2>
     <div class="glass tbl r">
       <table>
@@ -460,7 +544,7 @@ a.pill:hover{transform:translateY(-3px)}
   </section>
 
   <!-- 13 tools & rollout -->
-  <section class="slide split" data-section="reflect" data-title="分工與導入">
+  <section class="slide split" data-section="reflect" data-title="分工與導入" data-sec="價值">
     <div class="glass toolmap r">
       <h3>IBM 現有工具怎麼分工</h3>
       <div class="tool"><b>AskHR</b><span>行政：請假、薪資、福利</span></div>
@@ -468,22 +552,51 @@ a.pill:hover{transform:translateY(-3px)}
       <div class="tool me"><b>IBM 新手村</b><span>上手：先學什麼、該找誰</span></div>
     </div>
     <div>
-      <p class="kicker r">Rollout · 導入路徑</p>
+      <p class="kicker r">Feasibility · 落地可行性</p>
       <h2 class="r">補上現有工具<br>沒管到的那一段</h2>
       <ol class="steps r">
-        <li>先在一個部門的校園新人梯次試行</li>
-        <li>用卡關數據調整關卡內容和順序</li>
-        <li>擴大到其他部門和轉職者</li>
+        <li><b>不用新資料：</b>從現有的 Excel 清單和交接文件開始</li>
+        <li><b>不用新習慣：</b>主管照常轉寄，agent 負責整理</li>
+        <li><b>不用新平台：</b>沿用 AskHR 的 watsonx 架構</li>
       </ol>
     </div>
   </section>
 
+
+  <!-- roadmap -->
+  <section class="slide statement" data-section="make" data-title="未來發展" data-sec="未來">
+    <p class="kicker r">Future Roadmap · 未來發展</p>
+    <h2 class="r">從期中到期末，<br>再到規模化</h2>
+    <div class="road">
+      <div class="glass r"><h3>期中 → 期末的調整</h3>
+        <div class="chg"><s>金融事業部新進顧問</s><i>→</i><b>IBM Consulting 校園新人</b></div>
+        <div class="chg"><s>主管儀表板</s><i>→</i><b>HR 匿名卡關統計</b></div>
+        <div class="chg"><s>整理 Excel 清單</s><i>→</i><b>agent ＋ 遊戲化關卡</b></div>
+        <p class="cite">依 mentor 回饋與期中評審意見調整</p></div>
+      <div class="phases">
+        <div class="ph r"><span>Phase 1</span><b>單一部門試行</b><p>一個校園新人梯次，收卡關數據調關卡</p></div>
+        <div class="ph r"><span>Phase 2</span><b>擴大到 Consulting</b><p>加入轉職者的部門關卡、串接 LLM</p></div>
+        <div class="ph r"><span>Phase 3</span><b>跨事業群與客戶</b><p>其他事業群，或做成給客戶的 onboarding 方案</p></div>
+        <p class="chal r"><b>目前挑戰：</b>內部資料權限、關卡內容的維護分工、主管與 IBM 文化對遊戲化的接受度</p>
+      </div>
+    </div>
+  </section>
+
   <!-- 14 takeaway -->
-  <section class="slide take dark" data-title="Takeaway">
+  <section class="slide take dark" data-title="Takeaway" data-sec="">
     <p class="kicker r">Takeaway</p>
     <h2 class="r">主管丟資料，<br>新人收到<mark>關卡</mark></h2>
   </section>
 
+
+  <!-- appendix: demo backup -->
+  <section class="slide demo" data-title="備用截圖" data-sec="">
+    <div class="demo-head"><div><p class="kicker r">Appendix · Demo 備用截圖</p><h2 class="r">現場網路不穩時用這頁</h2></div></div>
+    <div class="duo shots r">
+      <div class="glass frame"><img src="assets/demo-agent.jpg" alt="主管端 Quest Agent 整理出四個任務的畫面"></div>
+      <div class="glass frame"><img src="assets/demo-game.jpg" alt="新人端 3D 辦公室遊戲畫面，小安在大廳準備接任務"></div>
+    </div>
+  </section>
 </main>
 <footer class="chrome"><span>Group 4 · IBM 新手村</span><span class="n"></span></footer>
 <script>
@@ -513,6 +626,12 @@ addEventListener('keydown',()=>setTimeout(sync));addEventListener('click',()=>se
 let sx=null,sy=null;addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){dx<0?next():prev();sync()}sx=null},{passive:true});
 sync()})();
+</script>
+<nav class="secbar" id="secbar" aria-hidden="true"><span>問題</span><span>解方</span><span>Demo</span><span>價值</span><span>未來</span></nav>
+<script>
+(function(){const bar=document.getElementById('secbar'),chips=[...bar.children];
+function upd(){const sec=slides[cur].dataset.sec||'';bar.classList.toggle('hide',!sec);chips.forEach(c=>c.classList.toggle('on',c.textContent===sec))}
+addEventListener('keydown',()=>setTimeout(upd));addEventListener('click',()=>setTimeout(upd));addEventListener('touchend',()=>setTimeout(upd));upd()})();
 </script>
 </body>
 </html>
