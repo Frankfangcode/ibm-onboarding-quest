@@ -338,8 +338,8 @@ a.pill:hover{transform:translateY(-3px)}
     <h2 class="r">新人不缺資料，<br>缺的是<em class="marker">順序</em>和<em>對的人</em></h2>
     <div class="cols c3 recap">
       <div class="glass r"><h3>痛點</h3><p>學習資源是一份散亂的 Excel 清單，有些連結已失效；主管也不會逐一追蹤新人</p><span class="ok">Mentor 證實</span></div>
-      <div class="glass r"><h3>對象</h3><p>先以校園新人小安為主；銀行業、科技業轉職者，用部門關卡補各自缺的知識</p></div>
-      <div class="glass r"><h3>代價</h3><p>新人每晚一週進專案，公司就少一週可計費的產能</p></div>
+      <div class="glass r"><h3>對象與情境</h3><p>校園新人小安報到第一週，拿到一份 Excel 清單，不知道先看哪份、該問誰；轉職者再用部門關卡補缺的知識</p></div>
+      <div class="glass r"><h3>代價</h3><p>顧問業按工時計費：新人每晚一週進專案，公司就少一週可計費的產能</p></div>
     </div>
     <div class="hmw r"><b>HMW</b>我們如何讓 IBM Consulting 的校園新人，在不增加主管負擔的情況下，第一週就找到可信的資源和對的人？</div>
   </section>
@@ -414,7 +414,7 @@ a.pill:hover{transform:translateY(-3px)}
         <li><b>為什麼只做單人版：</b>不用其他員工上線、不用維護角色，玩一輪就畢業</li>
         <li><b>關卡分兩種：</b>全公司共通（LV1–2），加上部門專屬（LV3–4）</li>
       </ul>
-      <p class="cite r">研究佐證：哥倫比亞商學院整理的研究指出，遊戲化訓練在課程完成率、知識留存上優於傳統訓練</p>
+      <p class="cite r">研究佐證：Columbia Business School 追蹤 KPMG 的遊戲化訓練 Globerunner，導入的事務所客戶數增加 16%、收費增加超過 25%（Buell, Cai &amp; Sandino, 2023）</p>
     </div>
   </section>
 
@@ -427,7 +427,7 @@ a.pill:hover{transform:translateY(-3px)}
       <div class="sticky r2 r"><small>帶填表</small><h3>小事不用等人</h3><p>邊對話邊教填內部表單，減少打擾前輩</p></div>
       <div class="sticky g r3 r"><small>轉真人</small><h3>不取代前輩</h3><p>答不了或私密的問題，附上進度轉給對的人</p></div>
     </div>
-    <p class="cite r">已有實例：組員創立的學生社團「政大金融科技創新實驗室」，已用 AI 自動記帳、拍發票出核銷單、拍點名表由 LINE Bot 通知</p>
+    <p class="cite r">技術做得到：組員已在自己創立的社團，用 AI 讀文件、LINE Bot 推播通知；把資料換成 IBM 內部文件，就是新手村 AI 助手的做法</p>
   </section>
 
   <!-- 9 stuck data -->
@@ -497,7 +497,7 @@ a.pill:hover{transform:translateY(-3px)}
   <!-- implemented vs limits -->
   <section class="slide statement" data-section="make" data-title="已實現與限制" data-sec="Demo">
     <p class="kicker r">PoC Scope · 已實現功能與限制</p>
-    <h2 class="r">做到哪裡，<br>還差什麼，誠實講</h2>
+    <h2 class="r">驗證可行性，<br>邁向 AI 整合</h2>
     <div class="cols c2 scope">
       <div class="glass r"><h3 class="ok-h">✓ 已實現</h3><ul>
         <li>主管端聊天介面：丟訊息 → 整理成任務 → 推送</li>
@@ -510,37 +510,39 @@ a.pill:hover{transform:translateY(-3px)}
         <li>任務同步只在同一個瀏覽器內</li>
         <li>失效連結自動檢查還在規劃中</li></ul></div>
     </div>
+    <p class="cite r">下一步：用 watsonx 串接 RAG，先接課程目錄和公開產業資料，再接部門交接文件</p>
   </section>
 
 
   <!-- business value -->
   <section class="slide statement" data-section="reflect" data-title="商業價值" data-sec="價值">
     <p class="kicker r">Business Value · 商業價值</p>
-    <h2 class="r">上手更快、前輩更省力、<br>HR 看得見</h2>
+    <h2 class="r">加速產能轉化，<br>降低帶人成本</h2>
     <div class="cols c4 kpi">
       <div class="sticky y r"><small>效率</small><h3>更早進專案</h3><p>指標：到職到第一次計費工時的天數</p></div>
       <div class="sticky b r2 r"><small>成本</small><h3>少回重複問題</h3><p>指標：前輩回答例行問題的時數</p></div>
       <div class="sticky g r3 r"><small>風險</small><h3>資訊不出錯</h3><p>指標：失效連結數、答案附出處的比例</p></div>
       <div class="sticky w r r2"><small>體驗</small><h3>新人有信心</h3><p>指標：「知道下一步」自評、90 天留任率</p></div>
     </div>
-    <div class="formula r"><b>效益估算</b><span>每位新人提早進專案的天數</span><i>×</i><span>每日可計費產能</span><i>×</i><span>每年新人數</span><em>數字待與 mentor 確認</em></div>
+    <div class="formula r"><b>效益估算</b><span>每位新人提早進專案的天數</span><i>×</i><span>每日可計費產能</span><i>×</i><span>每年新人數</span><em>假設值，待 mentor 確認</em></div>
+    <p class="cite r">試算（假設）：一梯 30 位新人 × 每人提早 5 天進專案 = 每梯多出 150 個可計費人天<br>前輩少回例行問題：30 位新人 × 每週少問 1 小時 × 4 週 = 每梯省下 120 小時</p>
   </section>
 
   <!-- 12 validation -->
   <section class="slide statement" data-section="observe" data-title="驗證" data-sec="價值">
     <p class="kicker r">PoC Test · 驗證計畫</p>
-    <h2 class="r">同一組任務，<br>用 Excel 還是用新手村？</h2>
+    <h2 class="r">新手村 vs. Excel：<br>上手效率驗證</h2>
     <div class="glass tbl r">
       <table>
-        <thead><tr><th>指標</th><th>用 Excel 清單</th><th>用新手村</th></tr></thead>
+        <thead><tr><th>項目</th><th>做法</th></tr></thead>
         <tbody>
-          <tr><td><b>找到指定資料的時間</b></td><td><span class="tbd">待補</span></td><td><span class="tbd">待補</span></td></tr>
-          <tr><td><b>任務完成率</b></td><td><span class="tbd">待補</span></td><td><span class="tbd">待補</span></td></tr>
-          <tr><td><b>「知道下一步要做什麼」自評（1–5）</b></td><td><span class="tbd">待補</span></td><td><span class="tbd">待補</span></td></tr>
+          <tr><td><b>受測者</b></td><td>5 位沒用過系統的同學，模擬第一週新人</td></tr>
+          <tr><td><b>任務</b></td><td>同一組任務（例如找到 LV3 客戶產業的入門資料），用 Excel 清單和新手村各做一次</td></tr>
+          <tr><td><b>比較指標</b></td><td>找到指定資料的時間、任務完成率、「知道下一步要做什麼」自評（1–5）</td></tr>
+          <tr><td><b>成功標準</b></td><td>找資料時間縮短 30% 以上，自評平均高 1 分以上</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="cite r">測試方式：5 位受測者，同一組任務，各用兩種方式做一次並記錄時間</p>
   </section>
 
   <!-- 13 tools & rollout -->
@@ -576,7 +578,7 @@ a.pill:hover{transform:translateY(-3px)}
       <div class="phases">
         <div class="ph r"><span>Phase 1</span><b>單一部門試行</b><p>一個校園新人梯次，收卡關數據調關卡</p></div>
         <div class="ph r"><span>Phase 2</span><b>擴大到 Consulting</b><p>加入轉職者的部門關卡、串接 LLM</p></div>
-        <div class="ph r"><span>Phase 3</span><b>跨事業群與客戶</b><p>其他事業群，或做成給客戶的 onboarding 方案</p></div>
+        <div class="ph r"><span>Phase 3</span><b>擴及各種新手</b><p>轉調部門、接新專案、外派的員工都能用；長期可延伸到顧客端</p></div>
         <p class="chal r"><b>目前挑戰：</b>內部資料權限、關卡內容的維護分工、主管與 IBM 文化對遊戲化的接受度</p>
       </div>
     </div>
