@@ -144,6 +144,11 @@ body.slide-dark .sky::after{opacity:1}body.slide-dark .chrome{color:rgba(255,255
 .wait{display:inline-block;margin-top:20px;font:800 18px/1 var(--sans);color:var(--amber-ink);background:#fdf0d9;padding:10px 14px;border-radius:999px}
 .take{display:flex;flex-direction:column;justify-content:center}
 .take h2{font-size:100px;line-height:1.2}
+.vframe{position:relative;height:590px;padding:12px 12px 30px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.vframe video{max-width:100%;max-height:100%;border-radius:14px;border:3px solid var(--ink);background:#000;display:block}
+.vframe .vbar{position:absolute;left:28px;right:28px;bottom:12px;height:6px;border-radius:6px;background:rgba(23,39,51,.18)}
+.vframe .vbar i{display:block;height:100%;width:0;border-radius:6px;background:#ff5c93}
+.vframe.paused::after{content:"▶";position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;background:rgba(23,39,51,.75);color:#fff;font-size:42px;display:flex;align-items:center;justify-content:center;padding-left:8px;box-sizing:border-box}
 </style>
 
 <style>
@@ -481,16 +486,22 @@ a.pill:hover{transform:translateY(-3px)}
     </div>
   </section>
 
-  <!-- 11 demo -->
-  <section class="slide demo" data-section="make" data-title="Live demo" data-sec="Demo">
+  <!-- 11 demo: manager agent video -->
+  <section class="slide demo" data-section="make" data-title="Demo 主管端" data-sec="Demo">
     <div class="demo-head">
-      <div><p class="kicker r">Live demo · 實際玩玩看</p><h2 class="r">主管推送任務，遊戲即時跳出新關卡</h2></div>
-      <div class="r" style="display:flex;gap:12px"><a class="pill" href="agent.html" target="_blank">主管端 ↗</a><a class="pill" href="game.html" target="_blank">新人端 ↗</a></div>
+      <div><p class="kicker r">Demo 1 · 主管端 Quest Agent</p><h2 class="r">主管丟一則訊息，agent 排好任務</h2></div>
+      <div class="r" style="display:flex;gap:12px"><a class="pill" href="agent.html" target="_blank">開啟主管端 ↗</a></div>
     </div>
-    <div class="duo r">
-      <div class="glass frame"><iframe data-src="agent.html" title="Quest Agent demo"></iframe></div>
-      <div class="glass frame"><iframe data-src="game.html" title="新手村 RPG demo"></iframe></div>
+    <div class="glass frame vframe r"><video src="assets/video/demo-agent.mp4" poster="assets/video/demo-agent.jpg" muted playsinline preload="auto"></video><div class="vbar"><i></i></div></div>
+  </section>
+
+  <!-- 11b demo: game video -->
+  <section class="slide demo" data-section="make" data-title="Demo 新人端" data-sec="Demo">
+    <div class="demo-head">
+      <div><p class="kicker r">Demo 2 · 新人端 新手村 RPG</p><h2 class="r">新人一關一關破，卡住就問 AI</h2></div>
+      <div class="r" style="display:flex;gap:12px"><a class="pill" href="game.html" target="_blank">開啟新人端 ↗</a></div>
     </div>
+    <div class="glass frame vframe r"><video src="assets/video/demo-game.mp4" poster="assets/video/demo-game.jpg" muted playsinline preload="auto"></video><div class="vbar"><i></i></div></div>
   </section>
 
 
@@ -634,6 +645,15 @@ sync()})();
 (function(){const bar=document.getElementById('secbar'),chips=[...bar.children];
 function upd(){const sec=slides[cur].dataset.sec||'';bar.classList.toggle('hide',!sec);chips.forEach(c=>c.classList.toggle('on',c.textContent===sec))}
 addEventListener('keydown',()=>setTimeout(upd));addEventListener('click',()=>setTimeout(upd));addEventListener('touchend',()=>setTimeout(upd));upd()})();
+</script>
+<script>
+(function(){const vids=[...document.querySelectorAll('.vframe video')];
+vids.forEach(v=>{const f=v.parentElement,bar=f.querySelector('.vbar i');
+  v.addEventListener('timeupdate',()=>{bar.style.width=(v.currentTime/v.duration*100||0)+'%'});
+  v.addEventListener('play',()=>f.classList.remove('paused'));v.addEventListener('pause',()=>f.classList.add('paused'));
+  f.addEventListener('click',e=>{e.stopPropagation();v.paused?v.play():v.pause()});f.classList.add('paused')});
+let last=-1;function sync(){if(cur===last)return;last=cur;vids.forEach(v=>{if(slides[cur].contains(v)){v.currentTime=0;v.play().catch(()=>{})}else v.pause()})}
+addEventListener('keydown',()=>setTimeout(sync));addEventListener('click',()=>setTimeout(sync),true);addEventListener('touchend',()=>setTimeout(sync),true);setTimeout(sync,300)})();
 </script>
 </body>
 </html>
