@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBM 新手村｜Group 4 期末黑客松</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Lato:wght@400;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#172733;--ink-2:#3a4a5e;--ink-3:#6b7a8c;
+  --blue:#1f4fa8;--blue-2:#2e6bd8;--amber:#e09019;--amber-ink:#b86f0a;
+  --tint:#e6eef8;--line:#cfdef0;--hair:rgba(23,39,51,.1);--panel:rgba(255,255,255,.6);
+  --glass-shadow:0 30px 70px -24px rgba(23,39,51,.25),0 2px 6px rgba(23,39,51,.04),inset 0 1px 0 rgba(255,255,255,.95);
+  --sans:Lato,"Noto Sans TC","PingFang TC","Heiti TC",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --st-y:#f7d64a;--st-g:#8fd69a;--st-b:#8cc0f3;--st-w:#fff3b0;--scale:1;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#eef3fa;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.sky{position:fixed;inset:0;background:linear-gradient(180deg,#d5e3f3 0%,#e1eaf6 38%,#edf2f9 70%,#f6f8fb 100%);overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:drift 24s ease-in-out infinite alternate}
+.b1{width:46vw;height:46vw;right:-10vw;bottom:-14vw;background:radial-gradient(circle,rgba(46,107,216,.45),transparent 70%)}
+.b2{width:34vw;height:34vw;left:-8vw;top:-10vw;background:radial-gradient(circle,rgba(255,255,255,.95),transparent 70%);animation-duration:30s}
+.b3{width:22vw;height:22vw;left:40vw;top:52vh;background:radial-gradient(circle,rgba(224,144,25,.22),transparent 70%);animation-duration:36s}
+@keyframes drift{to{transform:translate(4vw,-3vh) scale(1.08)}}
+.stage{position:fixed;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--scale))}
+.slide{position:absolute;inset:0;padding:110px 120px 100px;visibility:hidden;opacity:0;transition:opacity .5s var(--ease),visibility 0s .5s}
+.slide.active{visibility:visible;opacity:1;transition:opacity .5s var(--ease)}
+.slide .r{opacity:0;transform:translateY(22px)}
+.slide.active .r{animation:rise .9s var(--ease) both;animation-delay:calc(var(--i,0)*90ms + 80ms)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.slide .step{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.slide .step.on{opacity:1;transform:none}
+h1,h2,h3{margin:0;font-weight:900;letter-spacing:-.01em}
+h1{font-size:132px;line-height:1.02}h2{font-size:76px;line-height:1.16}h3{font-size:34px;line-height:1.3}
+em{font-style:normal;color:var(--blue)}
+.kicker{margin:0 0 22px;font:700 20px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--amber-ink)}
+.lead{margin:28px 0 0;font-size:32px;line-height:1.5;font-weight:500;color:var(--ink-2)}
+.slide h1,.slide h2,.slide h3{text-wrap:balance}.slide p,.slide li{text-wrap:pretty}
+mark{background:var(--st-y);padding:0 14px;color:inherit}
+em.marker{position:relative;z-index:0}
+em.marker::after{content:"";position:absolute;z-index:-1;left:-.06em;right:-.06em;bottom:.06em;height:.42em;border-radius:.25em .5em .3em .45em;background:rgba(250,204,21,.62);transform:scaleX(0) rotate(-1.2deg);transform-origin:left center}
+.slide.active em.marker::after{transform:scaleX(1) rotate(-1.2deg);transition:transform .8s cubic-bezier(.65,0,.35,1) 1.1s}
+.glass{background:var(--panel);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.85);border-radius:30px;box-shadow:var(--glass-shadow)}
+.pill{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 26px;border:1px solid rgba(255,255,255,.9);border-radius:999px;background:rgba(255,255,255,.75);color:var(--blue);font:700 20px/1 var(--sans);text-decoration:none}
+.slide{--st:var(--st-w)}
+.slide[data-section=observe]{--st:var(--st-y)}.slide[data-section=reflect]{--st:var(--st-g)}.slide[data-section=make]{--st:var(--st-b)}
+.sticky{position:relative;background:var(--st);color:var(--ink);padding:34px 40px;--rot:-2deg;transform:rotate(var(--rot));box-shadow:0 26px 44px -20px rgba(60,45,0,.42),0 2px 0 rgba(0,0,0,.04)}
+.sticky.y{background:var(--st-y)}.sticky.g{background:var(--st-g)}.sticky.b{background:var(--st-b)}.sticky.w{background:#fff}.sticky.r2{--rot:1.6deg}.sticky.r3{--rot:-1deg}
+.sticky small{display:block;margin:0 0 10px;font:800 20px/1 var(--sans);letter-spacing:.08em;color:rgba(23,39,51,.6)}
+.sticky h3{font-size:36px;margin-bottom:12px}
+.sticky p{margin:0;font-size:24px;line-height:1.55;color:var(--ink-2)}
+@keyframes rise-tilt{from{opacity:0;transform:translateY(22px) rotate(var(--rot))}to{opacity:1;transform:rotate(var(--rot))}}
+.slide.active .sticky.r{animation-name:rise-tilt}
+.slide .sticky.step{transform:translateY(16px) rotate(var(--rot))}
+.slide .sticky.step.on{transform:rotate(var(--rot))}
+.chrome{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:0 2.4vw 1.6vh;font:700 11px/1 var(--sans);letter-spacing:.08em;color:rgba(23,39,51,.38);pointer-events:none;z-index:5}
+.sky::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .8s var(--ease);pointer-events:none;background:radial-gradient(ellipse at 68% 50%,rgba(70,50,180,.35),transparent 55%),radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 27% 72%,#cfd8ff,transparent),radial-gradient(1.4px 1.4px at 44% 34%,#fff,transparent),radial-gradient(1px 1px at 58% 82%,#e3d5ff,transparent),radial-gradient(1.2px 1.2px at 76% 12%,#fff,transparent),radial-gradient(1px 1px at 88% 64%,#cfe4ff,transparent),linear-gradient(180deg,#05061a,#0a0b24 55%,#06071a)}
+body.slide-dark .sky::after{opacity:1}body.slide-dark .chrome{color:rgba(255,255,255,.45)}
+.slide.dark{--ink:#fff;--ink-2:rgba(255,255,255,.78);--ink-3:rgba(255,255,255,.55);color:#fff}
+.slide.dark .kicker{color:#f5b74a}
+
+.cover{display:grid;grid-template-columns:820px 1fr;align-items:center}
+.cover .power{font-size:34px;line-height:1.5;font-weight:500;color:var(--ink-2);margin:36px 0 0}
+.cover .by{margin-top:48px;display:flex;gap:14px;flex-wrap:wrap}
+.cover .pill{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.cover-art{position:relative;height:620px}
+.cover-art .sticky{position:absolute;width:300px;padding:28px 30px}
+.cover-art .sticky p{font-size:24px;font-weight:700;color:var(--ink)}
+.cover-art .s1{left:40px;top:30px;--rot:-4deg}.cover-art .s2{left:280px;top:210px;--rot:3deg}.cover-art .s3{left:60px;top:400px;--rot:-1.5deg}
+.lvtag{display:inline-block;font:900 18px/1 var(--sans);letter-spacing:.1em;background:#172733;color:#fff;padding:8px 12px;margin-bottom:14px}
+
+.statement{display:flex;flex-direction:column;justify-content:center}
+.cols{display:grid;gap:44px;margin-top:56px}
+.cols.c3{grid-template-columns:repeat(3,1fr)}.cols.c2{grid-template-columns:1fr 1fr}
+.cols .sticky{min-height:250px}
+.keep .glass{padding:40px 44px}
+.keep .glass h3{font-size:26px;margin:0 0 14px;color:var(--ink-3);font-weight:700}
+.keep .glass p{margin:0;font-size:34px;line-height:1.45;font-weight:900}
+.ok{display:inline-block;margin-top:18px;font:800 18px/1 var(--sans);letter-spacing:.06em;color:#1e8a4c;background:#dff3e6;padding:10px 14px;border-radius:999px}
+
+.reframe{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.reframe .old{font-size:110px;font-weight:900;color:var(--ink-3);position:relative;transition:all .8s var(--ease)}
+.reframe .old::after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:8px;background:#e5484d;border-radius:4px;transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.reframe.struck .old{font-size:52px;transform:translateY(-20px)}
+.reframe.struck .old::after{transform:scaleX(1)}
+.reframe .sticky{margin-top:30px;padding:44px 60px;text-align:left}
+.reframe .sticky h2{font-size:72px}
+
+.flow{display:grid;grid-template-columns:1fr 70px 1fr 70px 1fr;align-items:center;margin-top:56px}
+.flow .arrow{font:900 56px/1 var(--sans);color:var(--amber);text-align:center}
+.flow .sticky{min-height:290px;padding:32px 34px}
+.flow .sticky p{font-size:23px}
+.loopbar{margin-top:48px;padding:24px 34px;display:flex;align-items:center;gap:22px;font-size:26px;font-weight:500;color:var(--ink-2)}
+.loopbar b{color:var(--blue)}.loopbar .ic{font-size:40px}
+
+.chap{display:grid;grid-template-columns:520px 1fr;gap:90px;align-items:center}
+.chap .sticky{width:460px;height:460px;display:flex;flex-direction:column;justify-content:center;--rot:-3deg}
+.chap .sticky b{font-size:150px;line-height:1;font-weight:900;color:#172733}
+.chap .sticky span{font-size:40px;font-weight:900;margin-top:16px;color:#172733}
+.chap h2{font-size:80px}
+
+.split{display:grid;grid-template-columns:860px 1fr;gap:60px;align-items:center;height:100%}
+.split h2{font-size:64px}
+.split .lead{font-size:28px}
+.shot{height:580px;padding:12px;border-radius:30px;overflow:hidden}
+.shot iframe{width:100%;height:100%;border:0;border-radius:20px;pointer-events:none}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.ctl span{font:700 19px/1 var(--sans);background:#fff;border-radius:10px;padding:10px 14px;color:var(--ink-2);box-shadow:0 6px 14px -10px rgba(23,39,51,.4)}
+.ctl b{color:var(--blue)}
+
+.vs{display:grid;grid-template-columns:1fr 90px 1fr;align-items:center;margin-top:46px}
+.vs .arrow{font:900 60px/1 var(--sans);color:var(--amber);text-align:center}
+.vs .card{padding:34px 38px;min-height:420px}
+.bubble{background:#fff;border-radius:22px 22px 22px 6px;padding:14px 20px;font-size:23px;margin-bottom:12px;width:fit-content;box-shadow:0 8px 18px -12px rgba(23,39,51,.3)}
+.vs .hl{background:linear-gradient(110deg,#2e6bd8,#1f4fa8 60%,#3b3fc4);color:#fff;border-color:transparent}
+.vs .hl h3{color:#fff}
+.vs .hl li{font-size:25px;margin:12px 0;line-height:1.45}
+.vs .hl ul{padding-left:0;list-style:none;margin:8px 0 0}
+.card h3{font-size:26px;margin-bottom:18px;color:var(--ink-3)}
+.note{font-size:22px;color:var(--ink-3);margin-top:18px;line-height:1.5}
+.vs .hl .note{color:rgba(255,255,255,.8)}
+
+.hrow{display:grid;grid-template-columns:190px 1fr 60px;align-items:center;gap:16px;font-size:24px;font-weight:700;margin:16px 0}
+.hrow .bar{height:30px;border-radius:10px;background:#9fbbe6}
+.hrow.hot .bar{background:#ff8fab}.hrow span:last-child{color:var(--ink-3)}
+.alert{margin-top:22px;padding:18px 22px;border-radius:18px;background:#fff1f3;color:#c0392b;font-size:22px;font-weight:700}
+
+.demo{padding:70px 80px 64px}
+.demo-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.demo-head h2{font-size:52px}
+.frame{margin-top:22px;height:640px;padding:12px;border-radius:30px}
+.frame iframe{width:100%;height:100%;border:0;border-radius:20px;background:#000}
+
+.next{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.next h2{font-size:72px;margin-bottom:40px}
+.next ol{margin:0;padding-left:0;list-style:none;counter-reset:q}
+.next ol li{counter-increment:q;position:relative;padding-left:76px;font-size:27px;line-height:1.5;margin:0 0 26px;font-weight:500}
+.next ol li::before{content:counter(q);position:absolute;left:0;top:-4px;font:900 52px/1 var(--sans);color:var(--blue)}
+.next .glass{padding:40px 44px}
+.next .glass li{font-size:25px;line-height:1.55;margin:10px 0}
+.next .glass ul{padding-left:28px;margin:0}
+.wait{display:inline-block;margin-top:20px;font:800 18px/1 var(--sans);color:var(--amber-ink);background:#fdf0d9;padding:10px 14px;border-radius:999px}
+.take{display:flex;flex-direction:column;justify-content:center}
+.take h2{font-size:100px;line-height:1.2}
+</style>
+
+<style>
+/* ===== Cute theme — matches the game UI ===== */
+:root{--ink:#2a1d3a;--ink-2:#4a3a5c;--ink-3:#7a6a8a;--cream:#fff8e7;--yellow:#ffd23f;--orange:#ff7a3d;--teal:#2ec4b6;--pink:#ff5d8f;--purple:#7b4fd6;--green:#5ccb5f;--sky:#8fd8ff;
+  --blue:#ff5d8f;--amber-ink:#ffd23f;--st-y:#ffd23f;--st-g:#7fe0a0;--st-b:#7cd3ff;--st-w:#fff8e7;--bounce:cubic-bezier(.34,1.56,.64,1);
+  --sans:"Noto Sans TC",Lato,"PingFang TC",system-ui,sans-serif;--fun:"Lilita One","Noto Sans TC",sans-serif}
+html,body{background:var(--sky);color:var(--ink)}
+.sky{background:linear-gradient(180deg,#7fd0ff 0%,#a8e2ff 55%,#d4f3ff 100%)}
+.cloud{position:absolute;background:#fff;border-radius:99px;box-shadow:0 6px 0 rgba(42,29,58,.08);animation:float 40s linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:55%;height:180%;left:12%;bottom:20%}.cloud::after{width:40%;height:140%;right:12%;bottom:25%}
+.cl1{width:220px;height:56px;top:9%;left:-260px;animation-duration:55s}
+.cl2{width:160px;height:42px;top:22%;left:-200px;animation-duration:70s;animation-delay:-30s}
+.cl3{width:260px;height:64px;top:58%;left:-300px;animation-duration:80s;animation-delay:-55s;opacity:.85}
+.cl4{width:140px;height:38px;top:78%;left:-180px;animation-duration:62s;animation-delay:-12s;opacity:.9}
+@keyframes float{to{transform:translateX(calc(100vw + 420px))}}
+.grass{position:absolute;left:0;right:0;bottom:0;height:5.5vh;background:#5ccb5f;border-top:4px solid var(--ink)}
+.grass::before{content:"";position:absolute;inset:-14px 0 auto;height:14px;background:radial-gradient(circle at 10px 14px,#5ccb5f 10px,transparent 11px) 0 0/28px 14px repeat-x}
+.sky::after{inset:-60%;background:repeating-conic-gradient(from 0deg at 50% 50%,#ffd84f 0 9deg,#ffbf2e 9deg 18deg);animation:spin 70s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+body.slide-dark .chrome{color:rgba(42,29,58,.6)}
+.slide.dark{--ink:#2a1d3a;--ink-2:#4a3a5c;--ink-3:#7a6a8a;color:var(--ink)}
+.chrome{color:rgba(42,29,58,.55);font-family:var(--fun);font-size:13px;letter-spacing:.06em}
+/* type */
+h1,h2,h3{color:var(--ink)}
+h2{font-weight:900}
+em{color:var(--pink)}
+em.marker::after{background:var(--yellow);height:.36em;bottom:.04em}
+mark{background:var(--yellow);border:3px solid var(--ink);border-radius:12px;padding:0 14px;box-shadow:0 5px 0 var(--ink)}
+.kicker,.slide.dark .kicker{display:inline-block;font:400 20px/1 var(--fun);letter-spacing:.1em;color:var(--yellow);background:var(--ink);border-radius:99px;padding:10px 20px;width:fit-content}
+.lead{color:var(--ink-2);font-weight:700}
+/* motion: bouncy */
+.slide.active .r{animation:boing .8s var(--bounce) both;animation-delay:calc(var(--i,0)*90ms + 60ms)}
+@keyframes boing{0%{opacity:0;transform:translateY(40px) scale(.9)}100%{opacity:1;transform:none}}
+.slide.active .sticky.r{animation:boing-tilt .8s var(--bounce) both;animation-delay:calc(var(--i,0)*90ms + 60ms)}
+@keyframes boing-tilt{0%{opacity:0;transform:translateY(40px) scale(.85) rotate(0)}100%{opacity:1;transform:rotate(var(--rot))}}
+.slide .step{transition:opacity .4s,transform .6s var(--bounce)}
+/* panels */
+.glass{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;border:4px solid var(--ink);border-radius:24px;box-shadow:0 8px 0 var(--ink)}
+.sticky{border:4px solid var(--ink);border-radius:22px;box-shadow:0 8px 0 var(--ink);transition:transform .3s var(--bounce)}
+.sticky:hover{transform:rotate(0) translateY(-6px) scale(1.02)}
+.sticky small{font:400 20px/1 var(--fun);letter-spacing:.06em;color:var(--ink);opacity:.7}
+.sticky h3{font-weight:900}
+.sticky p{color:var(--ink-2);font-weight:700}
+.sticky.y{background:var(--yellow)}.sticky.g{background:#7fe0a0}.sticky.b{background:#7cd3ff}.sticky.w{background:#fff}
+.slide[data-section=observe]{--st:var(--yellow)}.slide[data-section=reflect]{--st:#7fe0a0}.slide[data-section=make]{--st:#7cd3ff}
+.pill{border:3px solid var(--ink);background:#fff;color:var(--ink);font-weight:900;box-shadow:0 5px 0 var(--ink);transition:transform .2s var(--bounce)}
+a.pill:hover{transform:translateY(-3px)}
+/* cover */
+.cover h1{font:400 150px/.95 var(--fun);color:#fff;-webkit-text-stroke:16px var(--ink);paint-order:stroke fill;text-shadow:0 12px 0 var(--ink);transform:rotate(-3deg);transform-origin:left center}
+.slide.active.cover h1.r{animation:boing-h1 .9s var(--bounce) both;animation-delay:.15s}
+@keyframes boing-h1{0%{opacity:0;transform:translateY(40px) scale(.8) rotate(-3deg)}100%{opacity:1;transform:rotate(-3deg)}}
+.cover h1 em{display:block;color:var(--pink);font-weight:900;font-family:var(--sans);font-size:160px;margin-top:8px}
+.zoo{display:flex;gap:10px;font-size:46px;margin-top:22px}
+.zoo span{display:inline-block;animation:hop 1s ease-in-out infinite}
+.zoo span:nth-child(2n){animation-delay:.15s}.zoo span:nth-child(3n){animation-delay:.3s}
+@keyframes hop{50%{transform:translateY(-12px)}}
+.cover .power{color:var(--ink);font-weight:900;font-size:32px;margin-top:22px}
+.cover .by{margin-top:30px}
+.cover .pill{background:#fff;color:var(--ink);border-color:var(--ink)}
+.cover-art .sticky p{color:var(--ink);font-weight:900}
+.lvtag{font-family:var(--fun);font-weight:400;font-size:20px;border-radius:10px;background:var(--ink);color:var(--yellow)}
+/* reframe */
+.reframe .old{color:var(--ink-3)}
+.reframe .old::after{background:var(--pink);height:10px;border:3px solid var(--ink)}
+/* chapter */
+.chap .sticky{background:var(--pink)}
+.chap .sticky b{font-family:var(--fun);font-weight:400;font-size:190px;color:#fff;-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;text-shadow:0 10px 0 var(--ink)}
+.chap .sticky span{color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;font-family:var(--fun);font-weight:400;font-size:44px}
+.chap .lead{color:var(--ink)}
+/* flow / compare */
+.flow .arrow,.vs .arrow{font-family:var(--fun);font-weight:400;color:var(--pink);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;font-size:96px;animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(8px)}}
+.loopbar b{color:var(--pink)}
+.bubble{border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);font-weight:700}
+.vs .hl{background:var(--purple);border:4px solid var(--ink)}
+.card h3{color:var(--ink-3)}
+/* stats */
+.hrow .bar{height:30px;border:3px solid var(--ink);border-radius:99px;background:repeating-linear-gradient(-45deg,#ffd23f 0 12px,#ffbe1a 12px 24px)}
+.hrow.hot .bar{background:repeating-linear-gradient(-45deg,#ff5d8f 0 12px,#ff3f79 12px 24px)}
+.alert{background:#ffe0ea;color:#c2185b;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+.ok{color:#fff;background:var(--green);border:3px solid var(--ink)}
+.ctl span{border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);color:var(--ink);font-weight:700}
+.ctl b{color:var(--pink);font-family:var(--fun);font-weight:400}
+/* frames */
+.shot,.frame{background:#fff}
+.shot iframe,.frame iframe{border-radius:14px;border:3px solid var(--ink)}
+.take h2{font-weight:900}
+.take mark{transform:rotate(-2deg);display:inline-block;background:#fff;color:var(--pink)}
+</style>
+<style>
+.pager{position:fixed;left:50%;bottom:max(1.2vh,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:10px;z-index:20}
+.pager button{width:44px;height:44px;border-radius:50%;border:3px solid #2a1d3a;background:#fff;color:#2a1d3a;font:900 24px/1 "Noto Sans TC",sans-serif;box-shadow:0 4px 0 #2a1d3a;cursor:pointer;display:grid;place-items:center;padding:0 0 3px;opacity:.85;transition:transform .15s}
+.pager button#nx{background:#ffd23f}
+.pager button:active{transform:translateY(3px);box-shadow:0 1px 0 #2a1d3a}
+.pager button:disabled{opacity:.35}
+@media (hover:hover){.pager button:hover{opacity:1}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i class="cloud cl1"></i><i class="cloud cl2"></i><i class="cloud cl3"></i><i class="cloud cl4"></i><i class="grass"></i></div>
+<main class="stage">
+
+  <section class="slide cover dark" data-title="封面">
+    <div>
+      <p class="kicker r">2026.12.10 · Group 4 期末黑客松</p>
+      <h1 class="r">IBM<em>新手村</em></h1>
+      <div class="zoo r" aria-hidden="true"><span>🐹</span><span>🐰</span><span>🦝</span><span>🐼</span><span>🐶</span><span>🐻</span><span>🐱</span><span>🐭</span></div>
+      <p class="power r">把散亂的文件，變成新人可以一關一關破解的 RPG</p>
+      <div class="by r"><span class="pill">IBM × NCCU 數位創新沙龍</span><span class="pill">AI Onboarding Quest</span></div>
+    </div>
+    <div class="cover-art">
+      <div class="sticky y s1 r"><span class="lvtag">LV 1</span><p>找 HR 完成報到</p></div>
+      <div class="sticky g s2 r"><span class="lvtag">LV 2</span><p>顧問方法論入門</p></div>
+      <div class="sticky b s3 r"><span class="lvtag">LV 3</span><p>看懂客戶的產業</p></div>
+    </div>
+  </section>
+
+  <section class="slide statement" data-section="observe" data-title="期中回饋">
+    <p class="kicker r">Feedback · 期中評審怎麼說</p>
+    <h2 class="r">問題定義清楚，<br>但解方<em class="marker">不夠有創意</em></h2>
+    <div class="cols c3">
+      <div class="sticky r"><small>01</small><h3>不夠有創意</h3><p>現在比較像「整理清單」，要讓人看到 AI 帶來的新幫助。</p></div>
+      <div class="sticky r2 r"><small>02</small><h3>成效要能驗證</h3><p>AI 幫新人完成什麼任務？怎麼證明有效？</p></div>
+      <div class="sticky r3 r"><small>03</small><h3>跟 IBM 連結弱</h3><p>104、SHRM 是外部數據，要補 IBM 新人自己的情境。</p></div>
+    </div>
+  </section>
+
+
+  <section class="slide reframe" data-section="observe" data-title="痛點重新定位" id="reframe">
+    <p class="kicker r">Reframe · 換一個問題</p>
+    <div class="old r">新人缺少學習資料？</div>
+    <div class="sticky step"><small>其實是</small><h2>文件太多，<br>不知道要<em>從哪份開始看</em></h2></div>
+  </section>
+
+  <section class="slide chap dark" data-title="解方">
+    <div class="sticky b r"><b>01</b><span>IBM 新手村</span></div>
+    <div>
+      <p class="kicker r">Solution · 我們的解方</p>
+      <h2 class="r">把上手流程<br>做成一場 RPG</h2>
+      <p class="lead r">主管跟 agent 聊天丟資料，agent 整理成關卡，新人在 3D 辦公室裡一關一關破。</p>
+    </div>
+  </section>
+
+  <section class="slide statement" data-section="reflect" data-title="方案總覽">
+    <p class="kicker r">How it works · 三層串起來</p>
+    <h2 class="r">主管丟資料 → agent 整理 → 新人破關</h2>
+    <div class="flow">
+      <div class="sticky y r"><small>INPUT</small><h3>主管／HR</h3><p>像跟聊天機器人對話一樣，交接文件、零散訊息照丟</p></div>
+      <div class="arrow r">→</div>
+      <div class="sticky w r2 r"><small>AGENT</small><h3>Quest Agent</h3><p>分類、排序，轉成任務放進對應關卡；有新資訊就自動更新</p></div>
+      <div class="arrow r">→</div>
+      <div class="sticky b r3 r"><small>OUTPUT</small><h3>3D RPG 辦公室</h3><p>找 NPC 接任務、一關一關破、隨時問 AI</p></div>
+    </div>
+    <div class="glass loopbar step"><span class="ic">↺</span><span><b>回饋迴圈</b>：新人最常卡在哪一關的<b>匿名統計</b>，回饋給 HR 優化流程和文件</span></div>
+  </section>
+
+  <section class="slide split" data-section="make" data-title="Quest Agent">
+    <div class="glass shot r"><iframe data-src="agent.html?preview=1" tabindex="-1" title="Quest Agent 介面預覽"></iframe></div>
+    <div>
+      <p class="kicker r">Feature 1 · Quest Agent</p>
+      <h2 class="r">主管只要<br><em class="marker">跟 agent 聊天</em></h2>
+      <p class="lead r">像用 Muse、Grok 一樣，把訊息、連結、檔案丟進來。agent 會拆成任務、排好順序，一鍵推送到新人的遊戲。</p>
+    </div>
+  </section>
+
+  <section class="slide split" data-section="make" data-title="3D RPG">
+    <div class="glass shot r"><iframe data-src="game.html?preview=1" tabindex="-1" title="3D 辦公室 RPG 預覽"></iframe></div>
+    <div>
+      <p class="kicker r">Feature 2 · 3D 辦公室 RPG</p>
+      <h2 class="r">走一遍辦公室，<br>就知道該找誰</h2>
+      <p class="lead r">第一人稱單機版，只給新人玩。走到 NPC 旁按 E 接任務、交任務。</p>
+      <div class="ctl r"><span><b>WASD</b> 移動</span><span><b>Shift</b> 奔跑</span><span><b>E</b> 互動</span><span><b>M</b> 地圖</span><span><b>拖曳</b> 轉視角</span></div>
+    </div>
+  </section>
+
+  <section class="slide statement" data-section="reflect" data-title="訊息轟炸">
+    <p class="kicker r">Why agent · 主管的日常</p>
+    <h2 class="r">訊息轟炸，<br>自動變成<em class="marker">待辦清單</em></h2>
+    <div class="vs">
+      <div class="glass card r">
+        <h3>主管照常傳訊息</h3>
+        <div class="bubble">你先看一下這份簡報</div>
+        <div class="bubble">還有客戶上次的會議紀錄 🔗</div>
+        <div class="bubble">週五前把需求整理一下</div>
+        <div class="bubble">對了這幾個也看看 →</div>
+      </div>
+      <div class="arrow r">→</div>
+      <div class="glass card hl step">
+        <h3>agent 整理後放進關卡</h3>
+        <ul>
+          <li>📌 <b>週五前</b>：整理客戶需求</li>
+          <li>📖 先讀會議紀錄，再看簡報</li>
+          <li>🔗 其他連結：有空再看</li>
+          <li>✅ 完成後直接在遊戲裡回報</li>
+        </ul>
+        <p class="note">同時傳給新人和 agent，主管不會變成「只跟 AI 講話」</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide statement" data-section="make" data-title="AI 助手">
+    <p class="kicker r">Feature 3 · 遊戲內 AI 助手</p>
+    <h2 class="r">卡關不用等前輩</h2>
+    <p class="lead r">AI 助手附出處回答、帶你填表，答不了再轉給對的人</p>
+    <div class="cols c3">
+      <div class="sticky r"><small>問答</small><h3>附出處回答</h3><p>答不出來或私密的問題，轉給對的真人。</p></div>
+      <div class="sticky r2 r"><small>表單</small><h3>帶你填表</h3><p>邊對話邊教，甚至直接幫你填好。</p></div>
+      <div class="sticky g r3 r"><small>佐證</small><h3>社團已經做過</h3><p>組員創立的學生社團「政大金融科技創新實驗室」，已用 AI 自動記帳、拍發票出核銷單、拍點名表由 LINE Bot 通知。</p></div>
+    </div>
+  </section>
+
+  <section class="slide split" data-section="reflect" data-title="卡關數據">
+    <div class="glass r" style="padding:44px 48px">
+      <h3 style="font-size:26px;color:var(--ink-3);margin-bottom:20px">各關卡提問次數（匿名・示意）</h3>
+      <div class="hrow"><span>LV1 報到</span><span class="bar" style="width:22%"></span><span>4</span></div>
+      <div class="hrow"><span>LV2 方法論</span><span class="bar" style="width:42%"></span><span>9</span></div>
+      <div class="hrow hot"><span>LV3 客戶產業</span><span class="bar" style="width:92%"></span><span>21</span></div>
+      <div class="hrow"><span>LV4 團隊職責</span><span class="bar" style="width:55%"></span><span>12</span></div>
+      <div class="alert">⚠ LV3 提問最多：建議補一份「壽險業 10 分鐘入門」</div>
+    </div>
+    <div>
+      <p class="kicker r">Feature 4 · 卡關數據回饋</p>
+      <h2 class="r">看出哪一關最難，<br>回頭改善流程</h2>
+      <p class="lead r">只看<em>匿名、彙總</em>的資料，給 HR 改善文件和順序。<br><b>不是</b>讓主管盯著個人。</p>
+    </div>
+  </section>
+
+  <section class="slide demo" data-section="make" data-title="Demo 1">
+    <div class="demo-head">
+      <div><p class="kicker r">Demo 1 · 主管端</p><h2 class="r">跟 Quest Agent 聊天，推送任務</h2></div>
+      <a class="pill r" href="agent.html" target="_blank">全螢幕開啟 ↗</a>
+    </div>
+    <div class="glass frame r"><iframe data-src="agent.html" title="Quest Agent demo"></iframe></div>
+  </section>
+
+  <section class="slide demo" data-section="make" data-title="Demo 2">
+    <div class="demo-head">
+      <div><p class="kicker r">Demo 2 · 新人端</p><h2 class="r">任務出現在遊戲裡，去找 NPC 破關</h2></div>
+      <a class="pill r" href="game.html" target="_blank">全螢幕開啟 ↗</a>
+    </div>
+    <div class="glass frame r"><iframe data-src="game.html" title="3D 辦公室 RPG demo"></iframe></div>
+  </section>
+
+  <section class="slide statement" data-section="observe" data-title="大膽延伸">
+    <p class="kicker r">Bonus stage · 先寫進提案的未來想像</p>
+    <h2 class="r">如果再大膽一點</h2>
+    <div class="cols c2">
+      <div class="sticky b r"><small>IDEA A</small><h3>職場多人連線版</h3><p>類似線上多人角色扮演遊戲（MMORPG）：每間公司是一個國度，新人加入公會、接公司派的任務；技能樹對應公司的課程和技能清單。</p></div>
+      <div class="sticky g r2 r"><small>IDEA B</small><h3>前輩分身</h3><p>把有固定 SOP 的工作 agentic 化，新人可以問「上一任怎麼做」。定位是讓大家更輕鬆，不是取代人。</p></div>
+    </div>
+  </section>
+
+
+  <section class="slide take dark" data-title="Takeaway">
+    <p class="kicker r">Takeaway</p>
+    <h2 class="r">AskHR 管行政，<br>我們讓新人<mark>一關一關</mark>上手</h2>
+  </section>
+
+</main>
+<footer class="chrome"><span>Group 4 · IBM 新手村</span><span class="n"></span></footer>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+slides.forEach(s=>s.querySelectorAll('.r').forEach((el,i)=>el.style.setProperty('--i',i)));
+const fit=()=>document.documentElement.style.setProperty('--scale',Math.min(innerWidth/1600,innerHeight/900));
+addEventListener('resize',fit);fit();
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  slides[cur].querySelectorAll('iframe[data-src]').forEach(f=>{if(!f.src)f.src=f.dataset.src});
+  document.body.classList.toggle('slide-dark',slides[cur].classList.contains('dark'));
+  document.querySelector('.chrome .n').textContent=`${cur+1} / ${slides.length}`;
+  try{history.replaceState(null,'','#'+(cur+1))}catch(e){}}
+function next(){const s=slides[cur];const st=[...s.querySelectorAll('.step:not(.on)')];
+  if(st.length){st[0].classList.add('on');if(s.id==='reframe')s.classList.add('struck')}else show(cur+1)}
+function prev(){const s=slides[cur];const on=[...s.querySelectorAll('.step.on')];
+  if(on.length){on.at(-1).classList.remove('on');if(s.id==='reframe')s.classList.remove('struck')}else show(cur-1)}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)){e.preventDefault();next()}if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();prev()}});
+addEventListener('click',e=>{if(!e.target.closest('a,button,iframe,.frame'))next()});
+show(parseInt(location.hash.slice(1)||'1',10)-1);
+</script>
+<nav class="pager" aria-label="換頁"><button id="pv" type="button" aria-label="上一頁">‹</button><button id="nx" type="button" aria-label="下一頁">›</button></nav>
+<script>
+(function(){const pv=document.getElementById('pv'),nx=document.getElementById('nx');
+pv.addEventListener('click',e=>{e.stopPropagation();prev();sync()});nx.addEventListener('click',e=>{e.stopPropagation();next();sync()});
+function sync(){pv.disabled=cur===0&&!slides[0].querySelector('.step.on');nx.disabled=cur===slides.length-1&&!slides[cur].querySelector('.step:not(.on)')}
+addEventListener('keydown',()=>setTimeout(sync));addEventListener('click',()=>setTimeout(sync));
+let sx=null,sy=null;addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){dx<0?next():prev();sync()}sx=null},{passive:true});
+sync()})();
+</script>
+</body>
+</html>
